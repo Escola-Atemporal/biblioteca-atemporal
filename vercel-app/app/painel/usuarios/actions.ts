@@ -14,6 +14,11 @@ export type InviteResult = {
   inviteUrl: string | null;
 };
 
+export type MemberResetResult = {
+  message: string;
+  resetUrl: string | null;
+};
+
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const ROLES: Role[] = ["administrador", "curador", "experiencialista"];
 
@@ -25,6 +30,56 @@ async function requireAdmin(): Promise<string> {
   }
   if (!databaseConfigured) throw new Error("A base administrativa não está configurada.");
   return email;
+}
+
+export async function createMemberPasswordReset(
+  memberEmail: string,
+  _previous: MemberResetResult,
+  _formData: FormData,
+): Promise<MemberResetResult> {
+  const actor = await requireAdmin();
+  const email = memberEmail.trim().toLowerCase();
+  if (!EMAIL.test(email) || email.length > 254 || email === actor) {
+    return { message: "Selecione outra conta cadastrada.", resetUrl: null };
+  }
+
+  const token = randomBytes(32).toString("base64url");
+  const tokenHash = createHash("sha256").update(token).digest("hex");
+  try {
+    const created = await transaction(async (client) => {
+      const account = await client.query(
+        `SELECT email FROM biblioteca_access_accounts
+         WHERE email=$1 AND active=true AND password_hash IS NOT NULL FOR UPDATE`,
+        [email],
+      );
+      if (!account.rowCount) return false;
+
+      await client.query(
+        "UPDATE biblioteca_password_resets SET used_at=now() WHERE email=$1 AND used_at IS NULL",
+        [email],
+      );
+      await client.query(
+        `INSERT INTO biblioteca_password_resets(email,token_hash,expires_at)
+         VALUES($1,$2,now()+interval '60 minutes')`,
+        [email, tokenHash],
+      );
+      await client.query(
+        `INSERT INTO biblioteca_access_audit(actor_email,target_email,action)
+         VALUES($1,$2,'password_reset_requested')`,
+        [actor, email],
+      );
+      return true;
+    });
+    if (!created) {
+      return { message: "A conta precisa estar ativa e ter uma senha cadastrada.", resetUrl: null };
+    }
+    return {
+      message: "Link válido por 60 minutos e para um único uso. Compartilhe somente com a pessoa titular da conta.",
+      resetUrl: `${emailOrigin()}/redefinir-senha/${token}`,
+    };
+  } catch {
+    return { message: "Não foi possível gerar o link. Tente novamente.", resetUrl: null };
+  }
 }
 
 export async function createAccessInvite(_previous: InviteResult, formData: FormData): Promise<InviteResult> {

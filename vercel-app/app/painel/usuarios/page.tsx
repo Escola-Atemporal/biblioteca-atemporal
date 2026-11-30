@@ -9,6 +9,7 @@ import { roleForEmailAsync } from "../../../lib/access";
 import { dbQuery, databaseConfigured } from "../../../lib/database";
 import { emailConfigured } from "../../../lib/email";
 import InviteControls from "./InviteControls";
+import MemberPasswordReset from "./MemberPasswordReset";
 import { setAccountActive, changeAccountRole } from "./actions";
 import { LEARNING_TRAILS } from "../../../lib/learning-progress";
 import PermissionControl from "./PermissionControl";
@@ -182,6 +183,9 @@ export default async function UsersPanel() {
                                 <input name="action" type="hidden" value={u.active ? "deactivate" : "activate"}/>
                                 <button type="submit">{u.active ? "Desativar" : "Reativar"}</button>
                               </form>
+                            )}
+                            {u.active && u.has_password && u.email !== email?.trim().toLowerCase() && (
+                              <MemberPasswordReset email={u.email} />
                             )}
                           </td>
                           <td className="access-override-cell">

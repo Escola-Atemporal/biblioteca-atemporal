@@ -22,12 +22,18 @@ export async function finishPasswordReset(_state:ChangePasswordState,form:FormDa
   let changed:{ok:boolean;mailId:string|null}={ok:false,mailId:null};
   try{
     changed=await transaction(async(client)=>{
+      // Serialize password resets and account status changes on the account row.
+      const account=await client.query(
+        `SELECT a.email FROM biblioteca_access_accounts a
+         JOIN biblioteca_password_resets p ON p.email=a.email
+         WHERE p.token_hash=$1 AND a.active=true AND a.password_hash IS NOT NULL
+         FOR UPDATE OF a`,[tokenHash],
+      );
+      if(!account.rowCount)return{ok:false,mailId:null};
       const found=await client.query<{id:string;email:string}>(
-        `SELECT p.id,p.email FROM biblioteca_password_resets p
-         JOIN biblioteca_access_accounts a ON a.email=p.email
-         WHERE p.token_hash=$1 AND p.used_at IS NULL AND p.expires_at>now()
-           AND a.active=true AND a.password_hash IS NOT NULL
-         FOR UPDATE OF p`,[tokenHash],
+        `SELECT id,email FROM biblioteca_password_resets
+         WHERE token_hash=$1 AND used_at IS NULL AND expires_at>now()
+         FOR UPDATE`,[tokenHash],
       );
       const reset=found.rows[0];
       if(!reset)return{ok:false,mailId:null};
