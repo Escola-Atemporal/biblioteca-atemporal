@@ -27,7 +27,7 @@ pg_dump --format=custom --no-owner --no-acl \
 test -s "$temp_dir/biblioteca-ci.dump"
 
 # This database name is uniquely used by the disposable CI workflow.
-createdb "$restore_url"
+createdb --host=localhost --port=5432 --username=biblioteca_ci biblioteca_restore_ci
 pg_restore --exit-on-error --no-owner --no-acl \
   --dbname="$restore_url" "$temp_dir/biblioteca-ci.dump"
 
