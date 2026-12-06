@@ -68,3 +68,38 @@ jobs:
             cat /tmp/biblioteca-http-smoke.log
             exit 1
           fi
+      - name: Homologar autenticacao e papeis com usuarios ficticios no localhost
+        timeout-minutes: 4
+        env:
+          AUTH_SECRET: "ci-synthetic-secret-not-valid-for-production-2026"
+          AUTH_URL: "http://127.0.0.1:3790"
+          AUTH_TRUST_HOST: "true"
+          DATABASE_URL: ""
+          BIBLIOTECA_ADMIN_EMAILS: ""
+          BIBLIOTECA_CURATOR_EMAILS: ""
+          BIBLIOTECA_MEMBER_EMAILS: ""
+          BIBLIOTECA_EMAIL_ENABLED: "false"
+        run: |
+          set -euo pipefail
+          export BIBLIOTECA_PASSWORD_USERS="$(node scripts/ci-auth-fixtures.mjs)"
+          npm run start -- --hostname 127.0.0.1 --port 3790 > /tmp/biblioteca-auth-smoke.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          ready=0
+          for i in $(seq 1 40); do
+            if curl --silent --fail --max-time 2 http://127.0.0.1:3790/api/health > /dev/null; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" -ne 1 ]; then
+            echo "::error::Synthetic auth server did not start"
+            cat /tmp/biblioteca-auth-smoke.log
+            exit 1
+          fi
+          if ! SMOKE_BASE_URL=http://127.0.0.1:3790 node --test scripts/http-auth-smoke.mjs; then
+            echo "::error::Synthetic role authentication checks failed"
+            cat /tmp/biblioteca-auth-smoke.log
+            exit 1
+          fi
