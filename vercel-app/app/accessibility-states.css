@@ -51,8 +51,9 @@
 }
 .atemporal-status-actions a + a { background: transparent; color: #ffd309; }
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 3px solid #ffd309;
-  outline-offset: 3px;
+  outline: 2px solid #161616;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #ffd309;
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
