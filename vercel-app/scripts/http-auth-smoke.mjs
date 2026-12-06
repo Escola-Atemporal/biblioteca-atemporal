@@ -125,5 +125,6 @@ test("invalid synthetic password does not create an authenticated session", asyn
   });
   const session = await request("/api/auth/session");
   assert.equal(session.status, 200);
-  assert.equal((await session.json()).user?.email, undefined);
+  const rejectedSession = await session.json();
+  assert.equal(rejectedSession?.user?.email, undefined, "Failed credentials must not create a session");
 });
