@@ -8,21 +8,51 @@ on:
       - 'acervo.html'
       - '.nojekyll'
       - 'data/catalogo-publico.json'
+      - 'vercel-app/data/catalogo-publico.json'
+      - 'scripts/public-catalog-policy.mjs'
+      - 'scripts/test-public-catalog.mjs'
+      - '.github/workflows/pages.yml'
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'acervo.html'
+      - 'data/catalogo-publico.json'
+      - 'vercel-app/data/catalogo-publico.json'
+      - 'scripts/public-catalog-policy.mjs'
+      - 'scripts/test-public-catalog.mjs'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: github-pages
+  group: github-pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  validate-public:
+    name: Validar fronteira do acervo publico
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validar o contrato publico e sua copia no Next.js
+        run: |
+          node --test scripts/test-public-catalog.mjs
+          node scripts/public-catalog-policy.mjs
+
   deploy:
     name: Publicar site estatico
+    needs: validate-public
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     runs-on: ubuntu-latest
     environment:
       name: github-pages
