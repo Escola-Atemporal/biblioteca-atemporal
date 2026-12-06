@@ -28,5 +28,7 @@ jobs:
           node-version: "22"
       - name: Instalar dependencias
         run: npm install --no-audit --no-fund
+      - name: Testar estados de interface e acessibilidade
+        run: node --test scripts/test-accessible-states.mjs
       - name: Verificar tipos e compilar
         run: npm run build
