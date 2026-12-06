@@ -52,16 +52,21 @@ jobs:
         run: python -m compileall -q app.py tests
       - name: Testar autenticacao e permissoes
         run: python -m pytest -q
-      - name: Preparar cliente PostgreSQL 16 para ensaio descartavel
+      - name: Verificar versao do container PostgreSQL de teste
+        env:
+          CI_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y postgresql-client-16
-          /usr/lib/postgresql/16/bin/pg_dump --version
+          test -n "$CI_POSTGRES_CONTAINER"
+          docker exec "$CI_POSTGRES_CONTAINER" pg_dump --version
       - name: Comprovar que o teste recusa outros bancos
+        env:
+          CI_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
         run: |
           if TEST_DATABASE_URL='postgresql://user:pass@localhost:5432/production' bash scripts/verify_disposable_restore.sh; then
             echo '::error::Restore smoke test accepted an unauthorized database'
             exit 1
           fi
       - name: Exportar e restaurar banco descartavel
+        env:
+          CI_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
         run: bash scripts/verify_disposable_restore.sh
