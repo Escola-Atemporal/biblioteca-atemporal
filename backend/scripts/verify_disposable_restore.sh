@@ -10,6 +10,14 @@ if [[ "$TEST_DATABASE_URL" != "$expected" ]]; then
   exit 2
 fi
 
+# Pin the client major version to the disposable PostgreSQL 16 server.
+# Newer pg_dump versions can generate unsupported session configuration.
+export PATH="/usr/lib/postgresql/16/bin:$PATH"
+if [[ "$(pg_dump --version 2>/dev/null)" != *" 16."* ]]; then
+  echo "::error::PostgreSQL 16 client tools are required" >&2
+  exit 2
+fi
+
 for command in pg_dump pg_restore psql createdb; do
   if ! command -v "$command" >/dev/null 2>&1; then
     echo "::error::Required PostgreSQL client tool missing: $command" >&2
