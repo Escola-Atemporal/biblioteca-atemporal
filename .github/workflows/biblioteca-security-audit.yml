@@ -22,7 +22,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          base="https://biblioteca-atemporal-web.onrender.com"
+          base="https://biblioteca-atemporal-institucional.onrender.com"
           failures=0
           check_private() {
             local path="$1" status location
@@ -50,7 +50,9 @@ jobs:
             "/trilhas/confianca-e-colaboracao" \
             "/trilhas/paradoxos-da-lideranca" \
             "/trilhas/resultados-e-legado" \
+            "/trilhas/knowledge-transfer" \
             "/arquivos" \
+            "/painel/caderno" \
             "/painel" \
             "/painel/usuarios" \
             "/painel/inteligencia" \
