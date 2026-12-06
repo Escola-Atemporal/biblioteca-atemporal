@@ -37,3 +37,34 @@ jobs:
           node --test scripts/test-institutional-links.mjs
       - name: Validar imagens e compilar Next.js
         run: npm run build
+      - name: Homologar rotas HTTP sem credenciais contra servidor local
+        timeout-minutes: 3
+        env:
+          AUTH_SECRET: ""
+          AUTH_URL: "http://127.0.0.1:3789"
+          DATABASE_URL: ""
+          BIBLIOTECA_PASSWORD_USERS: ""
+          BIBLIOTECA_EMAIL_ENABLED: "false"
+        run: |
+          set -euo pipefail
+          npm run start -- --hostname 127.0.0.1 --port 3789 > /tmp/biblioteca-http-smoke.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          ready=0
+          for i in $(seq 1 40); do
+            if curl --silent --fail --max-time 2 http://127.0.0.1:3789/api/health > /dev/null; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" -ne 1 ]; then
+            echo "::error::Local test server did not start"
+            cat /tmp/biblioteca-http-smoke.log
+            exit 1
+          fi
+          if ! SMOKE_BASE_URL=http://127.0.0.1:3789 node --test scripts/http-smoke.mjs; then
+            echo "::error::Anonymous HTTP smoke failed"
+            cat /tmp/biblioteca-http-smoke.log
+            exit 1
+          fi
