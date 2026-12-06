@@ -31,5 +31,5 @@ jobs:
             --connect-timeout 15 --max-time 90 \
             --output /dev/null \
             --user-agent "BibliotecaAtemporal-GitHubActions-Keepalive/1.0" \
-            "https://biblioteca-atemporal-web.onrender.com/"
+            "https://biblioteca-atemporal-institucional.onrender.com/"
           echo "Biblioteca respondeu. A presenca na plataforma nao foi modificada."
