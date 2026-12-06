@@ -34,5 +34,6 @@ jobs:
         run: |
           node --experimental-strip-types --test tests/permissions.test.mjs
           node --test scripts/test-security-headers.mjs
+          node --test scripts/test-institutional-links.mjs
       - name: Validar imagens e compilar Next.js
         run: npm run build
