@@ -92,6 +92,23 @@ class Decision(BaseModel):
 def health():
     return {"service": "biblioteca-admin", "status": "running"}
 
+@app.get("/ready")
+def ready():
+    """Readiness: confirms the admin API is enabled and the database responds.
+
+    Unlike /health, this endpoint must fail closed if persistent storage is
+    unavailable; never expose connection details to external callers.
+    """
+    if not ADMIN_API_ENABLED:
+        raise HTTPException(status_code=503, detail="Service not ready")
+    try:
+        with conn() as db:
+            db.execute("SELECT 1")
+    except Exception:
+        raise HTTPException(status_code=503, detail="Service not ready") from None
+    return {"service": "biblioteca-admin", "status": "ready"}
+
+
 @app.get("/api/admin/records")
 def records(user=Depends(require_staff)):
     with conn() as db:

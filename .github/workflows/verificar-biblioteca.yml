@@ -30,5 +30,10 @@ jobs:
           node-version: "24"
       - name: Instalar dependências
         run: npm install --no-audit --no-fund
+      - name: Testar papeis e cabecalhos de seguranca
+        run: |
+          node --experimental-strip-types --test tests/permissions.test.mjs
+          node --test scripts/test-security-headers.mjs
+          node --test scripts/test-institutional-links.mjs
       - name: Validar imagens e compilar Next.js
         run: npm run build
