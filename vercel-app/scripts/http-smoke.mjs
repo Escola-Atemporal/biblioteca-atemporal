@@ -56,11 +56,24 @@ test("protected pages redirect anonymous visitors to login", async () => {
     "/trilhas/knowledge-transfer",
   ]) {
     const response = await request(path);
-    assert.ok([302, 303, 307, 308].includes(response.status),
-      `${path} must redirect unauthenticated requests, got ${response.status}`);
-    const target = new URL(response.headers.get("location") ?? "", base);
-    assert.equal(target.origin, base.origin);
-    assert.equal(target.pathname, "/entrar", `${path} must redirect to login`);
+    if ([302, 303, 307, 308].includes(response.status)) {
+      const target = new URL(response.headers.get("location") ?? "", base);
+      assert.equal(target.origin, base.origin);
+      assert.equal(target.pathname, "/entrar", `${path} must redirect to login`);
+    } else {
+      // Next.js App Router may already have streamed the loading shell (200).
+      // In that case redirect() is encoded as a NEXT_REDIRECT flight instruction
+      // or an HTML refresh tag, and protected content must still be absent.
+      // https://nextjs.org/docs/app/api-reference/functions/redirect
+      assert.equal(response.status, 200, `${path} returned unexpected status`);
+      const html = await response.text();
+      const flightRedirect = /NEXT_REDIRECT/.test(html) && /\\?\/entrar/.test(html);
+      const metaRedirect = /<meta[^>]*http-equiv=["']refresh["'][^>]*\/entrar/i.test(html);
+      assert.ok(flightRedirect || metaRedirect,
+        `${path} returned 200 without a verified login redirect instruction`);
+      assert.doesNotMatch(html, /Seu repertório <em>continua aqui|GERENCIAR USUÁRIOS|SESSÃO<\/strong> autenticada/i,
+        `${path} must not render protected dashboard content`);
+    }
   }
 });
 
