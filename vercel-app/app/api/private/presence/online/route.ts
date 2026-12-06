@@ -1,12 +1,13 @@
 import { can } from "../../../../../lib/permissions";
 import { NextResponse } from "next/server";
-import { auth } from "../../../../../auth";
+import { auth, authConfigured } from "../../../../../auth";
 import { roleForEmailAsync } from "../../../../../lib/access";
 import { databaseConfigured, dbQuery } from "../../../../../lib/database";
 export const dynamic="force-dynamic";
 type PresenceRow={email:string;name:string;role:string;section:string;last_seen_at:string;online:boolean};
 export async function GET(){
   const headers={"Cache-Control":"private, no-store"};
+  if(!authConfigured)return NextResponse.json({error:"Unavailable"},{status:503,headers});
   const session=await auth();
   if(!session?.user?.email || !can(await roleForEmailAsync(session.user.email),"analytics:read"))
     return NextResponse.json({error:"Forbidden"},{status:403,headers});
