@@ -155,3 +155,8 @@ jobs:
             cat /tmp/biblioteca-persistent-smoke.log
             exit 1
           fi
+          if ! SMOKE_BASE_URL=http://127.0.0.1:3791 node --test --test-concurrency=1 scripts/http-reset-flow.mjs; then
+            echo "::error::Synthetic password reset Server Action flow failed"
+            cat /tmp/biblioteca-persistent-smoke.log
+            exit 1
+          fi
