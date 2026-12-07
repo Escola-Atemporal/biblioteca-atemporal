@@ -16,12 +16,13 @@ export default function InvitationForm({ token, email }: { token: string; email:
       </label>
       <label>
         Defina sua senha
-        <input name="password" type="password" placeholder="Pelo menos 12 caracteres" minLength={12} maxLength={256} autoComplete="new-password" required />
+        <input name="password" type="password" placeholder="Pelo menos 15 caracteres" minLength={15} maxLength={256} autoComplete="new-password" required />
       </label>
       <label>
         Confirme sua senha
-        <input name="confirmation" type="password" placeholder="Repita a senha" minLength={12} maxLength={256} autoComplete="new-password" required />
+        <input name="confirmation" type="password" placeholder="Repita a senha" minLength={15} maxLength={256} autoComplete="new-password" required />
       </label>
+      <p>Escolha uma frase longa, com 15 a 256 caracteres. Espaços são permitidos; não exigimos combinações de símbolos.</p>
       {state.message && <p className="admin-atm-activation-error" role="alert">{state.message}</p>}
       <button className="admin-atm-primary" type="submit" disabled={pending}>{pending ? "Ativando..." : "Ativar meu acesso"} <span aria-hidden="true">↗</span></button>
     </form>
