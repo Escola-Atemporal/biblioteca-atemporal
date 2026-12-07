@@ -29,6 +29,16 @@ docker exec -e PGPASSWORD="$PGPASSWORD" "$CI_POSTGRES_CONTAINER" \
   --format=custom --no-owner --no-acl > "$temp_dir/biblioteca-ci.dump"
 test -s "$temp_dir/biblioteca-ci.dump"
 
+# The archive must be readable and contain all required tables before restore.
+docker exec -i -e PGPASSWORD="$PGPASSWORD" "$CI_POSTGRES_CONTAINER" \
+  pg_restore --list < "$temp_dir/biblioteca-ci.dump" > "$temp_dir/archive-toc.txt"
+for table in app_users content_records audit_events; do
+  if ! grep -Eq " TABLE public $table " "$temp_dir/archive-toc.txt"; then
+    echo "::error::Backup archive missing required table: $table" >&2
+    exit 1
+  fi
+done
+
 docker exec -e PGPASSWORD="$PGPASSWORD" "$CI_POSTGRES_CONTAINER" \
   createdb --username=biblioteca_ci biblioteca_restore_ci
 docker exec -i -e PGPASSWORD="$PGPASSWORD" "$CI_POSTGRES_CONTAINER" \
@@ -44,6 +54,25 @@ for table in app_users content_records audit_events; do
     echo "::error::Restored fixture count differs for $table" >&2
     exit 1
   fi
-  echo "OK: synthetic table $table matches ($restored_rows rows)"
+  if [[ "$source_rows" -eq 0 ]]; then
+    echo "::error::Synthetic fixture has no records in $table; restore check is not meaningful" >&2
+    exit 1
+  fi
+
+  case "$table" in
+    app_users) pk="identity_subject" ;;
+    content_records) pk="id" ;;
+    audit_events) pk="id" ;;
+  esac
+  sql="SELECT COALESCE(md5(string_agg(row_to_json(t)::text, '|' ORDER BY t.${pk}::text)), md5('')) FROM public.${table} AS t"
+  source_digest="$(docker exec -e PGPASSWORD="$PGPASSWORD" "$CI_POSTGRES_CONTAINER" \
+    psql --username=biblioteca_ci --dbname=biblioteca_ci -Atqc "$sql")"
+  restored_digest="$(docker exec -e PGPASSWORD="$PGPASSWORD" "$CI_POSTGRES_CONTAINER" \
+    psql --username=biblioteca_ci --dbname=biblioteca_restore_ci -Atqc "$sql")"
+  if [[ -z "$source_digest" || "$source_digest" != "$restored_digest" ]]; then
+    echo "::error::Restored row fingerprint differs for $table" >&2
+    exit 1
+  fi
+  echo "OK: synthetic table $table matches in count and complete row fingerprint ($restored_rows rows)"
 done
-echo "OK: disposable PostgreSQL 16 dump and restore passed (no production data)."
+echo "OK: disposable PostgreSQL 16 dump and restore passed (synthetic rows, no production data)."
