@@ -6,7 +6,8 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { Pool } from "pg";
+import pg from "pg";
+const { Pool } = pg;
 
 const expected = "postgresql://biblioteca_ci:ci_only_not_production@127.0.0.1:5432/biblioteca_ci";
 assert.equal(process.env.CI, "true", "CI is required");
