@@ -62,6 +62,13 @@ try {
     "email text NOT NULL,context text,created_at timestamptz DEFAULT now()," +
     "status text NOT NULL DEFAULT 'pending')",
   );
+  // Presence route contract; no real member records in this disposable DB.
+  await client.query([
+    "CREATE TABLE biblioteca_user_presence (",
+    "email text PRIMARY KEY, role text NOT NULL,",
+    "section text NOT NULL, last_seen_at timestamptz NOT NULL DEFAULT now(),",
+    "updated_at timestamptz NOT NULL DEFAULT now())",
+  ].join(" "));
   // Transactional recovery schema, structurally matched to the Neon metadata.
   await client.query([
     "CREATE TABLE biblioteca_access_audit (",
