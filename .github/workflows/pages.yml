@@ -11,6 +11,8 @@ on:
       - 'vercel-app/data/catalogo-publico.json'
       - 'scripts/public-catalog-policy.mjs'
       - 'scripts/test-public-catalog.mjs'
+      - 'scripts/test-public-artifact.mjs'
+      - 'scripts/verify-public-artifact.mjs'
       - '.github/workflows/pages.yml'
   pull_request:
     paths:
@@ -20,6 +22,8 @@ on:
       - 'vercel-app/data/catalogo-publico.json'
       - 'scripts/public-catalog-policy.mjs'
       - 'scripts/test-public-catalog.mjs'
+      - 'scripts/test-public-artifact.mjs'
+      - 'scripts/verify-public-artifact.mjs'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -40,10 +44,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Validar o contrato publico e sua copia no Next.js
+      - name: Validar fontes e cenarios de vazamento no pacote publico
         run: |
-          node --test scripts/test-public-catalog.mjs
+          node --test scripts/test-public-catalog.mjs scripts/test-public-artifact.mjs
           node scripts/public-catalog-policy.mjs
+      - name: Montar pacote estatico e impedir arquivos nao aprovados
+        run: |
+          mkdir -p _site/data
+          cp index.html _site/index.html
+          cp acervo.html _site/acervo.html
+          cp .nojekyll _site/.nojekyll
+          cp data/catalogo-publico.json _site/data/catalogo-publico.json
+          node scripts/verify-public-artifact.mjs _site
 
   deploy:
     name: Publicar site estatico
@@ -70,6 +82,8 @@ jobs:
           cp .nojekyll _site/.nojekyll
           mkdir -p _site/data
           cp data/catalogo-publico.json _site/data/catalogo-publico.json
+      - name: Revalidar pacote real imediatamente antes do envio ao Pages
+        run: node scripts/verify-public-artifact.mjs _site
       - name: Enviar arquivos para publicacao
         uses: actions/upload-pages-artifact@v4
         with:
