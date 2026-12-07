@@ -1,0 +1,35 @@
+name: Biblioteca — smoke de leitura após deploy Render
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: biblioteca-smoke-manual
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    name: Conferir rotas públicas e negar acesso anônimo
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validar destinos permitidos e ausência de escritas
+        run: node --test scripts/test-post-deploy-smoke.mjs
+      - name: Smoke somente leitura do domínio institucional
+        env:
+          POST_DEPLOY_SMOKE_BASE: "https://biblioteca-atemporal-institucional.onrender.com"
+        run: |
+          set -euo pipefail
+          node scripts/post-deploy-smoke.mjs
+      - name: Orientação operacional
+        run: |
+          echo "Este teste verifica páginas públicas, liveness e negação a anônimos."
+          echo "Não confirma login de usuários reais, banco, Drive ou restore do Neon."
+          echo "Executar manualmente após deployment Render confirmado; não é webhook."
