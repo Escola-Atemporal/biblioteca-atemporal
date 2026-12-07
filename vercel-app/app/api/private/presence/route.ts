@@ -19,7 +19,15 @@ export async function POST(request:NextRequest) {
   if (origin) {
     try {
       const parsed = new URL(origin);
-      allowedOrigin = parsed.origin === new URL(request.url).origin &&
+      // Next.js may normalize request.url to localhost behind a proxy.
+      // AUTH_URL is the authoritative external origin when configured.
+      const configuredUrl = process.env.AUTH_URL?.trim();
+      const host = request.headers.get("host");
+      const requestProtocol = new URL(request.url).protocol;
+      const expected = configuredUrl
+        ? new URL(configuredUrl).origin
+        : host ? new URL(requestProtocol + "//" + host).origin : null;
+      allowedOrigin = expected !== null && parsed.origin === expected &&
         parsed.pathname === "/" && !parsed.search && !parsed.hash &&
         !parsed.username && !parsed.password;
     } catch { /* malformed Origin is forbidden, never a 500 */ }
