@@ -3,6 +3,7 @@ import { randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import { databaseConfigured, dbQuery } from "./database";
 import type { Role } from "./access";
 import { validateNewPassword } from "./password-policy";
+import { recordAuthenticationEvent } from "./auth-audit";
 
 export type ContaComSenha = {
   email: string;
@@ -109,7 +110,10 @@ export async function autenticarComSenha(emailInput: unknown, passwordInput: unk
   const email = emailInput.trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return null;
   if (passwordInput.length < 10 || passwordInput.length > 256) return null;
-  if (isRateLimited(email)) return null;
+  if (isRateLimited(email)) {
+    await recordAuthenticationEvent("login_rate_limited", email, "credentials");
+    return null;
+  }
 
   let account: { email: string; name: string; hash: string } | null = null;
   if (databaseConfigured) {
@@ -120,7 +124,11 @@ export async function autenticarComSenha(emailInput: unknown, passwordInput: unk
       );
       if (user) {
         // A disabled account or a pending invitation always overrides bootstrap credentials.
-        if (!user.active || !user.password_hash) { recordFailure(email); return null; }
+        if (!user.active || !user.password_hash) {
+          recordFailure(email);
+          await recordAuthenticationEvent("login_rejected", email, "credentials");
+          return null;
+        }
         account = { email: user.email, name: user.display_name, hash: user.password_hash };
       }
     } catch {
@@ -136,7 +144,11 @@ export async function autenticarComSenha(emailInput: unknown, passwordInput: unk
   if (account) {
     try { valid = matchesPassword(passwordInput, account.hash); } catch { valid = false; }
   }
-  if (!account || !valid) { recordFailure(email); return null; }
+  if (!account || !valid) {
+    recordFailure(email);
+    await recordAuthenticationEvent("login_rejected", email, "credentials");
+    return null;
+  }
   attempts.delete(email);
   return { id: account.email, email: account.email, name: account.name };
 }

@@ -51,6 +51,7 @@ jobs:
           node --test scripts/test-institutional-links.mjs
           node --experimental-strip-types --test scripts/test-password-policy.mjs
           node --test scripts/test-password-integration.mjs
+          node --experimental-strip-types --test scripts/test-trail-rbac.mjs
       - name: Validar imagens e compilar Next.js
         run: npm run build
       - name: Homologar rotas HTTP sem credenciais contra servidor local

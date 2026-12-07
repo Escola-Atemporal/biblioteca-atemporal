@@ -4,6 +4,7 @@ import Credentials from "next-auth/providers/credentials";
 import { roleForEmailAsync } from "./lib/access";
 import { autenticarComSenha, senhaConfigurada } from "./lib/password-login";
 import { dbQuery, databaseConfigured } from "./lib/database";
+import { recordAuthenticationEvent } from "./lib/auth-audit";
 
 const oauthReady = Boolean(
   process.env.AUTH_SECRET && process.env.AUTH_GOOGLE_ID && process.env.AUTH_GOOGLE_SECRET,
@@ -64,10 +65,19 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       return token;
     },
     async signIn({ user, account, profile }) {
-      if (!(await roleForEmailAsync(user.email))) return false;
-      if (account?.provider === "credentials") return passwordReady;
-      if (account?.provider === "google") return profile?.email_verified === true;
-      return false;
+      const role = await roleForEmailAsync(user.email);
+      const provider = account?.provider;
+      const accepted = Boolean(role) && (
+        provider === "credentials" ? passwordReady :
+        provider === "google" ? profile?.email_verified === true : false
+      );
+      if (accepted && (provider === "credentials" || provider === "google")) {
+        await recordAuthenticationEvent("login_success", user.email, provider);
+      } else if (!accepted && provider === "google") {
+        // Never persist unknown/unverified e-mail addresses in plain text.
+        await recordAuthenticationEvent("login_rejected", user.email, "google");
+      }
+      return accepted;
     },
     async session({ session }) {
       // /painel and /api/private/status recheck roleForEmail for every request.
