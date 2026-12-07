@@ -1,0 +1,6 @@
+{
+  "web_liveness": "unknown",
+  "admin_api_readiness": "unknown",
+  "data_integrity": "unknown",
+  "backup_recovery_evidence": "unverified"
+}

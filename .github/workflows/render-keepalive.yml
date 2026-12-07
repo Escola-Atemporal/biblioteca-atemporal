@@ -33,3 +33,49 @@ jobs:
             --user-agent "BibliotecaAtemporal-GitHubActions-Keepalive/1.0" \
             "https://biblioteca-atemporal-institucional.onrender.com/"
           echo "Biblioteca respondeu. A presenca na plataforma nao foi modificada."
+      - name: Validar endpoint publico de liveness, JSON e no-store
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp_headers="$(mktemp)"
+          tmp_body="$(mktemp)"
+          trap 'rm -f "$tmp_headers" "$tmp_body"' EXIT
+          curl --fail --silent --show-error \
+            --retry 1 --retry-delay 5 \
+            --connect-timeout 15 --max-time 90 \
+            --header "Accept: application/json" \
+            --header "Cache-Control: no-cache" \
+            --dump-header "$tmp_headers" \
+            --output "$tmp_body" \
+            --user-agent "BibliotecaAtemporal-GitHubActions-Health/1.0" \
+            "https://biblioteca-atemporal-institucional.onrender.com/api/health"
+          python3 - "$tmp_headers" "$tmp_body" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          headers = Path(sys.argv[1]).read_text(encoding="utf-8")
+          header_blocks = headers.replace("\r\n", "\n").split("\n\n")
+          response_headers = next((block for block in reversed(header_blocks) if block.strip()), "")
+          lines = response_headers.splitlines()
+          if not lines or " 200 " not in (" " + lines[0] + " "):
+              raise SystemExit("Health check failed: unexpected HTTP status")
+          meta = {}
+          for line in lines[1:]:
+              if ":" in line:
+                  key, value = line.split(":", 1)
+                  meta[key.strip().lower()] = value.strip().lower()
+          if "application/json" not in meta.get("content-type", ""):
+              raise SystemExit("Health check failed: invalid content type")
+          if "no-store" not in meta.get("cache-control", ""):
+              raise SystemExit("Health check failed: response is cacheable")
+          if meta.get("x-content-type-options") != "nosniff":
+              raise SystemExit("Health check failed: missing nosniff header")
+          try:
+              data = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+          except (OSError, ValueError):
+              raise SystemExit("Health check failed: response is not JSON")
+          if data != {"service": "biblioteca-web", "status": "ok"}:
+              raise SystemExit("Health check failed: unexpected public health contract")
+          print("OK: web liveness valid; no backend or login readiness inferred.")
+          PY
