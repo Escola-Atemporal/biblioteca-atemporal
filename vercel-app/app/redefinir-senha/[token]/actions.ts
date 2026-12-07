@@ -4,6 +4,7 @@ import {createHash} from "node:crypto";
 import {redirect} from "next/navigation";
 import {databaseConfigured,transaction} from "../../../lib/database";
 import {hashPassword} from "../../../lib/password-login";
+import {validateNewPassword} from "../../../lib/password-policy";
 import {createEmail,emailOrigin,enqueueEmail,sendEmailBatch} from "../../../lib/email";
 
 export type ChangePasswordState={ok:boolean;message:string};
@@ -15,8 +16,10 @@ export async function finishPasswordReset(_state:ChangePasswordState,form:FormDa
   const confirmation=String(form.get("confirmation")??"");
   if(!databaseConfigured||!TOKEN.test(token))
     return {ok:false,message:"Este link não é válido."};
-  if(password.length<12||password.length>256||confirmation!==password)
-    return {ok:false,message:"Use pelo menos 12 caracteres e repita exatamente a senha escolhida."};
+  if(confirmation!==password)
+    return {ok:false,message:"A confirmação não corresponde à nova senha."};
+  const policy=validateNewPassword(password);
+  if(!policy.ok)return {ok:false,message:policy.message};
   const tokenHash=createHash("sha256").update(token).digest("hex");
   const passwordHash=hashPassword(password);
   let changed:{ok:boolean;mailId:string|null}={ok:false,mailId:null};
