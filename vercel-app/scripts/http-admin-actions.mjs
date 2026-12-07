@@ -39,7 +39,7 @@ function client() {
   };
 }
 
-async function login(request, email) {
+async function login(request, email, suppliedPassword = password) {
   const csrf = await request("/api/auth/csrf");
   assert.equal(csrf.status, 200);
   const token = (await csrf.json()).csrfToken;
@@ -47,7 +47,7 @@ async function login(request, email) {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded", Origin: base.origin },
     body: new URLSearchParams({
-      csrfToken: token, email, password,
+      csrfToken: token, email, password: suppliedPassword,
       callbackUrl: new URL("/painel", base).href, json: "true",
     }),
   });
@@ -118,7 +118,7 @@ test("admin form changes persisted role, refuses curator escalation and avoids d
   const curator = client();
   const member = client();
   await login(admin, "ci-admin@example.test");
-  await login(curator, "ci-curador@example.test");
+  await login(curator, "ci-curador@example.test", "Different-Synthetic-Password-2026!");
   await login(member, "ci-membro@example.test");
 
   assert.equal((await account("ci-membro@example.test")).role, "experiencialista");
