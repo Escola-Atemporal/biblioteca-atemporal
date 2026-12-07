@@ -23,6 +23,12 @@ export PGPASSWORD="ci_only_not_production"
 temp_dir="$(mktemp -d)"
 trap 'rm -rf "$temp_dir"' EXIT
 
+# All following operations target a disposable CI container with synthetic rows.
+# Guarantee that even the audit table has a nonempty fixture for hash comparison.
+docker exec -e PGPASSWORD="$PGPASSWORD" "$CI_POSTGRES_CONTAINER" \
+  psql --username=biblioteca_ci --dbname=biblioteca_ci --no-psqlrc \
+  -c "INSERT INTO audit_events(actor_subject,action,details) VALUES('ci-restore-fixture','backup.synthetic', '{}'::jsonb)"
+
 # Export only synthetic test records from the CI service container.
 docker exec -e PGPASSWORD="$PGPASSWORD" "$CI_POSTGRES_CONTAINER" \
   pg_dump --username=biblioteca_ci --dbname=biblioteca_ci \
