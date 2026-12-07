@@ -129,6 +129,20 @@ test("admin form changes persisted role, refuses curator escalation and avoids d
   assert.doesNotMatch(deniedHtml, /name="role"[^>]*>/);
   assert.equal((await account("ci-membro@example.test")).role, "experiencialista");
 
+  // A curator with a copied Server Action identifier must also fail the
+  // authorization check on the server, not just be denied the interface.
+  const adminPage = await admin("/painel/usuarios");
+  assert.equal(adminPage.status, 200);
+  const forgedForm = findActionForm(
+    await adminPage.text(), "ci-membro@example.test", "role", "administrador",
+  );
+  await curator("/painel/usuarios", {
+    method: "POST", headers: { Origin: base.origin },
+    body: actionPayload(forgedForm, "ci-membro@example.test", "role", "administrador"),
+  });
+  assert.equal((await account("ci-membro@example.test")).role, "experiencialista",
+    "Curator must not be allowed to change role via a copied action identifier");
+
   const before = await eventCount("ci-membro@example.test", "role_changed");
   await submitForm(admin, "ci-membro@example.test", "role", "curador");
   assert.equal((await account("ci-membro@example.test")).role, "curador");
