@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { redirect } from "next/navigation";
 import { transaction, databaseConfigured } from "../../../lib/database";
 import { hashPassword } from "../../../lib/password-login";
+import { validateNewPassword } from "../../../lib/password-policy";
 import { createEmail, emailOrigin, enqueueEmail, sendEmailBatch } from "../../../lib/email";
 
 type ActivationResult = { ok: boolean; message: string };
@@ -15,9 +16,11 @@ export async function activateInvitation(_previous: ActivationResult, formData: 
   const confirmation = String(formData.get("confirmation") ?? "");
   if (!databaseConfigured) return { ok: false, message: "Convites indisponíveis neste momento." };
   if (!TOKEN_PATTERN.test(token)) return { ok: false, message: "Este convite não é válido." };
-  if (password.length < 12 || password.length > 256 || password !== confirmation) {
-    return { ok: false, message: "Use uma senha de pelo menos 12 caracteres e confirme-a corretamente." };
+  if (password !== confirmation) {
+    return { ok: false, message: "A confirmação não corresponde à nova senha." };
   }
+  const policy = validateNewPassword(password);
+  if (!policy.ok) return { ok: false, message: policy.message };
   const hash = createHash("sha256").update(token).digest("hex");
   const passwordHash = hashPassword(password);
   let activation: {activated:boolean;mailId:string|null} = {activated:false,mailId:null};

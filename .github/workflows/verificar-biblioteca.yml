@@ -49,6 +49,8 @@ jobs:
           node --experimental-strip-types --test tests/permissions.test.mjs
           node --test scripts/test-security-headers.mjs
           node --test scripts/test-institutional-links.mjs
+          node --experimental-strip-types --test scripts/test-password-policy.mjs
+          node --test scripts/test-password-integration.mjs
       - name: Validar imagens e compilar Next.js
         run: npm run build
       - name: Homologar rotas HTTP sem credenciais contra servidor local

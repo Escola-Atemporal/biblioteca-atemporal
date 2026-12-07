@@ -99,6 +99,24 @@ test("single-use reset form changes password and enqueues only encrypted notific
   const actionFields = serverActionFields(html);
   assert.ok(actionFields.length > 0, "Missing Server Action fields in HTML");
 
+  // A valid token must not be consumed when a predictable or weak password is submitted.
+  for (const weakPassword of ["menos-de-15", "Biblioteca Atemporal"]) {
+    const attempt = new FormData();
+    for (const [key, value] of actionFields) attempt.set(key, value);
+    attempt.set("token", token);
+    attempt.set("password", weakPassword);
+    attempt.set("confirmation", weakPassword);
+    const rejected = await send("/redefinir-senha/" + token, {
+      method: "POST", headers: { Origin: base.origin }, body: attempt,
+    });
+    assert.equal(rejected.status, 200, "Invalid passphrase must return a form error");
+    const unchanged = await db.query(
+      "SELECT used_at IS NULL AS available FROM biblioteca_password_resets WHERE token_hash=$1",
+      [tokenHash],
+    );
+    assert.equal(unchanged.rows[0]?.available, true, "Weak password consumed the reset token");
+  }
+
   const body = new FormData();
   for (const [key, value] of actionFields) body.set(key, value);
   body.set("token", token);

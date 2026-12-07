@@ -2,6 +2,7 @@ import "server-only";
 import { randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import { databaseConfigured, dbQuery } from "./database";
 import type { Role } from "./access";
+import { validateNewPassword } from "./password-policy";
 
 export type ContaComSenha = {
   email: string;
@@ -75,9 +76,12 @@ function recordFailure(email: string) {
 }
 
 export function hashPassword(password: string): string {
-  if (password.length < 12 || password.length > 256) throw new Error("Password length invalid");
+  const decision = validateNewPassword(password);
+  if (!decision.ok) throw new Error("Password issuance policy rejected the value");
   const salt = randomBytes(16);
-  const hashed = scryptSync(password, salt, 64, { N: 16384, r: 8, p: 1, maxmem: 64 * 1024 * 1024 });
+  const hashed = scryptSync(decision.normalized, salt, 64, {
+    N: 16384, r: 8, p: 1, maxmem: 64 * 1024 * 1024,
+  });
   return `scrypt:16384:8:1:${salt.toString("hex")}:${hashed.toString("hex")}`;
 }
 
@@ -86,10 +90,17 @@ function matchesPassword(password: string, encoded: string): boolean {
   const parts = encoded.split(":");
   const salt = parts[4];
   const expected = Buffer.from(parts[5], "hex");
-  const actual = scryptSync(password, Buffer.from(salt, "hex"), 64, {
-    N: 16384, r: 8, p: 1, maxmem: 64 * 1024 * 1024,
-  });
-  return expected.length === actual.length && timingSafeEqual(actual, expected);
+  const options = { N: 16384, r: 8, p: 1, maxmem: 64 * 1024 * 1024 };
+  const saltBuffer = Buffer.from(salt, "hex");
+  const original = scryptSync(password, saltBuffer, 64, options);
+  if (expected.length === original.length && timingSafeEqual(original, expected)) return true;
+
+  // Old credentials may have been hashed without Unicode normalization.
+  // Keep their original verification behavior; try NFC as a compatibility fallback.
+  const canonical = password.normalize("NFC");
+  if (canonical === password) return false;
+  const normalized = scryptSync(canonical, saltBuffer, 64, options);
+  return expected.length === normalized.length && timingSafeEqual(normalized, expected);
 }
 
 /** Authenticate persistent accounts first; fall back only to existing bootstrap users. */
