@@ -31,3 +31,15 @@ test("web health endpoint is public, minimal and uncached", () => {
   assert.match(route, /status: "ok"/);
   assert.doesNotMatch(route, /auth\(|dbQuery|DATABASE_URL|process\.env/);
 });
+
+test("scheduled health monitor checks a strict public health contract", () => {
+  const workflow = read(".github/workflows/render-keepalive.yml");
+  const site = "https://biblioteca-atemporal-institucional.onrender.com";
+  assert.ok(workflow.includes('"' + site + '/api/health"'));
+  assert.match(workflow, /--fail --silent --show-error/);
+  assert.match(workflow, /--connect-timeout 15 --max-time 90/);
+  assert.match(workflow, /"no-store" not in meta\.get\("cache-control"/);
+  assert.match(workflow, /data != \{"service": "biblioteca-web", "status": "ok"\}/);
+  assert.match(workflow, /meta\.get\("x-content-type-options"\) != "nosniff"/);
+  assert.doesNotMatch(workflow, /DATABASE_URL|Authorization: Bearer|GMAIL_REFRESH_TOKEN/);
+});
