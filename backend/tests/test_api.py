@@ -128,3 +128,100 @@ def test_ready_hides_database_failures(monkeypatch):
     assert response.status_code == 503
     assert response.json()["detail"] == "Service not ready"
     assert "secret" not in response.text
+
+
+def test_admin_endpoints_never_cache_denials_and_invalid_tokens():
+    """No authentication failures, validation errors or staff records may be cached."""
+    paths = [
+        ("get", "/api/admin/records", None),
+        ("post", "/api/admin/records", DRAFT),
+        ("post", "/api/admin/records/00000000-0000-0000-0000-000000000001/review",
+         {"stage": "rights", "approved": True}),
+    ]
+    for method, path, body in paths:
+        response = getattr(client, method)(path, json=body) if body else client.get(path)
+        assert response.status_code == 401
+        assert response.headers.get("cache-control") == "private, no-store"
+        assert response.headers.get("x-content-type-options") == "nosniff"
+        assert response.headers.get("referrer-policy") == "no-referrer"
+        assert "postgresql:" not in response.text
+
+        forged = getattr(client, method)(
+            path, headers={"Authorization": "Bearer fabricated-ci-token"}, json=body
+        ) if body else client.get(
+            path, headers={"Authorization": "Bearer fabricated-ci-token"}
+        )
+        assert forged.status_code == 401
+        assert forged.headers.get("cache-control") == "private, no-store"
+        assert "fabricated-ci-token" not in forged.text
+
+
+def test_admin_record_validation_errors_are_not_cached():
+    app.dependency_overrides[require_staff] = lambda: ADMIN
+    response = client.post("/api/admin/records", json={**DRAFT, "access_level": "publico"})
+    assert response.status_code == 422
+    assert response.headers.get("cache-control") == "private, no-store"
+    assert response.headers.get("x-content-type-options") == "nosniff"
+
+
+def test_curator_can_only_read_and_create_drafts_not_approve(monkeypatch):
+    """Uses a fake transaction in a disposable unit test, never real DB records."""
+    class FakeCursor:
+        def __init__(self):
+            self.rows = []
+        def execute(self, statement, params=None):
+            self.rows.append((statement, params))
+            return self
+        def fetchall(self):
+            return []
+        def fetchone(self):
+            return {"id": "00000000-0000-0000-0000-000000000001",
+                    "editorial_status": "inventariado"}
+        @contextmanager
+        def transaction(self):
+            yield
+    fake = FakeCursor()
+    @contextmanager
+    def fake_conn():
+        yield fake
+    monkeypatch.setattr(api_module, "conn", fake_conn)
+    app.dependency_overrides[require_staff] = lambda: CURATOR
+
+    listing = client.get("/api/admin/records")
+    assert listing.status_code == 200
+    assert listing.json() == {"items": []}
+    assert listing.headers["cache-control"] == "private, no-store"
+    created = client.post("/api/admin/records", json=DRAFT)
+    assert created.status_code == 201
+    assert created.headers["cache-control"] == "private, no-store"
+    assert created.json()["editorial_status"] == "inventariado"
+    reviewed = client.post(
+        "/api/admin/records/00000000-0000-0000-0000-000000000001/review",
+        json={"stage": "rights", "approved": True}
+    )
+    assert reviewed.status_code == 403
+    assert reviewed.headers["cache-control"] == "private, no-store"
+
+
+def test_admin_review_requires_privilege_and_never_publishes(monkeypatch):
+    class FakeCursor:
+        def execute(self, statement, params=None):
+            return self
+        def fetchone(self):
+            return {"id": UUID("00000000-0000-0000-0000-000000000001"),
+                    "editorial_status": "inventariado"}
+        @contextmanager
+        def transaction(self):
+            yield
+    @contextmanager
+    def fake_conn():
+        yield FakeCursor()
+    monkeypatch.setattr(api_module, "conn", fake_conn)
+    app.dependency_overrides[require_staff] = lambda: ADMIN
+    response = client.post(
+        "/api/admin/records/00000000-0000-0000-0000-000000000001/review",
+        json={"stage": "methodology", "approved": True}
+    )
+    assert response.status_code == 200
+    assert response.json()["published"] is False
+    assert response.headers["cache-control"] == "private, no-store"
