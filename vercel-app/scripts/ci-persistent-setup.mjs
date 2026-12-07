@@ -51,6 +51,23 @@ try {
     "expires_at timestamptz NOT NULL CHECK (expires_at > created_at),",
     "used_at timestamptz)"
   ].join(" "));
+  // Transactional recovery schema, structurally matched to the Neon metadata.
+  await client.query([
+    "CREATE TABLE biblioteca_access_audit (",
+    "id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,",
+    "actor_email text NOT NULL,target_email text,action text NOT NULL,",
+    "details jsonb NOT NULL DEFAULT '{}'::jsonb,created_at timestamptz NOT NULL DEFAULT now())",
+  ].join(" "));
+  await client.query([
+    "CREATE TABLE biblioteca_email_outbox (",
+    "id uuid PRIMARY KEY DEFAULT gen_random_uuid(),kind text NOT NULL,",
+    "recipient text NOT NULL,subject text NOT NULL,encrypted_payload text NOT NULL,",
+    "dedupe_key text NOT NULL UNIQUE,status text NOT NULL DEFAULT 'pending',",
+    "attempts integer NOT NULL DEFAULT 0,last_error text,provider_id text,",
+    "created_at timestamptz NOT NULL DEFAULT now(),",
+    "next_attempt_at timestamptz NOT NULL DEFAULT now(),sent_at timestamptz,",
+    "CONSTRAINT email_status_check CHECK(status IN ('pending','sending','sent','failed')))",
+  ].join(" "));
   for (const account of accounts) {
     await client.query(
       "INSERT INTO biblioteca_access_accounts " +
@@ -59,8 +76,15 @@ try {
       [account.email, account.name, account.role, account.passwordHash],
     );
   }
+  // Dedicated fictional account for the reset flow (never a real user).
+  await client.query(
+    "INSERT INTO biblioteca_access_accounts " +
+    "(email,display_name,role,password_hash,active,created_by) " +
+    "VALUES($1,$2,'experiencialista',$3,true,'ci-only')",
+    ["ci-reset@example.test", "Reset Ficticio", accounts[2].passwordHash],
+  );
   await client.query("COMMIT");
-  process.stdout.write("OK: seeded three synthetic roles in isolated PostgreSQL 16.\n");
+  process.stdout.write("OK: seeded four synthetic accounts and recovery outbox in isolated PostgreSQL 16.\n");
 } catch (error) {
   await client.query("ROLLBACK");
   throw error;
