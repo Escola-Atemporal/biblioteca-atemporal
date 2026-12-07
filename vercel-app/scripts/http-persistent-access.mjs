@@ -203,4 +203,77 @@ test("reset tokens are unique, expirable and consumable once in disposable Postg
   assert.equal(denied.rowCount, 0);
 });
 
+test("six-track access is denied and restored immediately by a persisted override", async () => {
+  const member = browser();
+  const who = "ci-membro@example.test";
+  assert.equal((await login(member, who))?.user?.email, who);
+  const path = "/trilhas/emocoes-e-autoconsciencia";
+  const distinctive = "O que acontece em você antes de decidir?";
+
+  const allowed = await member(path);
+  assert.equal(allowed.status, 200);
+  assert.match(await allowed.text(), /O que acontece em você antes de decidir\?/);
+
+  await db.query(
+    `INSERT INTO biblioteca_access_overrides(email,resource,allowed,updated_by)
+     VALUES ($1,'trail:emocoes-e-autoconsciencia',false,$2)
+     ON CONFLICT(email,resource) DO UPDATE SET allowed=EXCLUDED.allowed,updated_at=now()`,
+    [who, "ci-admin@example.test"],
+  );
+  const denied = await member(path);
+  const html = await denied.text();
+  if ([302, 303, 307, 308].includes(denied.status)) {
+    assert.match(denied.headers.get("location") ?? "", /\/painel\?acesso=restrito/);
+  } else {
+    assert.equal(denied.status, 200, "Unexpected denied page response");
+    assert.match(html, /NEXT_REDIRECT/);
+    assert.match(html, /acesso=restrito/);
+  }
+  assert.ok(!html.includes(distinctive), "A denied page exposed protected trail content");
+
+  await db.query(
+    `UPDATE biblioteca_access_overrides SET allowed=true,updated_at=now()
+     WHERE email=$1 AND resource='trail:emocoes-e-autoconsciencia'`,
+    [who],
+  );
+  const reallowed = await member(path);
+  assert.equal(reallowed.status, 200);
+  assert.match(await reallowed.text(), /O que acontece em você antes de decidir\?/);
+});
+
+test("login audit stores successful identity but pseudonymizes unknown failed attempts", async () => {
+  const admin = browser();
+  const email = "ci-admin@example.test";
+  assert.equal((await login(admin, email))?.user?.email, email);
+  const success = await db.query(
+    `SELECT actor_email,target_email,details FROM biblioteca_access_audit
+     WHERE action='login_success' AND target_email=$1 ORDER BY id DESC LIMIT 1`,
+    [email],
+  );
+  assert.equal(success.rows.length, 1);
+  assert.equal(success.rows[0].actor_email, email);
+  assert.equal(success.rows[0].details.provider, "credentials");
+
+  const unknown = "ci-unknown-login@example.test";
+  for (let i = 0; i < 8; i++) {
+    const visitor = browser();
+    assert.equal((await login(visitor, unknown, "Invalid synthetic password only"))?.user?.email, undefined);
+  }
+  const failures = await db.query(
+    `SELECT actor_email,target_email,action,details FROM biblioteca_access_audit
+     WHERE action IN ('login_rejected','login_rate_limited') ORDER BY id DESC`,
+  );
+  const actions = new Set(failures.rows.map(row => row.action));
+  assert.ok(actions.has("login_rejected"), "Expected a rejected-login audit event");
+  assert.ok(actions.has("login_rate_limited"), "Expected a rate-limit audit event");
+  for (const row of failures.rows) {
+    assert.match(row.actor_email, /^auth:[0-9a-f]{32}$/);
+    assert.equal(row.target_email, null, "Failed login must not store supplied email in clear text");
+    assert.deepEqual(row.details, { provider: "credentials" });
+  }
+  const stored = JSON.stringify(failures.rows);
+  assert.ok(!stored.includes(unknown));
+  assert.ok(!stored.includes("Invalid synthetic password only"));
+});
+
 test.after(async () => { await db.end(); });
