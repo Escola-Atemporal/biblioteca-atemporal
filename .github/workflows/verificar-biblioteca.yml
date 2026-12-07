@@ -168,3 +168,8 @@ jobs:
             cat /tmp/biblioteca-persistent-smoke.log
             exit 1
           fi
+          if ! SMOKE_BASE_URL=http://127.0.0.1:3791 node --test --test-concurrency=1 scripts/http-private-endpoints.mjs; then
+            echo "::error::Private API authorization and Origin smoke checks failed"
+            cat /tmp/biblioteca-persistent-smoke.log
+            exit 1
+          fi

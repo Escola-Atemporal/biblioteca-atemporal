@@ -23,11 +23,27 @@ export PGPASSWORD="ci_only_not_production"
 temp_dir="$(mktemp -d)"
 trap 'rm -rf "$temp_dir"' EXIT
 
+# All following operations target a disposable CI container with synthetic rows.
+# Guarantee that even the audit table has a nonempty fixture for hash comparison.
+docker exec -e PGPASSWORD="$PGPASSWORD" "$CI_POSTGRES_CONTAINER" \
+  psql --username=biblioteca_ci --dbname=biblioteca_ci --no-psqlrc \
+  -c "INSERT INTO audit_events(actor_subject,action,details) VALUES('ci-restore-fixture','backup.synthetic', '{}'::jsonb)"
+
 # Export only synthetic test records from the CI service container.
 docker exec -e PGPASSWORD="$PGPASSWORD" "$CI_POSTGRES_CONTAINER" \
   pg_dump --username=biblioteca_ci --dbname=biblioteca_ci \
   --format=custom --no-owner --no-acl > "$temp_dir/biblioteca-ci.dump"
 test -s "$temp_dir/biblioteca-ci.dump"
+
+# The archive must be readable and contain all required tables before restore.
+docker exec -i -e PGPASSWORD="$PGPASSWORD" "$CI_POSTGRES_CONTAINER" \
+  pg_restore --list < "$temp_dir/biblioteca-ci.dump" > "$temp_dir/archive-toc.txt"
+for table in app_users content_records audit_events; do
+  if ! grep -Eq " TABLE public $table " "$temp_dir/archive-toc.txt"; then
+    echo "::error::Backup archive missing required table: $table" >&2
+    exit 1
+  fi
+done
 
 docker exec -e PGPASSWORD="$PGPASSWORD" "$CI_POSTGRES_CONTAINER" \
   createdb --username=biblioteca_ci biblioteca_restore_ci
@@ -44,6 +60,25 @@ for table in app_users content_records audit_events; do
     echo "::error::Restored fixture count differs for $table" >&2
     exit 1
   fi
-  echo "OK: synthetic table $table matches ($restored_rows rows)"
+  if [[ "$source_rows" -eq 0 ]]; then
+    echo "::error::Synthetic fixture has no records in $table; restore check is not meaningful" >&2
+    exit 1
+  fi
+
+  case "$table" in
+    app_users) pk="identity_subject" ;;
+    content_records) pk="id" ;;
+    audit_events) pk="id" ;;
+  esac
+  sql="SELECT COALESCE(md5(string_agg(row_to_json(t)::text, '|' ORDER BY t.${pk}::text)), md5('')) FROM public.${table} AS t"
+  source_digest="$(docker exec -e PGPASSWORD="$PGPASSWORD" "$CI_POSTGRES_CONTAINER" \
+    psql --username=biblioteca_ci --dbname=biblioteca_ci -Atqc "$sql")"
+  restored_digest="$(docker exec -e PGPASSWORD="$PGPASSWORD" "$CI_POSTGRES_CONTAINER" \
+    psql --username=biblioteca_ci --dbname=biblioteca_restore_ci -Atqc "$sql")"
+  if [[ -z "$source_digest" || "$source_digest" != "$restored_digest" ]]; then
+    echo "::error::Restored row fingerprint differs for $table" >&2
+    exit 1
+  fi
+  echo "OK: synthetic table $table matches in count and complete row fingerprint ($restored_rows rows)"
 done
-echo "OK: disposable PostgreSQL 16 dump and restore passed (no production data)."
+echo "OK: disposable PostgreSQL 16 dump and restore passed (synthetic rows, no production data)."

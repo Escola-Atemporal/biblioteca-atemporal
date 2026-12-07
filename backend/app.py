@@ -38,6 +38,20 @@ app.add_middleware(
     CORSMiddleware, allow_origins=[ALLOW_ORIGIN] if ALLOW_ORIGIN else [], allow_credentials=False,
     allow_methods=["GET", "POST"], allow_headers=["Authorization", "Content-Type"]
 )
+
+@app.middleware("http")
+async def protect_private_response_headers(request: Request, call_next):
+    """Disallow browser/proxy caches and content sniffing for administrative data.
+
+    Applies to positive responses, denied requests, and validation failures.
+    This does not replace OIDC authentication or staff role checks.
+    """
+    response = await call_next(request)
+    if request.url.path.startswith("/api/admin/"):
+        response.headers["Cache-Control"] = "private, no-store"
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Referrer-Policy"] = "no-referrer"
+    return response
 bearer = HTTPBearer(auto_error=False)
 jwks = PyJWKClient(OIDC_JWKS_URL, cache_jwk_set=True, lifespan=300) if ADMIN_API_ENABLED else None
 ROLES = {"administrator", "curator"}
