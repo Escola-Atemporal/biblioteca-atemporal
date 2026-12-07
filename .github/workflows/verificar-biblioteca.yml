@@ -163,3 +163,8 @@ jobs:
             cat /tmp/biblioteca-persistent-smoke.log
             exit 1
           fi
+          if ! SMOKE_BASE_URL=http://127.0.0.1:3791 node --test --test-concurrency=1 scripts/http-admin-actions.mjs; then
+            echo "::error::Synthetic admin role/deactivation Server Action flow failed"
+            cat /tmp/biblioteca-persistent-smoke.log
+            exit 1
+          fi
