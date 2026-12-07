@@ -6,7 +6,7 @@ import { auth } from "../../../auth";
 import { roleForEmailAsync, type Role } from "../../../lib/access";
 import { databaseConfigured, dbQuery, transaction } from "../../../lib/database";
 import { revalidatePath } from "next/cache";
-import { createEmail, emailConfigured, emailOrigin, enqueueEmail, sendEmailBatch } from "../../../lib/email";
+import { createEmail, emailConfigured, emailOrigin, enqueueEmail, sendEmailBatch, type EmailInput } from "../../../lib/email";
 
 export type InviteResult = {
   ok: boolean;
@@ -161,71 +161,148 @@ export async function createAccessInvite(_previous: InviteResult, formData: Form
   }
 }
 
-export async function setAccountActive(formData:FormData):Promise<void>{
-  const actor=await requireAdmin();
-  const email=String(formData.get("email")??"").trim().toLowerCase();
-  const action=String(formData.get("action")??"");
-  if(!EMAIL.test(email)||email===actor||!["activate","deactivate"].includes(action))return;
-  const active=action==="activate";
-  let mailId:string|null=null;
-  await transaction(async(client)=>{
-    const updated=await client.query<{email:string;display_name:string}>(
-      `UPDATE biblioteca_access_accounts
-       SET active=$1,updated_at=now()
-       WHERE email=$2 AND ($1::boolean=false OR password_hash IS NOT NULL)
-       RETURNING email,display_name`,
-      [active,email],
-    );
-    const person=updated.rows[0];if(!person)return;
-    if(!active){
-      await client.query("UPDATE biblioteca_access_invites SET used_at=now() WHERE email=$1 AND used_at IS NULL",[email]);
-      await client.query("UPDATE biblioteca_password_resets SET used_at=now() WHERE email=$1 AND used_at IS NULL",[email]);
-    }
-    await client.query(
-      `INSERT INTO biblioteca_access_audit(actor_email,target_email,action)
-       VALUES($1,$2,$3)`,[actor,email,active?"account_activated":"account_deactivated"],
-    );
-    mailId=await enqueueEmail(client,createEmail(
-      "access_status",email,active?"Seu acesso foi reativado | Biblioteca Atemporal":"Seu acesso foi suspenso | Biblioteca Atemporal",
-      {eyebrow:"Situação do seu acesso",
-       greeting:`Olá, ${person.display_name}.`,
-       paragraphs:active
-        ?["A administração da Escola Atemporal reativou sua conta na Biblioteca.","Você já pode entrar usando seu e-mail e sua senha. Se tiver dificuldade, solicite uma recuperação por e-mail."]
-        :["A administração da Escola Atemporal desativou seu acesso à Biblioteca.","Você não conseguirá utilizar sua conta até nova autorização. Se precisar de esclarecimentos, entre em contato diretamente com a equipe."],
-       action:active?{label:"Entrar na Biblioteca",url:`${emailOrigin()}/entrar`}:undefined},
-      `access:status:${randomUUID()}`,
-    ));
-  });
-  await sendEmailBatch([mailId]).catch(()=>[]);
-  revalidatePath("/painel/usuarios");
+/**
+ * Security changes and their audit records must commit independently of the
+ * notification provider/outbox. Notifications are a best-effort follow-up.
+ * The error category is safe to log; never log email addresses or payloads.
+ */
+async function notifyAccountChange(buildMail: () => EmailInput): Promise<void> {
+  try {
+    const mail = buildMail();
+    const id = await transaction((client) => enqueueEmail(client, mail));
+    if (id) await sendEmailBatch([id]).catch(() => []);
+  } catch (error: unknown) {
+    const code = typeof error === "object" && error !== null && "code" in error &&
+      typeof error.code === "string" ? error.code : "unknown";
+    console.error("[biblioteca.admin.notification] enqueue failed; db_code=", code);
+  }
 }
 
-export async function changeAccountRole(formData:FormData):Promise<void>{
-  const actor=await requireAdmin();
-  const email=String(formData.get("email")??"").trim().toLowerCase();
-  const role=String(formData.get("role")??"") as Role;
-  if(!EMAIL.test(email)||email===actor||!ROLES.includes(role))return;
-  let mailId:string|null=null;
-  await transaction(async(client)=>{
-    const updated=await client.query<{display_name:string;active:boolean}>(
-      `UPDATE biblioteca_access_accounts SET role=$1,updated_at=now()
-       WHERE email=$2 AND role<>$1 RETURNING display_name,active`,[role,email],
+/** Serialize administrative status and role operations to protect the last admin. */
+async function lockAccountAdministration(client: import("pg").PoolClient): Promise<void> {
+  await client.query("SELECT pg_advisory_xact_lock(hashtext('biblioteca-access-admin-transitions-v1'))");
+}
+
+async function hasAnotherActiveAdministrator(
+  client: import("pg").PoolClient, targetEmail: string,
+): Promise<boolean> {
+  const result = await client.query<{ other_admins: string }>(
+    "SELECT count(*)::text AS other_admins FROM biblioteca_access_accounts " +
+      "WHERE active=true AND role='administrador' AND email<>$1",
+    [targetEmail],
+  );
+  return Number(result.rows[0]?.other_admins ?? 0) > 0;
+}
+
+export async function setAccountActive(formData: FormData): Promise<void> {
+  const actor = await requireAdmin();
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
+  const action = String(formData.get("action") ?? "");
+  if (!EMAIL.test(email) || email === actor || !["activate", "deactivate"].includes(action)) return;
+  const active = action === "activate";
+
+  const person = await transaction(async (client) => {
+    await lockAccountAdministration(client);
+    const target = await client.query<{
+      email: string; display_name: string; role: Role;
+      active: boolean; has_password: boolean;
+    }>(
+      "SELECT email,display_name,role,active,(password_hash IS NOT NULL) AS has_password " +
+      "FROM biblioteca_access_accounts WHERE email=$1 FOR UPDATE",
+      [email],
     );
-    const person=updated.rows[0];if(!person)return;
-    await client.query(
-      `INSERT INTO biblioteca_access_audit(actor_email,target_email,action,details)
-       VALUES($1,$2,'role_changed',jsonb_build_object('role',$3::text))`,[actor,email,role],
+    const account = target.rows[0];
+    if (!account || account.active === active || (active && !account.has_password)) return null;
+    if (!active && account.role === "administrador" &&
+      !(await hasAnotherActiveAdministrator(client, email))) return null;
+
+    const changed = await client.query<{ email: string; display_name: string }>(
+      "UPDATE biblioteca_access_accounts SET active=$1,updated_at=now() " +
+        "WHERE email=$2 RETURNING email,display_name",
+      [active, email],
     );
-    if(person.active){
-      mailId=await enqueueEmail(client,createEmail(
-        "role_changed",email,"Seu perfil foi atualizado | Biblioteca Atemporal",
-        {eyebrow:"Atualização de permissões",greeting:`Olá, ${person.display_name}.`,
-         paragraphs:[`Seu perfil de acesso foi alterado para ${role}.`,"As permissões são aplicadas automaticamente. Se não reconhece a alteração, fale com a administração da Escola."],
-         action:{label:"Acessar a Biblioteca",url:`${emailOrigin()}/painel`}},
-        `access:role:${randomUUID()}`,
-      ));
+    if (!active) {
+      await client.query(
+        "UPDATE biblioteca_access_invites SET used_at=now() WHERE email=$1 AND used_at IS NULL", [email],
+      );
+      await client.query(
+        "UPDATE biblioteca_password_resets SET used_at=now() WHERE email=$1 AND used_at IS NULL", [email],
+      );
     }
+    await client.query(
+      "INSERT INTO biblioteca_access_audit(actor_email,target_email,action) VALUES($1,$2,$3)",
+      [actor, email, active ? "account_activated" : "account_deactivated"],
+    );
+    return changed.rows[0] ?? null;
   });
-  await sendEmailBatch([mailId]).catch(()=>[]);
+  if (!person) return;
   revalidatePath("/painel/usuarios");
+
+  await notifyAccountChange(() => createEmail(
+    "access_status", email,
+    active ? "Seu acesso foi reativado | Biblioteca Atemporal"
+      : "Seu acesso foi suspenso | Biblioteca Atemporal",
+    {
+      eyebrow: "Situação do seu acesso",
+      greeting: "Olá, " + person.display_name + ".",
+      paragraphs: active
+        ? [
+          "A administração da Escola Atemporal reativou sua conta na Biblioteca.",
+          "Você já pode entrar usando seu e-mail e sua senha. Se tiver dificuldade, solicite uma recuperação por e-mail.",
+        ] : [
+          "A administração da Escola Atemporal desativou seu acesso à Biblioteca.",
+          "Você não conseguirá utilizar sua conta até nova autorização. Se precisar de esclarecimentos, entre em contato diretamente com a equipe.",
+        ],
+      action: active ? { label: "Entrar na Biblioteca", url: emailOrigin() + "/entrar" } : undefined,
+    },
+    "access:status:" + randomUUID(),
+  ));
+}
+
+export async function changeAccountRole(formData: FormData): Promise<void> {
+  const actor = await requireAdmin();
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
+  const role = String(formData.get("role") ?? "") as Role;
+  if (!EMAIL.test(email) || email === actor || !ROLES.includes(role)) return;
+
+  const person = await transaction(async (client) => {
+    await lockAccountAdministration(client);
+    const target = await client.query<{ display_name: string; active: boolean; role: Role }>(
+      "SELECT display_name,active,role FROM biblioteca_access_accounts WHERE email=$1 FOR UPDATE",
+      [email],
+    );
+    const account = target.rows[0];
+    if (!account || account.role === role) return null;
+    if (account.active && account.role === "administrador" && role !== "administrador" &&
+      !(await hasAnotherActiveAdministrator(client, email))) return null;
+
+    const changed = await client.query<{ display_name: string; active: boolean }>(
+      "UPDATE biblioteca_access_accounts SET role=$1,updated_at=now() " +
+      "WHERE email=$2 RETURNING display_name,active",
+      [role, email],
+    );
+    await client.query(
+      "INSERT INTO biblioteca_access_audit(actor_email,target_email,action,details) " +
+      "VALUES($1,$2,'role_changed',jsonb_build_object('role',$3::text))",
+      [actor, email, role],
+    );
+    return changed.rows[0] ?? null;
+  });
+  if (!person) return;
+  revalidatePath("/painel/usuarios");
+  if (!person.active) return;
+
+  await notifyAccountChange(() => createEmail(
+    "role_changed", email, "Seu perfil foi atualizado | Biblioteca Atemporal",
+    {
+      eyebrow: "Atualização de permissões",
+      greeting: "Olá, " + person.display_name + ".",
+      paragraphs: [
+        "Seu perfil de acesso foi alterado para " + role + ".",
+        "As permissões são aplicadas automaticamente. Se não reconhece a alteração, fale com a administração da Escola.",
+      ],
+      action: { label: "Acessar a Biblioteca", url: emailOrigin() + "/painel" },
+    },
+    "access:role:" + randomUUID(),
+  ));
 }

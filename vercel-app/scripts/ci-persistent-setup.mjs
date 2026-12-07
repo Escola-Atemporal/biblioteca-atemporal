@@ -51,6 +51,17 @@ try {
     "expires_at timestamptz NOT NULL CHECK (expires_at > created_at),",
     "used_at timestamptz)"
   ].join(" "));
+  // Minimum read-only UI dependencies for testing the real administrative forms.
+  await client.query(
+    "CREATE TABLE biblioteca_access_invites (" +
+    "email text NOT NULL,used_at timestamptz,expires_at timestamptz NOT NULL)",
+  );
+  await client.query(
+    "CREATE TABLE biblioteca_membership_requests (" +
+    "id uuid PRIMARY KEY DEFAULT gen_random_uuid(),full_name text NOT NULL," +
+    "email text NOT NULL,context text,created_at timestamptz DEFAULT now()," +
+    "status text NOT NULL DEFAULT 'pending')",
+  );
   // Transactional recovery schema, structurally matched to the Neon metadata.
   await client.query([
     "CREATE TABLE biblioteca_access_audit (",
