@@ -92,7 +92,7 @@ test("persisted roles and revocations are enforced on existing authenticated ses
   await db.query("UPDATE biblioteca_access_accounts SET active=false,updated_at=now() WHERE email=$1",
     ["ci-membro@example.test"]);
   const denied = await status(member);
-  assert.equal(denied.code, 403, "Existing member JWT must not bypass disabled database account");
+  assert.equal(denied.code, 401, "A disabled database account must invalidate its existing JWT");
   const freshMember = browser();
   assert.equal((await login(freshMember, "ci-membro@example.test"))?.user?.email, undefined,
     "Disabled member must not be able to create a new session");
@@ -145,13 +145,22 @@ test("individual overrides are reflected in rendered file access, not only in a 
   assert.doesNotMatch(await (await member("/api/private/presence/online")).text(), /"people":\[/);
 });
 
-test("database-backed password hash rotation rejects old credentials", async () => {
+test("password rotation invalidates existing sessions and rejects old credentials", async () => {
   const email = "ci-curador@example.test";
   const newPassword = "Different-Synthetic-Password-2026!";
+  const oldSession = browser();
+  assert.equal((await login(oldSession, email, password))?.user?.email, email);
+  assert.equal((await status(oldSession)).code, 200);
   await db.query(
     "UPDATE biblioteca_access_accounts SET password_hash=$1,password_changed_at=now() WHERE email=$2",
     [newPasswordHash(newPassword), email],
   );
+  const revokedSession = await oldSession("/api/auth/session");
+  assert.equal(revokedSession.status, 200);
+  assert.equal((await revokedSession.json())?.user?.email, undefined,
+    "Previously issued JWT must no longer produce a session after password change");
+  assert.equal((await status(oldSession)).code, 401,
+    "Old cookie must not authorize requests after password reset");
   const oldAttempt = browser();
   assert.equal((await login(oldAttempt, email, password))?.user?.email, undefined,
     "Old password must not authenticate after an updated database password hash");
