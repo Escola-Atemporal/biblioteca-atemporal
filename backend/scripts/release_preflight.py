@@ -47,7 +47,7 @@ def verify_state(raw: object) -> dict:
         raise PreflightError("Invalid release checklist schema")
     if type(raw["schema_version"]) is not int or raw["schema_version"] != 1 or raw["execution_mode"] != "plan_only":
         raise PreflightError("Only schema v1 plan-only checklists are supported")
-    if raw["evidence_scope"] not in {"ci_synthetic", "operator_unverified"}:
+    if not isinstance(raw["evidence_scope"], str) or raw["evidence_scope"] not in {"ci_synthetic", "operator_unverified"}:
         raise PreflightError("Unrecognized evidence scope")
     if not isinstance(raw["candidate_sha"], str) or not SHA.fullmatch(raw["candidate_sha"]):
         raise PreflightError("Candidate commit must be a full Git SHA-1")
