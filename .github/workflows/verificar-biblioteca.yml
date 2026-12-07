@@ -52,6 +52,7 @@ jobs:
           node --experimental-strip-types --test scripts/test-password-policy.mjs
           node --test scripts/test-password-integration.mjs
           node --experimental-strip-types --test scripts/test-trail-rbac.mjs
+          node --test ../scripts/test-post-deploy-smoke.mjs
       - name: Validar imagens e compilar Next.js
         run: npm run build
       - name: Homologar rotas HTTP sem credenciais contra servidor local
@@ -82,6 +83,11 @@ jobs:
           fi
           if ! SMOKE_BASE_URL=http://127.0.0.1:3789 node --test scripts/http-smoke.mjs; then
             echo "::error::Anonymous HTTP smoke failed"
+            cat /tmp/biblioteca-http-smoke.log
+            exit 1
+          fi
+          if ! POST_DEPLOY_SMOKE_BASE=http://127.0.0.1:3789 CI=true POST_DEPLOY_SMOKE_DISPOSABLE=true node ../scripts/post-deploy-smoke.mjs; then
+            echo "::error::Read-only post-deploy contract failed on disposable localhost"
             cat /tmp/biblioteca-http-smoke.log
             exit 1
           fi
