@@ -25,9 +25,9 @@ const blocked = new Set([
   "minhasenha123456", "administrador1234",
 ]);
 const count = [...normalized].length;
-if (count < 15 || count > 256 || /[\\u0000-\\u001F\\u007F]/u.test(normalized)
+if (count < 15 || count > 256 || /[\u0000-\u001F\u007F]/u.test(normalized)
   || blocked.has(normalized.trim().toLowerCase())) {
-  process.stderr.write("Escolha uma senha diferente de 15 a 256 caracteres, sem sequências previsíveis.\\n");
+  process.stderr.write("Escolha uma senha diferente de 15 a 256 caracteres, sem sequências previsíveis.\n");
   process.exit(1);
 }
 const salt = randomBytes(16);
