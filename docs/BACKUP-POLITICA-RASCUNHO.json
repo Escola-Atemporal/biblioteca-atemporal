@@ -1,0 +1,21 @@
+{
+  "status": "draft",
+  "classification": "institutional-review-required",
+  "service": "Biblioteca Atemporal",
+  "primary_database": "Neon - biblioteca-atemporal",
+  "backup_owner": null,
+  "data_protection_reviewer": null,
+  "approved_by": null,
+  "backup_storage_provider": null,
+  "private_offsite_destination": null,
+  "encryption_and_key_custodian": null,
+  "keep_days": null,
+  "daily_backup_frequency": null,
+  "rpo_target_minutes": null,
+  "rto_target_minutes": null,
+  "alert_channel": null,
+  "restore_drill_frequency": null,
+  "legal_hold_procedure": null,
+  "approved_at": null,
+  "implementation_state": "not enabled; no Neon backup created or exported"
+}

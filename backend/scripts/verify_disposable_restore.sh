@@ -35,6 +35,43 @@ docker exec -e PGPASSWORD="$PGPASSWORD" "$CI_POSTGRES_CONTAINER" \
   --format=custom --no-owner --no-acl > "$temp_dir/biblioteca-ci.dump"
 test -s "$temp_dir/biblioteca-ci.dump"
 
+# Evidence manifest hashes synthetic archive bytes only; never exports from Neon.
+python scripts/backup_evidence.py manifest \
+  --archive "$temp_dir/biblioteca-ci.dump" \
+  --out "$temp_dir/biblioteca-ci.manifest.json"
+python scripts/backup_evidence.py verify \
+  --archive "$temp_dir/biblioteca-ci.dump" \
+  --manifest "$temp_dir/biblioteca-ci.manifest.json" \
+  --max-age-hours 1
+
+# CI deliberately simulates a second directory ON THE SAME RUNNER.
+# This is NOT an external/offsite copy or a real backup of institutional data.
+mkdir -m 700 "$temp_dir/secondary-fixture"
+install -m 600 "$temp_dir/biblioteca-ci.dump" "$temp_dir/secondary-fixture/biblioteca-ci.dump"
+install -m 600 "$temp_dir/biblioteca-ci.manifest.json" \
+  "$temp_dir/secondary-fixture/biblioteca-ci.manifest.json"
+python scripts/backup_evidence.py verify \
+  --archive "$temp_dir/secondary-fixture/biblioteca-ci.dump" \
+  --manifest "$temp_dir/secondary-fixture/biblioteca-ci.manifest.json"
+
+# A corrupted copy must be rejected even if metadata still exists.
+install -m 600 "$temp_dir/secondary-fixture/biblioteca-ci.dump" "$temp_dir/tampered.dump"
+printf 'x' >> "$temp_dir/tampered.dump"
+if python scripts/backup_evidence.py verify \
+  --archive "$temp_dir/tampered.dump" \
+  --manifest "$temp_dir/secondary-fixture/biblioteca-ci.manifest.json"; then
+  echo "::error::Tampered synthetic archive was incorrectly accepted" >&2
+  exit 1
+fi
+
+# Demonstrate retention-planning logic only. The approved policy below is
+# a synthetic CI fixture and must NEVER be used for real customer backups.
+printf '{"status":"approved","approved_by":"synthetic-ci-only","keep_days":1}\n' \
+  > "$temp_dir/ci-retention-policy.json"
+python scripts/backup_evidence.py retention-preview \
+  --directory "$temp_dir/secondary-fixture" \
+  --policy "$temp_dir/ci-retention-policy.json"
+
 # The archive must be readable and contain all required tables before restore.
 docker exec -i -e PGPASSWORD="$PGPASSWORD" "$CI_POSTGRES_CONTAINER" \
   pg_restore --list < "$temp_dir/biblioteca-ci.dump" > "$temp_dir/archive-toc.txt"
