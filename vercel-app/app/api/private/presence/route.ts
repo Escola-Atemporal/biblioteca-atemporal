@@ -12,8 +12,19 @@ export async function POST(request:NextRequest) {
   const email=session.user.email.toLowerCase().trim();
   const role=await roleForEmailAsync(email);
   if(!role) return NextResponse.json({error:"Forbidden"},{status:403,headers:noCache});
-  const origin=request.headers.get("origin");
-  if(origin && new URL(origin).host !== request.headers.get("host"))
+  // This is a cookie-authenticated write endpoint. Fail closed if Origin is
+  // missing, malformed or different in scheme/host/port.
+  const origin = request.headers.get("origin");
+  let allowedOrigin = false;
+  if (origin) {
+    try {
+      const parsed = new URL(origin);
+      allowedOrigin = parsed.origin === new URL(request.url).origin &&
+        parsed.pathname === "/" && !parsed.search && !parsed.hash &&
+        !parsed.username && !parsed.password;
+    } catch { /* malformed Origin is forbidden, never a 500 */ }
+  }
+  if (!allowedOrigin)
     return NextResponse.json({error:"Origin forbidden"},{status:403,headers:noCache});
   let section="Biblioteca";
   try {
