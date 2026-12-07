@@ -6,7 +6,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { scryptSync, randomBytes, createHash } from "node:crypto";
-import { Pool } from "pg";
+import pg from "pg";
+const { Pool } = pg;
 
 const expectedDb = "postgresql://biblioteca_ci:ci_only_not_production@127.0.0.1:5432/biblioteca_ci";
 const url = new URL(process.env.SMOKE_BASE_URL ?? "http://127.0.0.1:3791");
@@ -184,8 +185,8 @@ test("reset tokens are unique, expirable and consumable once in disposable Postg
   );
   assert.equal(repeated.rowCount, 0);
   const expired = createHash("sha256").update("ci-expired-reset").digest("hex");
-  await db.query("INSERT INTO biblioteca_password_resets(email,token_hash,expires_at) " +
-    "VALUES($1,$2,now()-interval '1 minute')", [email, expired]);
+  await db.query("INSERT INTO biblioteca_password_resets(email,token_hash,created_at,expires_at) " +
+    "VALUES($1,$2,now()-interval '2 hours',now()-interval '1 hour')", [email, expired]);
   const denied = await db.query(
     "UPDATE biblioteca_password_resets SET used_at=now() " +
     "WHERE token_hash=$1 AND used_at IS NULL AND expires_at>now() RETURNING id", [expired],
