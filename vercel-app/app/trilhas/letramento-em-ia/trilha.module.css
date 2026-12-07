@@ -1,0 +1,27 @@
+.page { overflow-wrap: break-word; }
+.page section[id], .lesson { scroll-margin-top: 5.5rem; }
+.overview { align-self: center; padding: 1.5rem 2rem; border-left: 2px solid #ffd309; color: #fff; }
+.overview h2 { font-size: 1.45rem; margin-top: 0; }
+.overview ol { padding-left: 1.5rem; }
+.overview li { padding: .4rem .2rem; }
+.overview a { color: inherit; text-decoration: underline; text-underline-offset: .22em; }
+.lesson, .panel { background: #faf8f4; color: #242024; padding: clamp(1.25rem, 4vw, 3rem); border-radius: .3rem; line-height: 1.65; }
+.lesson { border-top: 4px solid #634995; margin-top: 2rem; }
+.lesson h3, .panel h3 { margin: .6rem 0 1rem; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.2; color: #201b24; }
+.label { color: #5a397b; font-weight: 700; font-size: .82rem; }
+.case { margin: 1.25rem 0; padding: .5rem 1.25rem; border-left: 3px solid #78509d; background: #f1ebf5; }
+.case h4 { margin: .4rem 0; }
+.lesson p, .panel p { max-width: 82ch; }
+.page details { margin: .9rem 0; border-top: 1px solid #cfc7d2; }
+.page summary { padding: .85rem 0; cursor: pointer; font-weight: 700; }
+.page details li, .panel li { margin-bottom: .5rem; }
+.worksheet label { display: block; font-weight: 600; margin: 1.2rem 0; }
+.worksheet textarea { box-sizing: border-box; display: block; width: 100%; padding: .75rem; margin-top: .45rem; font: inherit; color: #201b24; background: white; border: 1px solid #776c7d; border-radius: 3px; resize: vertical; }
+.worksheet button { padding: .7rem 1.2rem; background: #44265f; color: white; border: 0; border-radius: 3px; font: inherit; cursor: pointer; }
+.worksheet button:disabled { background: #ddd8df; color: #575057; cursor: default; }
+.sources { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px),1fr)); gap: 1rem; }
+.sources li { background: #faf8f4; padding: 1.2rem; border-top: 2px solid #977eb3; color: #292426; margin: 0; }
+.sources a { color: #4b2d6c; text-decoration: underline; font-weight: 700; text-underline-offset: .2em; }
+.sources p { line-height: 1.55; margin: .6rem 0 0; }
+.page :is(a,summary,textarea,button):focus-visible { outline: 3px solid #1286ad; outline-offset: 3px; }
+@media (max-width: 700px) { .overview { padding: .5rem 1rem; margin-bottom: 2rem; } }
