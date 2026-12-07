@@ -97,3 +97,34 @@ def test_cors_is_limited_to_approved_origin():
 def test_schema_discovery_not_public():
     assert client.get("/openapi.json").status_code == 404
     assert client.get("/docs").status_code == 404
+
+def test_ready_requires_admin_configuration(monkeypatch):
+    monkeypatch.setattr(api_module, "ADMIN_API_ENABLED", False)
+    response = client.get("/ready")
+    assert response.status_code == 503
+    assert response.json()["detail"] == "Service not ready"
+
+def test_ready_checks_database_with_safe_response(monkeypatch):
+    monkeypatch.setattr(api_module, "ADMIN_API_ENABLED", True)
+    @contextmanager
+    def healthy_conn():
+        class HealthyDB:
+            def execute(self, statement):
+                assert statement == "SELECT 1"
+        yield HealthyDB()
+    monkeypatch.setattr(api_module, "conn", healthy_conn)
+    response = client.get("/ready")
+    assert response.status_code == 200
+    assert response.json() == {"service": "biblioteca-admin", "status": "ready"}
+
+def test_ready_hides_database_failures(monkeypatch):
+    monkeypatch.setattr(api_module, "ADMIN_API_ENABLED", True)
+    @contextmanager
+    def failed_conn():
+        raise RuntimeError("secret connection string must not be disclosed")
+        yield
+    monkeypatch.setattr(api_module, "conn", failed_conn)
+    response = client.get("/ready")
+    assert response.status_code == 503
+    assert response.json()["detail"] == "Service not ready"
+    assert "secret" not in response.text

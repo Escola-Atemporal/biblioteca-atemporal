@@ -19,7 +19,21 @@ jobs:
   build:
     name: Compilar e verificar tipos
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: biblioteca_ci
+          POSTGRES_USER: biblioteca_ci
+          POSTGRES_PASSWORD: ci_only_not_production
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U biblioteca_ci -d biblioteca_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     defaults:
       run:
         working-directory: vercel-app
@@ -30,5 +44,119 @@ jobs:
           node-version: "24"
       - name: Instalar dependências
         run: npm install --no-audit --no-fund
+      - name: Testar papeis e cabecalhos de seguranca
+        run: |
+          node --experimental-strip-types --test tests/permissions.test.mjs
+          node --test scripts/test-security-headers.mjs
+          node --test scripts/test-institutional-links.mjs
       - name: Validar imagens e compilar Next.js
         run: npm run build
+      - name: Homologar rotas HTTP sem credenciais contra servidor local
+        timeout-minutes: 3
+        env:
+          AUTH_SECRET: ""
+          AUTH_URL: "http://127.0.0.1:3789"
+          DATABASE_URL: ""
+          BIBLIOTECA_PASSWORD_USERS: ""
+          BIBLIOTECA_EMAIL_ENABLED: "false"
+        run: |
+          set -euo pipefail
+          npm run start -- --hostname 127.0.0.1 --port 3789 > /tmp/biblioteca-http-smoke.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          ready=0
+          for i in $(seq 1 40); do
+            if curl --silent --fail --max-time 2 http://127.0.0.1:3789/api/health > /dev/null; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" -ne 1 ]; then
+            echo "::error::Local test server did not start"
+            cat /tmp/biblioteca-http-smoke.log
+            exit 1
+          fi
+          if ! SMOKE_BASE_URL=http://127.0.0.1:3789 node --test scripts/http-smoke.mjs; then
+            echo "::error::Anonymous HTTP smoke failed"
+            cat /tmp/biblioteca-http-smoke.log
+            exit 1
+          fi
+      - name: Homologar autenticacao e papeis com usuarios ficticios no localhost
+        timeout-minutes: 4
+        env:
+          AUTH_SECRET: "ci-synthetic-secret-not-valid-for-production-2026"
+          AUTH_URL: "http://127.0.0.1:3790"
+          AUTH_TRUST_HOST: "true"
+          DATABASE_URL: ""
+          BIBLIOTECA_ADMIN_EMAILS: ""
+          BIBLIOTECA_CURATOR_EMAILS: ""
+          BIBLIOTECA_MEMBER_EMAILS: ""
+          BIBLIOTECA_EMAIL_ENABLED: "false"
+        run: |
+          set -euo pipefail
+          export BIBLIOTECA_PASSWORD_USERS="$(node scripts/ci-auth-fixtures.mjs)"
+          npm run start -- --hostname 127.0.0.1 --port 3790 > /tmp/biblioteca-auth-smoke.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          ready=0
+          for i in $(seq 1 40); do
+            if curl --silent --fail --max-time 2 http://127.0.0.1:3790/api/health > /dev/null; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" -ne 1 ]; then
+            echo "::error::Synthetic auth server did not start"
+            cat /tmp/biblioteca-auth-smoke.log
+            exit 1
+          fi
+          if ! SMOKE_BASE_URL=http://127.0.0.1:3790 node --test scripts/http-auth-smoke.mjs; then
+            echo "::error::Synthetic role authentication checks failed"
+            cat /tmp/biblioteca-auth-smoke.log
+            exit 1
+          fi
+      - name: Homologar persistencia de perfil, revogacao e senha em PostgreSQL ficticio
+        timeout-minutes: 4
+        env:
+          CI: "true"
+          BIBLIOTECA_CI_POSTGRES: "true"
+          AUTH_SECRET: "ci-synthetic-secret-not-valid-for-production-2026"
+          AUTH_URL: "http://127.0.0.1:3791"
+          AUTH_TRUST_HOST: "true"
+          DATABASE_URL: "postgresql://biblioteca_ci:ci_only_not_production@127.0.0.1:5432/biblioteca_ci"
+          BIBLIOTECA_EMAIL_ENABLED: "false"
+          BIBLIOTECA_ADMIN_EMAILS: ""
+          BIBLIOTECA_CURATOR_EMAILS: ""
+          BIBLIOTECA_MEMBER_EMAILS: ""
+          BIBLIOTECA_PASSWORD_USERS: ""
+        run: |
+          set -euo pipefail
+          node scripts/ci-persistent-setup.mjs
+          npm run start -- --hostname 127.0.0.1 --port 3791 > /tmp/biblioteca-persistent-smoke.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          ready=0
+          for i in $(seq 1 40); do
+            if curl --silent --fail --max-time 2 http://127.0.0.1:3791/api/health >/dev/null; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" -ne 1 ]; then
+            echo "::error::Disposable database web server did not start"
+            cat /tmp/biblioteca-persistent-smoke.log
+            exit 1
+          fi
+          if ! SMOKE_BASE_URL=http://127.0.0.1:3791 node --test --test-concurrency=1 scripts/http-persistent-access.mjs; then
+            echo "::error::Synthetic persisted-account HTTP checks failed"
+            cat /tmp/biblioteca-persistent-smoke.log
+            exit 1
+          fi
+          if ! SMOKE_BASE_URL=http://127.0.0.1:3791 node --test --test-concurrency=1 scripts/http-reset-flow.mjs; then
+            echo "::error::Synthetic password reset Server Action flow failed"
+            cat /tmp/biblioteca-persistent-smoke.log
+            exit 1
+          fi

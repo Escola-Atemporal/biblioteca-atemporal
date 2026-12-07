@@ -41,7 +41,7 @@ type MailRow = {
 };
 
 const isEmail = (s: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s) && s.length <= 254;
-export const emailOrigin = () => (process.env.AUTH_URL || "https://biblioteca-atemporal-web.onrender.com").replace(/\/$/, "");
+export const emailOrigin = () => (process.env.AUTH_URL || "https://biblioteca-atemporal-institucional.onrender.com").replace(/\/$/, "");
 
 export function adminNotificationEmails(): string[] {
   const raw = process.env.BIBLIOTECA_ADMIN_NOTIFICATION_EMAILS

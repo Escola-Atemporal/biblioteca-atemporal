@@ -1,0 +1,66 @@
+/* Fallbacks for loading/errors and keyboard access — editorial minimalism. */
+.atemporal-status-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: clamp(28px, 6vw, 80px);
+  background: #161616;
+  color: #f8f6fa;
+}
+.atemporal-status-panel { width: min(100%, 720px); }
+.atemporal-status-eyebrow {
+  display: block;
+  margin-bottom: 22px;
+  color: #ffd309;
+  font: 700 12px/1.5 "Roboto Mono", monospace;
+  letter-spacing: .11em;
+}
+.atemporal-status-panel h1 {
+  font: 500 clamp(32px, 6vw, 62px)/1.13 Montserrat, Arial, sans-serif;
+  letter-spacing: -.04em;
+  margin: 0 0 20px;
+}
+.atemporal-status-panel p {
+  max-width: 58ch;
+  color: #e4e0e7;
+  font: 400 16px/1.75 Roboto, Arial, sans-serif;
+}
+.atemporal-status-code {
+  font: 600 20px/1 "Roboto Mono", monospace;
+  color: #ffd309 !important;
+  margin: 0 0 16px;
+}
+.atemporal-status-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+.atemporal-status-actions button,
+.atemporal-status-actions a {
+  border: 1px solid #ffd309;
+  border-radius: 3px;
+  background: #ffd309;
+  color: #161616;
+  padding: 13px 17px;
+  min-height: 44px;
+  font: 700 14px/1.4 "Roboto Mono", monospace;
+  text-decoration: none;
+  cursor: pointer;
+}
+.atemporal-status-actions a + a { background: transparent; color: #ffd309; }
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid #161616;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #ffd309;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
