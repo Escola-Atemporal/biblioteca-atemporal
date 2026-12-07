@@ -45,7 +45,7 @@ class PreflightError(ValueError):
 def verify_state(raw: object) -> dict:
     if not isinstance(raw, dict) or set(raw) != TOP_KEYS:
         raise PreflightError("Invalid release checklist schema")
-    if raw["schema_version"] != 1 or raw["execution_mode"] != "plan_only":
+    if type(raw["schema_version"]) is not int or raw["schema_version"] != 1 or raw["execution_mode"] != "plan_only":
         raise PreflightError("Only schema v1 plan-only checklists are supported")
     if raw["evidence_scope"] not in {"ci_synthetic", "operator_unverified"}:
         raise PreflightError("Unrecognized evidence scope")
