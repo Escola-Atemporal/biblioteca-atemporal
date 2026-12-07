@@ -225,3 +225,54 @@ def test_admin_review_requires_privilege_and_never_publishes(monkeypatch):
     assert response.status_code == 200
     assert response.json()["published"] is False
     assert response.headers["cache-control"] == "private, no-store"
+
+
+def test_health_liveness_is_explicitly_uncached_and_minimal():
+    """The liveness contract must not imply login or database readiness."""
+    response = client.get("/health")
+    assert response.status_code == 200
+    assert response.json() == {"service": "biblioteca-admin", "status": "running"}
+    assert response.headers.get("cache-control") == "no-store"
+    assert response.headers.get("x-content-type-options") == "nosniff"
+    assert "DATABASE_URL" not in response.text
+
+
+def test_ready_unconfigured_503_cannot_be_cached(monkeypatch):
+    monkeypatch.setattr(api_module, "ADMIN_API_ENABLED", False)
+    response = client.get("/ready")
+    assert response.status_code == 503
+    assert response.json() == {"detail": "Service not ready"}
+    assert response.headers.get("cache-control") == "no-store"
+    assert response.headers.get("x-content-type-options") == "nosniff"
+
+
+def test_ready_success_and_failure_are_safe_non_cacheable(monkeypatch):
+    monkeypatch.setattr(api_module, "ADMIN_API_ENABLED", True)
+
+    @contextmanager
+    def healthy_connection():
+        class FakeDB:
+            def execute(self, statement):
+                assert statement == "SELECT 1"
+                return 1
+        yield FakeDB()
+
+    monkeypatch.setattr(api_module, "conn", healthy_connection)
+    success = client.get("/ready")
+    assert success.status_code == 200
+    assert success.json() == {"service": "biblioteca-admin", "status": "ready"}
+    assert success.headers.get("cache-control") == "no-store"
+    assert success.headers.get("x-content-type-options") == "nosniff"
+
+    @contextmanager
+    def unavailable_connection():
+        raise RuntimeError("CI_PRIVATE_DB_PASSWORD_MUST_NOT_LEAK")
+        yield
+
+    monkeypatch.setattr(api_module, "conn", unavailable_connection)
+    failed = client.get("/ready")
+    assert failed.status_code == 503
+    assert failed.json() == {"detail": "Service not ready"}
+    assert failed.headers.get("cache-control") == "no-store"
+    assert failed.headers.get("x-content-type-options") == "nosniff"
+    assert "CI_PRIVATE_DB_PASSWORD_MUST_NOT_LEAK" not in failed.text

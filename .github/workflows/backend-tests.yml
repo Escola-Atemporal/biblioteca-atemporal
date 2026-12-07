@@ -52,6 +52,13 @@ jobs:
         run: python -m compileall -q app.py tests
       - name: Testar autenticacao e permissoes
         run: python -m pytest -q
+      - name: Exigir que o exemplo sintetico de release continue bloqueado
+        run: |
+          python scripts/release_preflight.py \
+            --checklist ../docs/RELEASE-CHECKLIST-SINTETICO.json \
+            --expect-blocked
+          echo "OK: somente simulacao, sem autorizacao ou execucao de deploy."
+
       - name: Verificar versao do container PostgreSQL de teste
         env:
           CI_POSTGRES_CONTAINER: ${{ job.services.postgres.id }}

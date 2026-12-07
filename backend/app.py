@@ -51,6 +51,11 @@ async def protect_private_response_headers(request: Request, call_next):
         response.headers["Cache-Control"] = "private, no-store"
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "no-referrer"
+    elif request.url.path in {"/health", "/ready"}:
+        # A liveness/readiness response is intentionally uncached. A cached 200
+        # would conceal a subsequent outage; a cached 503 would conceal recovery.
+        response.headers["Cache-Control"] = "no-store"
+        response.headers["X-Content-Type-Options"] = "nosniff"
     return response
 bearer = HTTPBearer(auto_error=False)
 jwks = PyJWKClient(OIDC_JWKS_URL, cache_jwk_set=True, lifespan=300) if ADMIN_API_ENABLED else None
