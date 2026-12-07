@@ -201,7 +201,7 @@ def rpo_rto_scenario(manifest: Path, incident: datetime, restored: datetime,
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Offline backup evidence; no upload or delete")
+    parser = argparse.ArgumentParser(description="Verify archive integrity and preview policies offline")
     cmd = parser.add_subparsers(dest="command", required=True)
     create = cmd.add_parser("manifest", help="create private SHA256 manifest for an existing archive")
     create.add_argument("--archive", type=Path, required=True)
