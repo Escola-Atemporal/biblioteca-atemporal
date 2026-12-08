@@ -1,7 +1,6 @@
 .page { overflow-wrap: break-word; }
 .page section[id], .lesson { scroll-margin-top: 5.5rem; }
-.sources { list-style: none; padding: 0; margin: 0; }
-.media, .next { margin-top: clamp(2rem, 5vw, 4rem); }
+.next { margin-top: clamp(2rem, 5vw, 4rem); }
 .lesson, .panel {
   padding: clamp(1.25rem, 4vw, 3rem);
   border-radius: 12px;
