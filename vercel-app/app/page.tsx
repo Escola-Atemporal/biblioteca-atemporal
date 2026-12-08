@@ -86,6 +86,12 @@ const tracks: Record<string, { name: string; kicker: string; inquiry: string; im
     inquiry: "Mobilize pessoas em torno de um propósito, acolha perspectivas diferentes e transforme decisões em compromissos claros.",
     images: ["/capas-trilhas/roda.webp", "/capas-trilhas/escolhas.webp"],
   },
+  "13": {
+    name: "Curiosidade e aprendizagem contínua",
+    kicker: "Perguntar, investigar, aprender",
+    inquiry: "Transforme dúvidas em perguntas investigáveis, procure evidências e teste pequenas hipóteses para aprender com a prática.",
+    images: ["/capas-trilhas/leitura.webp", "/capas-trilhas/escolhas.webp"],
+  },
 };
 
 function gallery(number: string, photos: [string, string], title: string): TrailSlide[] {
@@ -149,7 +155,7 @@ export default function HomePage() {
             <div className="atemporal-overline"><span className="square-dot" aria-hidden="true" /> BIBLIOTECA ATEMPORAL <span className="overline-divider">/</span> ACERVO EXPERIENCIALISTA</div>
             <h1 id="home-title">O QUE NÃO MUDA <span>QUANDO TUDO MUDA?</span></h1>
             <p className="atemporal-masthead-question">O essencial permanece. O aprendizado continua.</p>
-            <p className="atemporal-masthead-description">Uma biblioteca viva da Escola Atemporal. Doze jornadas para ampliar repertórios, investigar escolhas e transformar conhecimento em prática.</p>
+            <p className="atemporal-masthead-description">Uma biblioteca viva da Escola Atemporal. Treze jornadas para ampliar repertórios, investigar escolhas e transformar conhecimento em prática.</p>
             <div className="atemporal-hero-actions">
               <a href="#trilhas" className="primary">Explorar as trilhas <span aria-hidden="true">↗</span></a>
               <Link href="/entrar" className="outline">Acessar minha biblioteca <span aria-hidden="true">↗</span></Link>
@@ -181,7 +187,7 @@ export default function HomePage() {
       <section className="atemporal-journeys" id="trilhas" aria-labelledby="catalogo-titulo">
         <div className="atemporal-container">
           <div className="atemporal-section-heading">
-            <div><span className="eyebrow dark">PERCURSOS DE INVESTIGAÇÃO · 01 — {TRAIL_COUNT}</span><h2 id="catalogo-titulo">Doze trilhas.<br/><span>Múltiplas perspectivas.</span></h2></div>
+            <div><span className="eyebrow dark">PERCURSOS DE INVESTIGAÇÃO · 01 — {TRAIL_COUNT}</span><h2 id="catalogo-titulo">Treze trilhas.<br/><span>Múltiplas perspectivas.</span></h2></div>
             <p>Temas que se conectam e se desdobram em textos, vídeos, referências e perguntas para a vida real. Conheça os temas de cada trilha. O acesso ao conteúdo integral é individual e depende das permissões de cada participante.</p>
           </div>
           <div className={shelf.grid}>
@@ -207,11 +213,11 @@ export default function HomePage() {
           </div>
           <div className="atemporal-new-track legacy-launch">
             <div>
-              <span className="atemporal-new-track-label">RECÉM-PUBLICADA · TRILHA 12</span>
-              <h3>LIDERANÇA E INFLUÊNCIA <em>SOCIAL.</em></h3>
-              <p>Mobilize pessoas em torno de um propósito, acolha perspectivas diferentes e transforme decisões em compromissos claros.</p>
+              <span className="atemporal-new-track-label">RECÉM-PUBLICADA · TRILHA 13</span>
+              <h3>CURIOSIDADE E APRENDIZAGEM <em>CONTÍNUA.</em></h3>
+              <p>Transforme dúvidas em perguntas investigáveis, procure evidências e teste pequenas hipóteses para aprender com a prática.</p>
             </div>
-            <Link href="/trilhas/lideranca-e-influencia-social" className="primary">Explorar a Trilha 12 <span aria-hidden="true">↗</span></Link>
+            <Link href="/trilhas/curiosidade-e-aprendizagem-continua" className="primary">Explorar a Trilha 13 <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
       </section>

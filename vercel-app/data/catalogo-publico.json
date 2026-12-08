@@ -168,6 +168,20 @@
         "decisão compartilhada"
       ],
       "status": "orientacao"
+    },
+    {
+      "id": "tema-curiosidade-aprendizagem-continua",
+      "type": "tema",
+      "track": "13",
+      "title": "Curiosidade e aprendizagem contínua",
+      "description": "Transforme dúvidas em perguntas investigáveis, procure evidências e teste pequenas hipóteses para aprender com a prática.",
+      "tags": [
+        "curiosidade",
+        "aprendizagem contínua",
+        "evidências",
+        "experimentação"
+      ],
+      "status": "orientacao"
     }
   ]
 }
