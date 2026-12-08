@@ -16,7 +16,7 @@ export default function ProgressCards({progress,unavailable,allowedTrails}:{prog
       {LEARNING_TRAILS.filter(t=>allowedTrails.includes(t.slug)).map(trilha=>{
         const saved=progress.find(p=>p.trail_slug===trilha.slug);
         const section=trilha.sections.find(([id])=>id===saved?.section_id)?.[0]??trilha.sections[0][0];
-        return <article className="dashboard-atm-track learning-progress-track" key={trilha.number}>
+        return <article className="dashboard-atm-track learning-progress-track" data-progress={saved?.status} key={trilha.number}>
           <span>TRILHA {trilha.number} / {TRAIL_COUNT}</span>
           <h3>{trilha.title}</h3>
           <p className="learning-progress-status">{saved?.status==="concluida"?"Concluída":saved?.status==="em_andamento"?"Em andamento":saved?"Iniciada":"Ainda não iniciada"}</p>

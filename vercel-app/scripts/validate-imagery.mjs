@@ -9,6 +9,7 @@
  * Este verificador nao faz scraping nem coleta fotos.
  * A curadoria humana deve verificar a fonte antes de aprovar novos arquivos.
  */
+import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -42,6 +43,11 @@ const youtubeIds = new Set(
     .map((match) => match[1])
 );
 const violations = [];
+const signature = manifest.assinaturaInstitucional;
+const signatureBytes = readFileSync(join(root, "public", signature.arquivo));
+if (createHash("sha256").update(signatureBytes).digest("hex") !== signature.sha256) {
+  violations.push("A assinatura cromática difere da arte registrada no manual institucional.");
+}
 let approvedCount = 0;
 let previews = 0;
 
@@ -68,6 +74,7 @@ for (const document of documents) {
   // local sem documentação não pode contornar a política de proveniência.
   const relativeImages = [...document.text.matchAll(/\b(?:src|poster)\s*=\s*["'](\/[^"']+\.(?:png|jpe?g|webp|gif|svg|avif))(?:\?[^"']*)?["']/gi)];
   for (const match of relativeImages) {
+    if (match[1] === signature.arquivo) continue;
     violations.push(document.path + ": arquivo de imagem local sem fonte oficial: " + match[1]);
   }
 }

@@ -1,6 +1,11 @@
 {
   "revisadoEm": "2026-11-10",
   "regra": "Todas as fotografias, ilustrações e texturas editoriais da Biblioteca devem ter origem identificável no acervo público oficial escolaatemporal.com.br. Não usar IA para gerar fotos, fotos inventadas, bancos genéricos, avatares fictícios ou arquivos visuais sem fonte registrada. As prévias de vídeos podem ser miniaturas reais do canal original, desde que o vídeo correspondente esteja citado. Atualizar este catálogo após verificar a fonte antes de acrescentar qualquer imagem.",
+  "assinaturaInstitucional": {
+    "arquivo": "/branding/assinatura-cromatica.png",
+    "sha256": "3f7c23f0ac855ea2d317e8ee00d4b88925117ba817c0df24f8176c86a4e472d6",
+    "origem": "Arte de rodapé original do Manual de Marca da Escola Atemporal, apresentação de novembro de 2026."
+  },
   "fontesVerificadas": [
     "https://escolaatemporal.com.br/",
     "https://escolaatemporal.com.br/hub-de-desenvolvimento-humano/principios-norteadores/",

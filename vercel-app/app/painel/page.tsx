@@ -69,6 +69,7 @@ export default async function Painel({searchParams}:{searchParams:Promise<{progr
           <span className="dashboard-atm-eyebrow">ESPAÇO DE APRENDIZAGEM / ACESSO AUTORIZADO</span>
           <h1>Seu repertório <em>continua aqui.</em></h1>
           <p>Um convite para conhecer, refletir e transformar conhecimento em experiências que permanecem.</p>
+          <a className="dashboard-study-link" href="#personal-learning-heading">Ir para meus estudos <span aria-hidden="true">↓</span></a>
           <div className="dashboard-atm-user">
             <span><strong>CONTA</strong> {session.user.email}</span>
             <span><strong>PERFIL</strong> {role}</span>

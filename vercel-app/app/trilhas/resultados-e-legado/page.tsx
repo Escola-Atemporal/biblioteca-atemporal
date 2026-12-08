@@ -1,3 +1,4 @@
+import TrailNavigation from "../../components/TrailNavigation";
 import { auth } from "../../../auth";
 import { permittedTrail } from "../../../lib/individual-access";
 import { redirect } from "next/navigation";
@@ -51,9 +52,17 @@ export default async function ResultadosLegado(){
      <div className="learning-facts"><span>{fontesEscola06.length} fontes da Escola</span><span>{livros06.length} leituras abertas</span><span>{videos06.length} palestras</span><span>04 dimensões</span><span>01 caderno reflexivo</span></div>
    </div></section>
 
-   <nav className="learning-nav legacy-nav" aria-label="Seções da Trilha 06"><div className="learning-wrap">
-     <a href="#investigacao">Ponto de partida</a><a href="#dimensoes">Quatro dimensões</a><a href="#ciclo">Ciclo Virtuoso</a><a href="#movimentos">Movimentos</a><a href="#escola">A Escola</a><a href="#bibliografia">Livros</a><a href="#videos">Vídeos</a><a href="#pratica">Prática</a><a href="#caderno-legado">Caderno</a>
-   </div></nav>
+   <TrailNavigation className="learning-nav legacy-nav" label="Seções da Trilha 06" sections={[
+        { id: "investigacao", label: "Ponto de partida" },
+        { id: "dimensoes", label: "Quatro dimensões" },
+        { id: "ciclo", label: "Ciclo Virtuoso" },
+        { id: "movimentos", label: "Movimentos" },
+        { id: "escola", label: "A Escola" },
+        { id: "bibliografia", label: "Livros" },
+        { id: "videos", label: "Vídeos" },
+        { id: "pratica", label: "Prática" },
+        { id: "caderno-legado", label: "Caderno" }
+      ]} />
 
    <section className="learning-section learning-wrap legacy-intro" id="investigacao">
      <div className="learning-two-col">

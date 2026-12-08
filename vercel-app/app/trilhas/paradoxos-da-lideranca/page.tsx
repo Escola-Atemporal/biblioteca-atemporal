@@ -1,3 +1,4 @@
+import TrailNavigation from "../../components/TrailNavigation";
 import { auth } from "../../../auth";
 import { permittedTrail } from "../../../lib/individual-access";
 import { redirect } from "next/navigation";
@@ -53,9 +54,16 @@ export default async function Trilha05Page(){
    </div>
   </section>
 
-  <nav className="learning-nav paradox-nav" aria-label="Seções da Trilha 05"><div className="learning-wrap">
-   <a href="#investigacao">Ponto de partida</a><a href="#movimentos">Movimentos</a><a href="#tensoes">Entre os extremos</a><a href="#escola">A Escola</a><a href="#leituras">Livros e estudos</a><a href="#videos">Vídeos</a><a href="#pratica">Prática</a><a href="#mapa-de-tensoes">Meu mapa</a>
-  </div></nav>
+  <TrailNavigation className="learning-nav paradox-nav" label="Seções da Trilha 05" sections={[
+        { id: "investigacao", label: "Ponto de partida" },
+        { id: "movimentos", label: "Movimentos" },
+        { id: "tensoes", label: "Entre os extremos" },
+        { id: "escola", label: "A Escola" },
+        { id: "leituras", label: "Livros e estudos" },
+        { id: "videos", label: "Vídeos" },
+        { id: "pratica", label: "Prática" },
+        { id: "mapa-de-tensoes", label: "Meu mapa" }
+      ]} />
 
   <section id="investigacao" className="learning-section learning-wrap paradox-intro">
    <div className="learning-two-col">

@@ -50,27 +50,10 @@ export default async function Login({
       </header>
 
       <div className="login-atm-shell">
-        <section className="login-atm-identity" aria-labelledby="login-atm-title">
-          <span className="login-atm-eyebrow">ESCOLA ATEMPORAL / BIBLIOTECA VIVA</span>
-          <div className="login-atm-narrative">
-            <span className="login-atm-big" aria-hidden="true">06</span>
-            <h1 id="login-atm-title">Um lugar para <em>continuar aprendendo.</em></h1>
-            <p>Conhecimento para ampliar perspectivas. Experiências para transformar a maneira como escolhemos, nos relacionamos e construímos juntos.</p>
-          </div>
-          <div className="login-atm-foot">
-            <span>PRINCÍPIOS</span>
-            <span>EMOÇÕES</span>
-            <span>HÁBITOS</span>
-            <span>COLABORAÇÃO</span>
-            <span>LIDERANÇA</span>
-            <span>LEGADO</span>
-          </div>
-        </section>
-
         <section className="login-atm-form-wrap" aria-label="Acesso à área reservada">
           <div className="login-atm-panel">
             <span className="login-atm-form-eyebrow">ACESSO RESERVADO</span>
-            <h2>{session?.user?.email && role ? "Sua jornada continua." : "Bem-vindo de volta."}</h2>
+            <h1>{session?.user?.email && role ? "Sua jornada continua." : "Entrar na Biblioteca"}</h1>
             <p className="login-atm-description">
               {session?.user?.email && role
                 ? "Sua identidade foi confirmada. Acesse o painel ou encerre a sessão."
@@ -153,6 +136,21 @@ export default async function Login({
               <p>O acesso é individual e depende de autorização da Escola. As minutas editoriais e os arquivos privados seguem suas próprias permissões.</p>
             </div>
             <Link href="/" className="login-atm-back">← Voltar à Biblioteca Atemporal</Link>
+          </div>
+        </section>
+        <section className="login-atm-identity" aria-labelledby="login-atm-title">
+          <span className="login-atm-eyebrow">ESCOLA ATEMPORAL / BIBLIOTECA VIVA</span>
+          <div className="login-atm-narrative">
+            <h2 id="login-atm-title">Um lugar para <em>continuar aprendendo.</em></h2>
+            <p>Conhecimento para ampliar perspectivas. Experiências para transformar a maneira como escolhemos, nos relacionamos e construímos juntos.</p>
+          </div>
+          <div className="login-atm-foot">
+            <span>PRINCÍPIOS</span>
+            <span>EMOÇÕES</span>
+            <span>HÁBITOS</span>
+            <span>COLABORAÇÃO</span>
+            <span>LIDERANÇA</span>
+            <span>LEGADO</span>
           </div>
         </section>
       </div>

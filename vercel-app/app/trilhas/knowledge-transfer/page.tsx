@@ -74,7 +74,6 @@ export default async function KnowledgeTransfer({searchParams}:{searchParams:Pro
       <div className="learning-hero-copy"><span className="eyebrow">FORMAÇÃO INSTITUCIONAL</span><h1>Knowledge <em>Transfer.</em></h1><p className="learning-lead">Da essência à prática.</p><p className={styles.heroDescription}>Conhecimento que permanece. Uma formação para compreender, aplicar e dar continuidade ao trabalho da Escola Atemporal.</p></div>
       <div className="learning-facts"><span>{modules.length} módulos</span><span>{lessons.length} aulas disponíveis</span><span>Acesso restrito</span>{!unavailable&&<span>{done}/{lessons.length} aulas concluídas · {passed}/{modules.length} módulos aprovados</span>}</div>
     </div></section>
-    <div aria-hidden="true" className={styles.spectrum}/>
     <section className={"learning-section learning-wrap "+styles.course} aria-label="Módulos">
       {!unavailable&&lessons.length>0&&<div className={styles.progress}><div className={styles.progressHeading}><div><span className={styles.kicker}>PERCURSO DE APRENDIZAGEM</span><label htmlFor="institutional-progress">Seu progresso</label></div><strong>{Math.round(done/lessons.length*100)}<small>%</small></strong></div><progress id="institutional-progress" value={done} max={lessons.length} className={styles.progressBar}/><div className={styles.progressFoot}><span>{done} de {lessons.length} aulas concluídas</span>{next&&<a href={href(next)}>Retomar próxima aula <span aria-hidden="true">→</span></a>}</div>{lessons.length>0&&done===lessons.length&&passed===modules.length&&<p role="status">Percurso concluído. Certificação sujeita à validação institucional.</p>}</div>}
       {!unavailable&&lessons.length>0&&<details className={styles.progress}><summary><strong>Meu painel de aprendizagem</strong> · {done}/{lessons.length} aulas concluídas</summary>
@@ -101,6 +100,6 @@ export default async function KnowledgeTransfer({searchParams}:{searchParams:Pro
         </div>})()}
       </div>}
     </section>
-    <footer className={styles.brandFooter}><div><strong>Escola Atemporal</strong><span>Encorajar escolhas virtuosas.</span></div><Link href="/painel">Retornar ao painel ↗</Link></footer><div className={styles.spectrum} aria-hidden="true"/>
+    <footer className={styles.brandFooter}><div><strong>Escola Atemporal</strong><span>Encorajar escolhas virtuosas.</span></div><Link href="/painel">Retornar ao painel ↗</Link></footer>
   </main>;
 }
