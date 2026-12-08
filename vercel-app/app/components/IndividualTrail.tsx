@@ -38,7 +38,7 @@ export default async function IndividualTrail({email, slug, title, course, quest
           <h4>Sua investigação</h4><ol className={styles.soloTasks}>{lesson.tasks.map(task => <li key={task}>{task}</li>)}</ol>
           <details><summary>Preciso de uma pista</summary><p className={styles.hint}>{lesson.hint}</p></details>
           <IndividualWorksheet slug={slug} step={step} title={lesson.title} initial={notes?.[i] ?? ""}
-            available={notes !== null} feedback={lesson.feedback} check={lesson.check}/>
+            bulletin={course.lessons[i]?.bulletin} available={notes !== null} feedback={lesson.feedback} check={lesson.check}/>
         </>;
         return <section className={styles.lesson} key={step} id={step} aria-labelledby={step + "-titulo"}>
           <span className={styles.label}>{i === 4 ? "DUAS SEMANAS DEPOIS · APLICAÇÃO INDIVIDUAL" : "ETAPA " + (i+1) + " DE 4 · CERCA DE 35 MIN"}</span>

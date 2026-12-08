@@ -12,7 +12,8 @@ export const LEARNING_TRAILS = [
   {number:"05",title:"Paradoxos da Liderança",slug:"paradoxos-da-lideranca",sections:[["investigacao","Investigação"],["movimentos","Movimentos"],["tensoes","Tensões"],["escola","Conteúdo da Escola"],["leituras","Leituras"],["videos","Vídeos"],["pratica","Aplicação"]]},
   {number:"06",title:"Resultados e Legado",slug:"resultados-e-legado",sections:[["investigacao","Investigação"],["dimensoes","Dimensões"],["ciclo","Ciclo"],["movimentos","Movimentos"],["escola","Conteúdo da Escola"],["bibliografia","Bibliografia"],["videos","Vídeos"],["pratica","Aplicação"]]},
   {number:"07",title:"Letramento em IA",slug:"letramento-em-ia",sections:[["encontro-1","Encontro 1"],["encontro-2","Encontro 2"],["encontro-3","Encontro 3"],["encontro-4","Encontro 4"],["caderno","Caderno e materiais"],["referencias","Fontes, livros e vídeos"],["avaliacao","Avaliação"],["retorno","Aplicação no trabalho"],...SOLO_SECTIONS]},
-  {number:"08",title:"IA, automação e dados aplicados",slug:"ia-automacao-e-dados-aplicados",sections:[["encontro-1","Encontro 1"],["encontro-2","Encontro 2"],["encontro-3","Encontro 3"],["encontro-4","Encontro 4"],["caderno","Caderno e materiais"],["referencias","PDFs e livros"],["videos","Vídeos"],["avaliacao","Avaliação"],["retorno","Aplicação no trabalho"],...SOLO_SECTIONS]}
+  {number:"08",title:"IA, automação e dados aplicados",slug:"ia-automacao-e-dados-aplicados",sections:[["encontro-1","Encontro 1"],["encontro-2","Encontro 2"],["encontro-3","Encontro 3"],["encontro-4","Encontro 4"],["caderno","Caderno e materiais"],["referencias","PDFs e livros"],["videos","Vídeos"],["avaliacao","Avaliação"],["retorno","Aplicação no trabalho"],...SOLO_SECTIONS]},
+  {number:"09",title:"Agilidade, flexibilidade e resiliência",slug:"agilidade-flexibilidade-e-resiliencia",sections:[["encontro-1","Encontro 1"],["encontro-2","Encontro 2"],["encontro-3","Encontro 3"],["encontro-4","Encontro 4"],["caderno","Caderno e materiais"],["referencias","PDFs e livros"],["videos","Vídeos"],["avaliacao","Avaliação"],["retorno","Aplicação no trabalho"],...SOLO_SECTIONS]}
 ] as const;
 export const TRAIL_COUNT = String(LEARNING_TRAILS.length).padStart(2, "0");
 export type TrailSlug = (typeof LEARNING_TRAILS)[number]["slug"];
@@ -24,4 +25,8 @@ export function validSection(slug:string, section:string){const t=resolveTrail(s
 export function studyHref(slug: string, section: string) {
   const mode = SOLO_SECTIONS.some(([id]) => id === section) ? "?modo=individual" : "";
   return `/trilhas/${slug}${mode}#${section}`;
+}
+
+export function hasIndividualStudy(trail: (typeof LEARNING_TRAILS)[number]) {
+  return trail.sections.some(([section]) => section === SOLO_SECTIONS[0][0]);
 }

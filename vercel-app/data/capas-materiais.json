@@ -887,5 +887,88 @@
       "origin": "https://img.youtube.com/vi/0pEQEYZbe_U/hqdefault.jpg",
       "sha256": "aac648dada984533916b1ceb89def43d760bd0646c9a398b66bc17ae779f747f"
     }
+  ],
+  "09": [
+    {
+      "kind": "pdf",
+      "title": "Qual compromisso está em risco?",
+      "credit": "Escola Atemporal · Caderno do participante",
+      "source": "Escola Atemporal · Caderno do participante · Agilidade, flexibilidade e resiliência",
+      "origin": "Acervo pedagógico da Escola Atemporal. Cabeçalho da página 1 do caderno da trilha Agilidade, flexibilidade e resiliência.",
+      "image": "/capas-materiais/caderno-09.webp",
+      "sha256": "68522f7a0afbc65c1d6f55f3a5999067089feae9081585a3a2c864bdcc0d67b7"
+    },
+    {
+      "kind": "pdf",
+      "title": "Agilidade, flexibilidade e resiliência",
+      "credit": "Escola Atemporal · Guia pedagógico",
+      "source": "Escola Atemporal · Guia pedagógico · Agilidade, flexibilidade e resiliência",
+      "origin": "Acervo pedagógico da Escola Atemporal. Cabeçalho da página 1 do guia da trilha Agilidade, flexibilidade e resiliência.",
+      "image": "/capas-materiais/guia-09.webp",
+      "sha256": "4fd7836d93829600d1333306141c923692c0fdc6224435cf39daf8cb1f4f341e"
+    },
+    {
+      "kind": "pdf",
+      "title": "Guia de elaboração do plano de contingência escolar",
+      "credit": "Governo do Rio Grande do Sul",
+      "source": "https://estado.rs.gov.br/upload/arquivos/202510/06160842-guia-de-elaboracao-do-plancon-escolar.pdf#page=68",
+      "origin": "https://estado.rs.gov.br/upload/arquivos/202510/06160842-guia-de-elaboracao-do-plancon-escolar.pdf#page=68",
+      "image": "/capas-materiais/plancon-09.webp",
+      "sha256": "a75ddddae125e6956d0400f058318d588f48c48a0aebab21f1c2118920b893c3"
+    },
+    {
+      "kind": "video",
+      "title": "O Futuro vem do Futuro · Episódio 8 com Roberto Publio",
+      "credit": "MIT Sloan Review Brasil · Português",
+      "source": "https://www.youtube.com/watch?v=8ZV-UTUbuls",
+      "origin": "https://img.youtube.com/vi/8ZV-UTUbuls/hqdefault.jpg",
+      "image": "/capas-materiais/video-09-8ZV-UTUbuls.webp",
+      "sha256": "78fca75429d3666198980b77959b1e14c9e6a3f172175827f7a979dbb3d3ec22"
+    },
+    {
+      "kind": "video",
+      "title": "Design etnográfico",
+      "credit": "Enap · GNova · Português",
+      "source": "https://www.youtube.com/watch?v=ZPzMYEw11tA",
+      "origin": "https://img.youtube.com/vi/ZPzMYEw11tA/hqdefault.jpg",
+      "image": "/capas-materiais/video-09-ZPzMYEw11tA.webp",
+      "sha256": "b3219164222d128107654c6623542cd542b7d4e13d66c93f98ac93b770feb337"
+    },
+    {
+      "kind": "video",
+      "title": "Inovação na prática no setor público",
+      "credit": "Escola da Câmara · Português",
+      "source": "https://www.youtube.com/watch?v=Xi1e950RRXM&t=2067s",
+      "origin": "https://img.youtube.com/vi/Xi1e950RRXM/hqdefault.jpg",
+      "image": "/capas-materiais/video-09-Xi1e950RRXM.webp",
+      "sha256": "62300da32ab6bc4ea793c12649652bbaba15f15506714b14fe52e2f299e97a52"
+    },
+    {
+      "kind": "video",
+      "title": "How to turn a group of strangers into a team",
+      "credit": "Amy Edmondson · TED · Inglês",
+      "source": "https://www.youtube.com/watch?v=3boKz0Exros",
+      "origin": "https://img.youtube.com/vi/3boKz0Exros/hqdefault.jpg",
+      "image": "/capas-materiais/video-09-3boKz0Exros.webp",
+      "sha256": "f68489152b199f09cef36fb5356f97c1cf6d6b120a49b15e17fbf2e459a63789"
+    },
+    {
+      "kind": "video",
+      "title": "Trial, error and the God complex",
+      "credit": "Tim Harford · TED · Inglês",
+      "source": "https://www.youtube.com/watch?v=K5wCfYujRdE",
+      "origin": "https://img.youtube.com/vi/K5wCfYujRdE/hqdefault.jpg",
+      "image": "/capas-materiais/video-09-K5wCfYujRdE.webp",
+      "sha256": "78d29366eebc5f85584db13b27a9fb4a623c3b23de5c95bd89b51e0aba8f343f"
+    },
+    {
+      "kind": "video",
+      "title": "Como planejar a agenda para uma retrospectiva?",
+      "credit": "Caroli · Português",
+      "source": "https://www.youtube.com/watch?v=2vkhvt1UGKQ",
+      "origin": "https://img.youtube.com/vi/2vkhvt1UGKQ/hqdefault.jpg",
+      "image": "/capas-materiais/video-09-2vkhvt1UGKQ.webp",
+      "sha256": "98577b1ab1092c4830b3e722deb2cc322e00178ca32ff4754ae5ce49285f6221"
+    }
   ]
 }

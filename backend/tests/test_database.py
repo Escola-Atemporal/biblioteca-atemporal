@@ -40,11 +40,12 @@ def seed_record(cur, subject, track="04"):
     """, (track, subject, subject))
     return cur.fetchone()[0]
 
-def test_eighth_track_accepts_an_editorial_record(db):
+@pytest.mark.parametrize("track", ["08", "09"])
+def test_new_tracks_accept_editorial_records(db, track):
     subject = "ci-" + uuid4().hex
     with db.cursor() as cur:
         seed_user(cur, subject)
-        assert seed_record(cur, subject, "08")
+        assert seed_record(cur, subject, track)
 
 def test_new_records_default_to_non_publication(db):
     subject = "ci-" + uuid4().hex

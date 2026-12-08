@@ -5,7 +5,7 @@ import { auth } from "../../../auth";
 import { permittedTrail } from "../../../lib/individual-access";
 import { transaction } from "../../../lib/database";
 import { individualLessons, worksheetId } from "../../../lib/individual-study";
-import { SOLO_SECTIONS, resolveTrail } from "../../../lib/learning-progress";
+import { hasIndividualStudy, SOLO_SECTIONS, resolveTrail } from "../../../lib/learning-progress";
 import { roleForEmailAsync } from "../../../lib/access";
 import { can } from "../../../lib/permissions";
 
@@ -13,7 +13,7 @@ export async function saveWorksheet(slug: string, step: string, previous: string
   const email = (await auth())?.user?.email?.trim().toLowerCase();
   const trail = resolveTrail(slug);
   const index = SOLO_SECTIONS.findIndex(([id]) => id === step);
-  if (!email || !trail || !["07","08"].includes(trail.number) || index < 0 ||
+  if (!email || !trail || !hasIndividualStudy(trail) || index < 0 ||
     !can(await roleForEmailAsync(email), "tracks:read") || !await permittedTrail(email, slug)) {
     return "Sua sessão ou permissão mudou. Entre novamente para salvar.";
   }

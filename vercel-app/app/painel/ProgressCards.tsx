@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LEARNING_TRAILS, TRAIL_COUNT, studyHref, type ProgressRecord } from "../../lib/learning-progress";
+import { hasIndividualStudy, LEARNING_TRAILS, TRAIL_COUNT, studyHref, type ProgressRecord } from "../../lib/learning-progress";
 import { saveLearningProgress } from "./progresso/actions";
 
 export default function ProgressCards({progress,unavailable,allowedTrails}:{progress:ProgressRecord[];unavailable:boolean;allowedTrails:readonly string[]}){
@@ -21,7 +21,7 @@ export default function ProgressCards({progress,unavailable,allowedTrails}:{prog
           <h3>{trilha.title}</h3>
           <p className="learning-progress-status">{saved?.status==="concluida"?"Concluída":saved?.status==="em_andamento"?"Em andamento":saved?"Iniciada":"Ainda não iniciada"}</p>
           <Link href={studyHref(trilha.slug,section)}>{saved?"Retomar jornada":"Conhecer trilha"} <span aria-hidden="true">↗</span></Link>
-          {(trilha.number==="07" || trilha.number==="08") && !section.startsWith("individual-") &&
+          {hasIndividualStudy(trilha) && !section.startsWith("individual-") &&
             <Link href={`/trilhas/${trilha.slug}?modo=individual`}>Estudar individualmente ↗</Link>}
           {!unavailable&&<form action={saveLearningProgress} className="learning-progress-form">
             <input type="hidden" name="trail" value={trilha.slug}/>

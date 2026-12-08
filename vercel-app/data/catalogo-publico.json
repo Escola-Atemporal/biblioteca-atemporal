@@ -112,6 +112,20 @@
         "qualidade dos dados"
       ],
       "status": "orientacao"
+    },
+    {
+      "id": "tema-agilidade-flexibilidade-resiliencia",
+      "type": "tema",
+      "track": "09",
+      "title": "Agilidade, flexibilidade e resiliência",
+      "description": "Decisões diante de imprevistos, testes reversíveis, continuidade do trabalho e aprendizagem depois da ação.",
+      "tags": [
+        "agilidade",
+        "flexibilidade",
+        "resiliência",
+        "continuidade"
+      ],
+      "status": "orientacao"
     }
   ]
 }

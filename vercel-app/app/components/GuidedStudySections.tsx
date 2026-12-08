@@ -29,7 +29,7 @@ export default function GuidedStudySections({ course, title, slug, number, fileP
           <p><strong>Entrega do encontro. </strong>{lesson.result}</p>
           <details><summary>Fazer a atividade</summary>
             {lesson.table && <StudyTable table={lesson.table} />}
-            <StudyWorksheet courseTitle={title} filePrefix={filePrefix} id={id} title={lesson.title} questions={lesson.questions} />
+            <StudyWorksheet courseTitle={title} filePrefix={filePrefix} id={id} title={lesson.title} questions={lesson.questions} bulletin={lesson.bulletin} />
           </details>
           <ReflectionQuestionLink trail={slug} question={lesson.questions[0]} />
           {editorial && <details><summary>Consultar o roteiro de facilitação</summary>

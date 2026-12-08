@@ -6,7 +6,7 @@ import { roleForEmailAsync } from "../../../lib/access";
 import { can } from "../../../lib/permissions";
 import { databaseConfigured, dbQuery } from "../../../lib/database";
 import { worksheetId } from "../../../lib/individual-study";
-import { LEARNING_TRAILS, SOLO_SECTIONS, resolveTrail } from "../../../lib/learning-progress";
+import { hasIndividualStudy, LEARNING_TRAILS, SOLO_SECTIONS, resolveTrail } from "../../../lib/learning-progress";
 import { permittedTrail } from "../../../lib/individual-access";
 
 async function requireOwner(){
@@ -28,7 +28,7 @@ export async function saveReflection(form:FormData):Promise<void>{
  if(!await permittedTrail(email,trail))throw new Error("Esta trilha não está liberada para sua conta.");
  if(id){
    // A worksheet moved to another trail becomes an independent notebook entry.
-   const detach = LEARNING_TRAILS.some(t => (t.number === "07" || t.number === "08") && t.slug !== trail &&
+   const detach = LEARNING_TRAILS.some(t => hasIndividualStudy(t) && t.slug !== trail &&
      SOLO_SECTIONS.some(([step]) => worksheetId(email,t.slug,step) === id));
    await dbQuery(`UPDATE biblioteca_reflection_notes
        SET title=$1,content=$2,trail_slug=$3,updated_at=now(),
