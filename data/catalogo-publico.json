@@ -154,6 +154,20 @@
         "escuta"
       ],
       "status": "orientacao"
+    },
+    {
+      "id": "tema-lideranca-influencia-social",
+      "type": "tema",
+      "track": "12",
+      "title": "Liderança e influência social",
+      "description": "Mobilize pessoas em torno de um propósito, acolha perspectivas diferentes e transforme decisões em compromissos claros.",
+      "tags": [
+        "liderança",
+        "influência social",
+        "escuta",
+        "decisão compartilhada"
+      ],
+      "status": "orientacao"
     }
   ]
 }
