@@ -2,7 +2,7 @@
 
 Protótipo demonstrativo público da Escola Atemporal.
 
-O `index.html` oferece navegação pelas sete trilhas e busca temática, sem incluir documentos internos, links para o acervo restrito ou informações de clientes.
+O `index.html` oferece navegação pelas trilhas do catálogo e busca temática, sem incluir documentos internos, links para o acervo restrito ou informações de clientes.
 
 ## Publicação
 

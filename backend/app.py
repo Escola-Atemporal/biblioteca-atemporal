@@ -78,7 +78,7 @@ class Draft(BaseModel):
     title: str = Field(min_length=1, max_length=250)
     summary: str = Field(default="", max_length=4000)
     content_type: Literal["tema","livro","ferramenta","conceito","video","roteiro"]
-    track_code: Literal["01","02","03","04","05","06","07"]
+    track_code: Literal["01","02","03","04","05","06","07","08"]
     source_title: str = Field(min_length=1, max_length=250)
     source_author: str | None = Field(default=None, max_length=250)
     rights_status: Literal["verificar","autorizado","dominio_publico","referencia_externa","restrito"] = "verificar"

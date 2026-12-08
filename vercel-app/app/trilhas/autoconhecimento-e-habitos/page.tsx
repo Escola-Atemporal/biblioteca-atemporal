@@ -1,3 +1,4 @@
+import { TRAIL_COUNT } from "../../../lib/learning-progress";
 import TrailNavigation from "../../components/TrailNavigation";
 import { auth } from "../../../auth";
 import { permittedTrail } from "../../../lib/individual-access";
@@ -47,7 +48,7 @@ export default async function Trilha03Page(){
    <div className="learning-wrap">
     <div className="learning-hero-copy">
      <div className="learning-crumb"><Link href="/">Biblioteca</Link><span>/</span>Trilha 03</div>
-     <span className="eyebrow">JORNADA DE INVESTIGAÇÃO · 03 / 07</span>
+     <span className="eyebrow">JORNADA DE INVESTIGAÇÃO · 03 / {TRAIL_COUNT}</span>
      <h1 id="titulo-trilha-03">Autoconhecimento <em>e Hábitos.</em></h1>
      <p className="learning-lead">Quais padrões repetimos sem perceber?</p>
      <p className="learning-intro">O que praticamos todos os dias também conta a nossa história. Esta trilha convida a reconhecer automatismos, revisar fórmulas antigas e experimentar pequenas escolhas alinhadas ao que importa.</p>
@@ -196,7 +197,7 @@ export default async function Trilha03Page(){
    <span className="eyebrow">A JORNADA CONTINUA</span>
    <h2>O QUE FAZEMOS TODOS OS DIAS <em>TAMBÉM É UM LEGADO.</em></h2>
    <p>Conhecer-se não significa nunca mais repetir um hábito antigo. Significa cultivar presença suficiente para revisitar escolhas e construir, com outras pessoas, práticas mais coerentes.</p>
-   <div className="learning-end-actions"><Link className="primary light" href="/">Voltar às sete trilhas ↗</Link><Link className="outline" href="/trilhas/emocoes-e-autoconsciencia">Revisitar a Trilha 02 →</Link></div>
+   <div className="learning-end-actions"><Link className="primary light" href="/">Voltar ao catálogo de trilhas ↗</Link><Link className="outline" href="/trilhas/emocoes-e-autoconsciencia">Revisitar a Trilha 02 →</Link></div>
   </div></section>
   <footer><span>© Escola Atemporal · Biblioteca Atemporal</span><a className="learning-top-link" href="#topo">↑ Voltar ao início</a><span>Trilha 03 · Curadoria com fontes identificadas</span></footer>
  </main>;

@@ -1,6 +1,7 @@
+import { studyMaterial } from "./study-material.ts";
 // Public sources cited in the course's reading map. Private file URLs come from the server only.
 import type { TrailBook, TrailVideo } from "../app/components/TrailResourceCards";
-import type { Reading } from "../lib/letramento-ia";
+import type { Reading } from "../lib/guided-course";
 
 const joyTalk = "https://www.ted.com/talks/joy_buolamwini_how_i_m_fighting_bias_in_algorithms";
 const joyRecording = "https://www.youtube.com/watch?v=UG_X_7g63rY";
@@ -92,20 +93,7 @@ export function asBook(item: Reading, index: number): TrailBook {
     return { ...known, titulo: item.title, resumo: item.description,
       urlDownload: direct ? item.url : known.urlDownload, urlFonte: direct ? known.urlFonte : item.url };
   }
-  const url = new URL(item.url);
-  const pdf = /\.pdf$/i.test(url.pathname);
-  const drivePDF = url.hostname === "drive.google.com" && /\bpdf\b/i.test(item.title);
-  const document = url.hostname === "docs.google.com" && url.pathname.startsWith("/document/");
-  const workbook = /caderno/i.test(item.title);
-  const label = workbook ? "Caderno de prática" : /facilita/i.test(item.title) ? "Facilitação" :
-    /mapa de fontes/i.test(item.title) ? "Mapa de fontes" : /autoria/i.test(item.title) ? "Autoria e IA" :
-    /liderar/i.test(item.title) ? "Liderança e IA" : /guia/i.test(item.title) ? "Guia de estudo" : "Leitura de apoio";
-  return {
-    titulo: item.title, resumo: item.description, capa: label, tom: ["violet", "green", "blue", "orange", "pink"][index % 5],
-    tipo: workbook ? "CADERNO" : "MATERIAL DE ESTUDO", formato: pdf || drivePDF ? "PDF" : document ? "DOCUMENTO" : undefined,
-    urlFonte: item.url, urlDownload: pdf ? item.url : undefined,
-    acaoFonte: drivePDF ? "Abrir PDF no Drive" : workbook ? "Abrir caderno" : document ? "Abrir documento" : "Abrir material",
-  };
+  return studyMaterial(item, index);
 }
 
 // Expand the public links in the map only when the map itself is included in the reader's material.
