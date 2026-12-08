@@ -1192,5 +1192,79 @@
       "image": "/capas-materiais/video-12-8NNazV_75B4.webp",
       "sha256": "fbb4c383e44c999e2cd12dc3a368118423e9b699ba370c8345f8e859adc25e36"
     }
+  ],
+  "13": [
+    {
+      "kind": "pdf",
+      "title": "Caderno do participante · Curiosidade e aprendizagem contínua",
+      "credit": "Escola Atemporal",
+      "source": "Caderno do participante · Trilha 13",
+      "origin": "Documento pedagógico da Escola Atemporal. Cabeçalho da primeira página de Caderno do participante · Curiosidade e aprendizagem contínua.",
+      "image": "/capas-materiais/caderno-13.webp",
+      "sha256": "e1a5badb87d6df0ff3b99ffa94d3048eb509d89105714c9cc18097bab673797d"
+    },
+    {
+      "kind": "pdf",
+      "title": "Guia pedagógico · Curiosidade e aprendizagem contínua",
+      "credit": "Escola Atemporal",
+      "source": "Guia pedagógico · Trilha 13",
+      "origin": "Documento pedagógico da Escola Atemporal. Cabeçalho da primeira página de Guia pedagógico · Curiosidade e aprendizagem contínua.",
+      "image": "/capas-materiais/guia-13.webp",
+      "sha256": "ee6bdb62115e29f1b71de22f778efb85e9ce9cf504e7b9d32832d82fa39bdf3b"
+    },
+    {
+      "kind": "video",
+      "title": "Learning how to learn",
+      "credit": "Barbara Oakley · TEDxOaklandUniversity · Inglês",
+      "source": "https://www.youtube.com/watch?v=O96fE1E-rf8",
+      "origin": "https://img.youtube.com/vi/O96fE1E-rf8/hqdefault.jpg",
+      "image": "/capas-materiais/video-13-O96fE1E-rf8.webp",
+      "sha256": "8c9038f8147a15dd1983c528cea29a4f615768100e47ac1b7c20d6cb50137bd6"
+    },
+    {
+      "kind": "video",
+      "title": "Learning How to Learn: course overview",
+      "credit": "Barbara Oakley e Terrence Sejnowski · Coursera · Inglês",
+      "source": "https://www.youtube.com/watch?v=nT5Afh6V6i4",
+      "origin": "https://img.youtube.com/vi/nT5Afh6V6i4/hqdefault.jpg",
+      "image": "/capas-materiais/video-13-nT5Afh6V6i4.webp",
+      "sha256": "9ac6f5c370f0b70a1ae039fd9837abb7a9fb51fc032e3c11c8fcfaa259509b60"
+    },
+    {
+      "kind": "video",
+      "title": "The power of believing that you can improve",
+      "credit": "Carol Dweck · TED · Inglês",
+      "source": "https://www.youtube.com/watch?v=_X0mgOOSpLU",
+      "origin": "https://img.youtube.com/vi/_X0mgOOSpLU/hqdefault.jpg",
+      "image": "/capas-materiais/video-13-_X0mgOOSpLU.webp",
+      "sha256": "4463a96c20c59ce5e30254ec7bb4e60a82a3d4f685079da9e63ba7b418a31def"
+    },
+    {
+      "kind": "video",
+      "title": "3 rules to spark learning",
+      "credit": "Ramsey Musallam · TED · Inglês",
+      "source": "https://www.youtube.com/watch?v=YsYHqfk0X2A",
+      "origin": "https://img.youtube.com/vi/YsYHqfk0X2A/hqdefault.jpg",
+      "image": "/capas-materiais/video-13-YsYHqfk0X2A.webp",
+      "sha256": "e588b0e0480f8df6bf799d4cbe642520f51aa42c4fa423b0cfe24dc3b1895029"
+    },
+    {
+      "kind": "video",
+      "title": "How curiosity paved the way to self-learning",
+      "credit": "Ray Wu · TEDxYouth@GrandviewHeights · Inglês",
+      "source": "https://www.youtube.com/watch?v=M3H5jtc5CWM",
+      "origin": "https://img.youtube.com/vi/M3H5jtc5CWM/hqdefault.jpg",
+      "image": "/capas-materiais/video-13-M3H5jtc5CWM.webp",
+      "sha256": "5ac2ce21c338d50015a1ccff082c8253214fcc1658a9d7791524ecd49f03c224"
+    },
+    {
+      "kind": "video",
+      "title": "3 Habits to Practice Curiosity — and Escape Your Phone",
+      "credit": "Nayeema Raza · TED · Inglês",
+      "source": "https://www.youtube.com/watch?v=J-FzqolS5Q4",
+      "origin": "https://img.youtube.com/vi/J-FzqolS5Q4/hqdefault.jpg",
+      "image": "/capas-materiais/video-13-J-FzqolS5Q4.webp",
+      "sha256": "2f98ca371efc61ebc298b26c4e29f43b424abcd6936eb5134898e117861da90a"
+    }
   ]
 }

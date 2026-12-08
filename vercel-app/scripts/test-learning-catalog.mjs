@@ -19,8 +19,9 @@ const expectedSlugs=[
  "pensamento-analitico-e-sistemico",
  "pensamento-criativo",
  "lideranca-e-influencia-social",
+ "curiosidade-e-aprendizagem-continua",
 ];
-assert.deepEqual(LEARNING_TRAILS.slice(0,expectedSlugs.length).map(t=>t.slug),expectedSlugs,"As doze trilhas devem continuar registradas na ordem oficial.");
+assert.deepEqual(LEARNING_TRAILS.slice(0,expectedSlugs.length).map(t=>t.slug),expectedSlugs,"As treze trilhas devem continuar registradas na ordem oficial.");
 let count=1;
 for(const [index,trail] of LEARNING_TRAILS.entries()) {
  assert.equal(trail.number,String(index+1).padStart(2,"0"),"A numeração deve seguir a ordem do catálogo.");
@@ -49,7 +50,7 @@ for(const [index,trail] of LEARNING_TRAILS.entries()) {
  }
 }
 for (const trail of LEARNING_TRAILS) {
-  const individual = ["07", "08", "09", "10", "11", "12"].includes(trail.number);
+  const individual = ["07", "08", "09", "10", "11", "12", "13"].includes(trail.number);
   for (const [id] of SOLO_SECTIONS) {
     assert.equal(validSection(trail.slug,id),individual);
     if (individual) assert.equal(studyHref(trail.slug,id),"/trilhas/"+trail.slug+"?modo=individual#"+id);
