@@ -1,6 +1,7 @@
 import BrandLogo from "./components/BrandLogo";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { LEARNING_TRAILS, TRAIL_COUNT } from "../lib/learning-progress";
 import catalog from "../data/catalogo-publico.json";
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ const tracks: Record<string, { name: string; kicker: string; inquiry: string }> 
   "04": { name: "Confiança e Colaboração", kicker: "A sabedoria é coletiva", inquiry: "Que condições permitem construir com outras pessoas?" },
   "05": { name: "Paradoxos da Liderança", kicker: "Sustentar a complexidade", inquiry: "Como encontrar direção em meio a tensões legítimas?" },
   "06": { name: "Resultados e Legado", kicker: "O como também importa", inquiry: "O que permanece depois que a meta é alcançada?" },
+  "07": { name: "Letramento em IA", kicker: "Conferir antes de decidir", inquiry: "Que evidência você precisa conferir antes de assumir uma decisão?" },
 };
 
 const schoolArticles = [
@@ -65,7 +67,7 @@ export default function HomePage() {
             <div className="atemporal-overline"><span className="square-dot" aria-hidden="true" /> ESCOLA ATEMPORAL <span className="overline-divider">/</span> ACERVO EXPERIENCIALISTA</div>
             <h1 id="home-title">O QUE NÃO MUDA <span>QUANDO TUDO MUDA?</span></h1>
             <p className="atemporal-masthead-question">O essencial permanece. O aprendizado continua.</p>
-            <p className="atemporal-masthead-description">Uma biblioteca viva da Escola Atemporal. Seis jornadas para ampliar repertórios, investigar escolhas e transformar conhecimento em prática.</p>
+            <p className="atemporal-masthead-description">Uma biblioteca viva da Escola Atemporal. Sete jornadas para ampliar repertórios, investigar escolhas e transformar conhecimento em prática.</p>
             <div className="atemporal-hero-actions">
               <a href="#trilhas" className="primary">Explorar as trilhas <span aria-hidden="true">↗</span></a>
               <Link href="/entrar" className="outline">Acessar minha biblioteca <span aria-hidden="true">↗</span></Link>
@@ -78,7 +80,7 @@ export default function HomePage() {
         </div>
         <div className="atemporal-masthead-bottom">
           <span>UM ACERVO PARA PERGUNTAS QUE VALEM A PENA</span>
-          <span>01 — 06 <span aria-hidden="true">↘</span></span>
+          <span>01 — {TRAIL_COUNT} <span aria-hidden="true">↘</span></span>
         </div>
         <div className="spectrum-strip" aria-hidden="true"><i/><i/><i/><i/><i/><i/></div>
       </section>
@@ -98,14 +100,14 @@ export default function HomePage() {
       <section className="atemporal-journeys" id="trilhas">
         <div className="atemporal-container">
           <div className="atemporal-section-heading">
-            <div><span className="eyebrow dark">PERCURSOS DE INVESTIGAÇÃO · 01 — 06</span><h2>Seis trilhas.<br/><span>Múltiplas perspectivas.</span></h2></div>
-            <p>Temas que se conectam e se desdobram em textos, vídeos, referências e perguntas para a vida real. Conheça os temas das seis trilhas. O acesso ao conteúdo integral é individual e depende das permissões de cada participante.</p>
+            <div><span className="eyebrow dark">PERCURSOS DE INVESTIGAÇÃO · 01 — {TRAIL_COUNT}</span><h2>Sete trilhas.<br/><span>Múltiplas perspectivas.</span></h2></div>
+            <p>Temas que se conectam e se desdobram em textos, vídeos, referências e perguntas para a vida real. Conheça os temas das sete trilhas. O acesso ao conteúdo integral é individual e depende das permissões de cada participante.</p>
           </div>
           <div className="atemporal-tracks">
             {catalog.items.map((item) => {
               const track = tracks[item.track];
-              const available = ["01", "02", "03", "04", "05", "06"].includes(item.track);
-              const trackHref = item.track === "06" ? "/trilhas/resultados-e-legado" : item.track === "05" ? "/trilhas/paradoxos-da-lideranca" : item.track === "04" ? "/trilhas/confianca-e-colaboracao" : item.track === "03" ? "/trilhas/autoconhecimento-e-habitos" : item.track === "02" ? "/trilhas/emocoes-e-autoconsciencia" : "/trilhas/principios-e-discernimento";
+              const journey = LEARNING_TRAILS.find(trail => trail.number === item.track);
+              const available = Boolean(journey);
               return <article className={`atemporal-track track-color-${item.track}${available ? " track-is-live" : ""}`} key={item.id}>
                 <div className="atemporal-track-top"><span>TRILHA {item.track}</span><span className="atemporal-track-status">{available ? "DISPONÍVEL" : "EM DESENVOLVIMENTO"}</span></div>
                 <div className="atemporal-track-content">
@@ -115,18 +117,18 @@ export default function HomePage() {
                   <p>{track.inquiry}</p>
                 </div>
                 <div className="atemporal-track-foot">
-                  {available ? <Link href={trackHref} aria-label={"Explorar trilha " + item.track + " — " + track.name}>Explorar trilha <span aria-hidden="true">↗</span></Link> : <span>Conteúdo em preparação <span aria-hidden="true">·</span></span>}
+                  {journey ? <Link href={`/trilhas/${journey.slug}`} aria-label={"Explorar trilha " + item.track + " — " + track.name}>Explorar trilha <span aria-hidden="true">↗</span></Link> : <span>Conteúdo em preparação <span aria-hidden="true">·</span></span>}
                 </div>
               </article>;
             })}
           </div>
           <div className="atemporal-new-track legacy-launch">
             <div>
-              <span className="atemporal-new-track-label">RECÉM-PUBLICADA · TRILHA 06</span>
-              <h3>RESULTADOS <em>E LEGADO.</em></h3>
-              <p>O resultado importa. O como também. A última jornada investiga o que permanece nas pessoas, nas relações e na cultura depois que a meta é alcançada.</p>
+              <span className="atemporal-new-track-label">RECÉM-PUBLICADA · TRILHA 07</span>
+              <h3>LETRAMENTO <em>EM IA.</em></h3>
+              <p>Quatro encontros para conferir fontes, identificar o que uma síntese omitiu e decidir o que delegar à inteligência artificial.</p>
             </div>
-            <Link href="/trilhas/resultados-e-legado" className="primary">Explorar a Trilha 06 <span aria-hidden="true">↗</span></Link>
+            <Link href="/trilhas/letramento-em-ia" className="primary">Explorar a Trilha 07 <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
       </section>
@@ -134,7 +136,7 @@ export default function HomePage() {
       <section className="atemporal-feature" aria-labelledby="feature-title">
         <div className="atemporal-feature-image">
           <img src="https://escolaatemporal.com.br/wp-content/uploads/2026/08/DSC9502-1024x681.jpg" alt="Facilitadora da Escola Atemporal conduzindo uma experiência de aprendizagem com participantes" width="1100" height="800" loading="lazy" />
-          <span>01 / 06 · PRIMEIRA TRILHA</span>
+          <span>01 / {TRAIL_COUNT} · PRIMEIRA TRILHA</span>
         </div>
         <div className="atemporal-feature-content">
           <span className="eyebrow">EXPERIÊNCIA EM DESTAQUE</span>

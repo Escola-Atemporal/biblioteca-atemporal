@@ -38,11 +38,11 @@ export default async function ResultadosLegado(){
    <section className="learning-hero legacy-hero" aria-labelledby="legacy-title"><div className="learning-wrap">
      <div className="learning-hero-copy">
        <div className="learning-crumb"><Link href="/">Biblioteca</Link><span>/</span>Trilha 06</div>
-       <span className="eyebrow">JORNADA DE INVESTIGAÇÃO · 06 / 06</span>
+       <span className="eyebrow">JORNADA DE INVESTIGAÇÃO · 06 / 07</span>
        <h1 id="legacy-title">Resultados <em>e Legado.</em></h1>
        <p className="learning-lead">O que permanece depois que a meta é alcançada?</p>
-       <p className="learning-intro">Há entregas que terminam na apresentação dos números. E há resultados que transformam relações, fortalecem culturas e abrem possibilidades para quem vem depois. Nesta última jornada, investigamos o valor do que fazemos — e do modo como fazemos.</p>
-       <div className="learning-hero-links"><a href="#investigacao" className="primary">Começar a última jornada ↗</a><a href="#bibliografia" className="outline">Livros e referências ↓</a></div>
+       <p className="learning-intro">Há entregas que terminam na apresentação dos números. E há resultados que transformam relações, fortalecem culturas e abrem possibilidades para quem vem depois. Nesta jornada, investigamos o valor do que fazemos — e do modo como fazemos.</p>
+       <div className="learning-hero-links"><a href="#investigacao" className="primary">Começar a jornada ↗</a><a href="#bibliografia" className="outline">Livros e referências ↓</a></div>
      </div>
      <figure className="legacy-hero-figure">
        <img src="https://escolaatemporal.com.br/wp-content/uploads/2026/08/2150040143.jpg" alt="Fotografia publicada pela Escola Atemporal na página Princípios Norteadores" width="1024" height="800" fetchPriority="high" loading="eager" decoding="async"/>
@@ -138,9 +138,9 @@ export default async function ResultadosLegado(){
    </section>
 
    <section className="learning-end legacy-end" aria-labelledby="legacy-end-title"><div className="learning-wrap">
-     <div className="legacy-end-grid"><div className="legacy-end-heading"><span className="eyebrow">SEIS TRILHAS · UMA BIBLIOTECA VIVA</span><h2 id="legacy-end-title">O QUE PERMANECE <em>NOS TRANSFORMA.</em></h2><span className="legacy-end-line" aria-hidden="true"/></div>
-       <div className="legacy-end-copy"><p>Princípios, emoções, hábitos, confiança, liderança e legado. Estas seis trilhas não encerram uma busca: oferecem caminhos para que cada pergunta encontre espaço na experiência cotidiana.</p><p className="legacy-end-question">Que escolha de hoje merece ser lembrada amanhã?</p><div className="legacy-end-buttons"><Link href="/" className="primary light">Voltar às seis trilhas ↗</Link><Link href="/trilhas/principios-e-discernimento" className="outline">Recomeçar pela Trilha 01 →</Link></div></div>
-     </div><div className="legacy-end-footer"><span>BIBLIOTECA ATEMPORAL</span><span>01 — 06 · O ESSENCIAL PERMANECE</span></div>
+     <div className="legacy-end-grid"><div className="legacy-end-heading"><span className="eyebrow">SETE TRILHAS · UMA BIBLIOTECA VIVA</span><h2 id="legacy-end-title">O QUE PERMANECE <em>NOS TRANSFORMA.</em></h2><span className="legacy-end-line" aria-hidden="true"/></div>
+       <div className="legacy-end-copy"><p>Leve a pergunta sobre os efeitos de uma decisão para a próxima trilha. Em Letramento em IA, você vai conferir as evidências de uma recomendação antes de agir.</p><p className="legacy-end-question">Que escolha de hoje merece ser lembrada amanhã?</p><div className="legacy-end-buttons"><Link href="/" className="primary light">Voltar às sete trilhas ↗</Link><Link href="/trilhas/letramento-em-ia" className="outline">Continuar na Trilha 07 →</Link></div></div>
+     </div><div className="legacy-end-footer"><span>BIBLIOTECA ATEMPORAL</span><span>01 — 07 · O ESSENCIAL PERMANECE</span></div>
    </div></section>
    <footer><span>© Escola Atemporal · Biblioteca Atemporal</span><a className="learning-top-link" href="#topo">↑ Voltar ao início</a><span>Trilha 06 · Referências com fonte identificada</span></footer>
  </main>;

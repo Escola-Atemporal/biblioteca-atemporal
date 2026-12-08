@@ -84,6 +84,20 @@
         "metas"
       ],
       "status": "orientacao"
+    },
+    {
+      "id": "tema-letramento-ia",
+      "type": "tema",
+      "track": "07",
+      "title": "Letramento em IA",
+      "description": "Uso de inteligência artificial, verificação de fontes e responsabilidade pelas decisões.",
+      "tags": [
+        "inteligência artificial",
+        "letramento em IA",
+        "pensamento crítico",
+        "decisão"
+      ],
+      "status": "orientacao"
     }
   ]
 }
