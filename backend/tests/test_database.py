@@ -104,4 +104,4 @@ def test_invalid_track_rejected_by_database(db):
             cur.execute("""
                 INSERT INTO content_records(title,content_type,track_code,source_title,created_by,updated_by)
                 VALUES ('Teste','tema','99','Fonte de teste',%s,%s)
-            """, (track,subject,subject))
+            """, (subject, subject))
