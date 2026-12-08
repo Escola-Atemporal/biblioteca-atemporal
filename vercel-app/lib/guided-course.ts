@@ -1,7 +1,9 @@
 import "server-only";
 
 type StudyTable = { caption: string; headers: string[]; rows: string[][] };
+export type StudyBulletin = { title: string; text: string };
 type Lesson = {
+  bulletin?: StudyBulletin;
   table?: StudyTable;
   title: string;
   reading: string;
@@ -45,6 +47,7 @@ function studyTable(value: unknown): value is StudyTable {
 
 function lesson(value: unknown): value is Lesson {
   return record(value) && text(value.title) && text(value.reading) && text(value.result)
+    && (value.bulletin === undefined || (record(value.bulletin) && text(value.bulletin.title) && text(value.bulletin.text)))
     && (value.table === undefined || studyTable(value.table))
     && listOf(value.situation, text) && listOf(value.questions, text) && listOf(value.plan, text);
 }

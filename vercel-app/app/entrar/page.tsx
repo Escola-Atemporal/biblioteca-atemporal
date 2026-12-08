@@ -1,4 +1,4 @@
-import { LEARNING_TRAILS } from "../../lib/learning-progress";
+import { hasIndividualStudy, LEARNING_TRAILS } from "../../lib/learning-progress";
 import BrandLogo from "../components/BrandLogo";
 import Link from "next/link";
 import { AuthError } from "next-auth";
@@ -19,7 +19,7 @@ export default async function Login({
   searchParams: Promise<{ erro?: string; convite?: string; senha?: string; estudo?: string }>;
 }) {
   const params = await searchParams;
-  const individual = LEARNING_TRAILS.find(trail => (trail.number === "07" || trail.number === "08") && trail.number === params.estudo);
+  const individual = LEARNING_TRAILS.find(trail => hasIndividualStudy(trail) && trail.number === params.estudo);
   const destination = individual ? "/trilhas/" + individual.slug + "?modo=individual" : "/painel";
   const failedLogin = individual ? "/entrar?erro=credenciais&estudo=" + individual.number : "/entrar?erro=credenciais";
   const session = authConfigured ? await auth() : null;

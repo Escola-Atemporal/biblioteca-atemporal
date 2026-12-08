@@ -1,13 +1,15 @@
 "use client";
 
+import type { StudyBulletin as Bulletin } from "../../lib/guided-course";
+import StudyBulletin from "./StudyBulletin";
 import Link from "next/link";
 import { useState } from "react";
 import { saveWorksheet } from "../painel/caderno/individual-actions";
 import styles from "./guided-study.module.css";
 
-type Props = { slug: string; step: string; title: string; initial: string; available: boolean; feedback: string[]; check: string };
+type Props = { slug: string; step: string; title: string; initial: string; available: boolean; feedback: string[]; check: string; bulletin?: Bulletin };
 
-export default function IndividualWorksheet({slug, step, title, initial, available, feedback, check}: Props) {
+export default function IndividualWorksheet({slug, step, title, initial, available, feedback, check, bulletin}: Props) {
   const [answer, setAnswer] = useState(initial);
   const [saved, setSaved] = useState(initial);
   const [shown, setShown] = useState(false);
@@ -38,6 +40,7 @@ export default function IndividualWorksheet({slug, step, title, initial, availab
     <label>Minha resposta<textarea rows={6} maxLength={8000} value={answer}
       onChange={event => { setAnswer(event.target.value); setMessage(""); }} /></label>
     <p>Escreva sua tentativa para abrir o comentário. Você pode revisar o texto e salvá-lo no seu caderno.</p>
+    {bulletin && <StudyBulletin bulletin={bulletin} ready={ready} id={step + "-boletim"}/> }
     <div className={styles.soloActions}>
       <button type="button" aria-expanded={shown} aria-controls={step + "-comentario"}
         onClick={() => setShown(!shown)} disabled={!ready && !shown}>{shown ? "Recolher comentário" : "Conferir meu raciocínio"}</button>

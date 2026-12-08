@@ -31,7 +31,7 @@
     },
     "track": {
       "type": "string",
-      "pattern": "^0[1-8]$"
+      "pattern": "^0[1-9]$"
     },
     "summary": {
       "type": "string"

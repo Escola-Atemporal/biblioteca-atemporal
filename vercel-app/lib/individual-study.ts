@@ -8,7 +8,7 @@ export type IndividualLesson = {
 };
 
 export function individualLessons(number: string): IndividualLesson[] {
-  const raw = process.env.BIBLIOTECA_ESTUDO_INDIVIDUAL;
+  const raw = process.env["BIBLIOTECA_ESTUDO_INDIVIDUAL_" + number] ?? process.env.BIBLIOTECA_ESTUDO_INDIVIDUAL;
   if (!raw) throw new Error("O estudo individual não foi configurado.");
   const items: unknown = JSON.parse(raw)[number];
   const text = (s: unknown) => typeof s === "string" && s.trim().length > 0;

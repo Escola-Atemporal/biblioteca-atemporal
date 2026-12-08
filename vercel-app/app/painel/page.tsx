@@ -85,7 +85,7 @@ export default async function Painel({searchParams}:{searchParams:Promise<{progr
         <div className="dashboard-atm-heading" id="minhas-trilhas">
           <div>
             <span className="dashboard-atm-eyebrow dark">SUAS JORNADAS</span>
-            <h2>Oito trilhas para <em>seguir investigando.</em></h2>
+            <h2>Nove trilhas para <em>seguir investigando.</em></h2>
           </div>
           <p>Escolha um tema. Cada percurso reúne textos, referências e perguntas para experimentar na vida real.</p>
         </div>
