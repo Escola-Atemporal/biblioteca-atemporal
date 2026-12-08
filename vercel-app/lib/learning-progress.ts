@@ -1,3 +1,9 @@
+export const SOLO_SECTIONS = [
+  ["individual-1", "Estudo individual · Etapa 1"], ["individual-2", "Estudo individual · Etapa 2"],
+  ["individual-3", "Estudo individual · Etapa 3"], ["individual-4", "Estudo individual · Etapa 4"],
+  ["individual-retorno", "Estudo individual · Aplicação"],
+] as const;
+
 export const LEARNING_TRAILS = [
   {number:"01",title:"Princípios e Discernimento",slug:"principios-e-discernimento",sections:[["investigacao","Investigação"],["percurso","Percurso"],["biblioteca","Artigos e fontes"],["livros","Livros e materiais"],["videos","Vídeos"],["pratica","Aplicação"]]},
   {number:"02",title:"Emoções e Autoconsciência",slug:"emocoes-e-autoconsciencia",sections:[["investigacao","Investigação"],["percurso","Percurso"],["biblioteca","Artigos e fontes"],["livros","Livros"],["videos","Vídeos"],["pratica","Aplicação"]]},
@@ -5,8 +11,8 @@ export const LEARNING_TRAILS = [
   {number:"04",title:"Confiança e Colaboração",slug:"confianca-e-colaboracao",sections:[["investigacao","Investigação"],["movimentos","Movimentos"],["lentes","Lentes"],["escola","Conteúdo da Escola"],["livros","Livros"],["videos","Vídeos"],["pratica","Aplicação"]]},
   {number:"05",title:"Paradoxos da Liderança",slug:"paradoxos-da-lideranca",sections:[["investigacao","Investigação"],["movimentos","Movimentos"],["tensoes","Tensões"],["escola","Conteúdo da Escola"],["leituras","Leituras"],["videos","Vídeos"],["pratica","Aplicação"]]},
   {number:"06",title:"Resultados e Legado",slug:"resultados-e-legado",sections:[["investigacao","Investigação"],["dimensoes","Dimensões"],["ciclo","Ciclo"],["movimentos","Movimentos"],["escola","Conteúdo da Escola"],["bibliografia","Bibliografia"],["videos","Vídeos"],["pratica","Aplicação"]]},
-  {number:"07",title:"Letramento em IA",slug:"letramento-em-ia",sections:[["encontro-1","Encontro 1"],["encontro-2","Encontro 2"],["encontro-3","Encontro 3"],["encontro-4","Encontro 4"],["caderno","Caderno e materiais"],["referencias","Fontes, livros e vídeos"],["avaliacao","Avaliação"],["retorno","Aplicação no trabalho"]]},
-  {number:"08",title:"IA, automação e dados aplicados",slug:"ia-automacao-e-dados-aplicados",sections:[["encontro-1","Encontro 1"],["encontro-2","Encontro 2"],["encontro-3","Encontro 3"],["encontro-4","Encontro 4"],["caderno","Caderno e materiais"],["referencias","PDFs e livros"],["videos","Vídeos"],["avaliacao","Avaliação"],["retorno","Aplicação no trabalho"]]}
+  {number:"07",title:"Letramento em IA",slug:"letramento-em-ia",sections:[["encontro-1","Encontro 1"],["encontro-2","Encontro 2"],["encontro-3","Encontro 3"],["encontro-4","Encontro 4"],["caderno","Caderno e materiais"],["referencias","Fontes, livros e vídeos"],["avaliacao","Avaliação"],["retorno","Aplicação no trabalho"],...SOLO_SECTIONS]},
+  {number:"08",title:"IA, automação e dados aplicados",slug:"ia-automacao-e-dados-aplicados",sections:[["encontro-1","Encontro 1"],["encontro-2","Encontro 2"],["encontro-3","Encontro 3"],["encontro-4","Encontro 4"],["caderno","Caderno e materiais"],["referencias","PDFs e livros"],["videos","Vídeos"],["avaliacao","Avaliação"],["retorno","Aplicação no trabalho"],...SOLO_SECTIONS]}
 ] as const;
 export const TRAIL_COUNT = String(LEARNING_TRAILS.length).padStart(2, "0");
 export type TrailSlug = (typeof LEARNING_TRAILS)[number]["slug"];
@@ -14,3 +20,8 @@ export type LearningStatus = "iniciada" | "em_andamento" | "concluida";
 export type ProgressRecord = {trail_slug:TrailSlug;status:LearningStatus;section_id:string;updated_at:string};
 export function resolveTrail(slug:string){return LEARNING_TRAILS.find(t=>t.slug===slug);}
 export function validSection(slug:string, section:string){const t=resolveTrail(slug);return Boolean(t&&t.sections.some(([id])=>id===section));}
+
+export function studyHref(slug: string, section: string) {
+  const mode = SOLO_SECTIONS.some(([id]) => id === section) ? "?modo=individual" : "";
+  return `/trilhas/${slug}${mode}#${section}`;
+}

@@ -5,6 +5,7 @@ import { permittedEmail, permittedTrail } from "../../../lib/individual-access";
 import { getGuidedCourse } from "../../../lib/guided-course";
 import { can } from "../../../lib/permissions";
 import LearningTrail, { TrailSteps } from "../../components/LearningTrail";
+import IndividualTrail from "../../components/IndividualTrail";
 import GuidedStudySections from "../../components/GuidedStudySections";
 import { asBook, trailResources } from "../../../data/recursos-letramento-ia";
 import styles from "../../components/guided-study.module.css";
@@ -15,33 +16,40 @@ export const metadata = {
   robots: { index: false, follow: false, noarchive: true },
 };
 
-export default async function LetramentoIA() {
+export default async function LetramentoIA({searchParams}: {searchParams: Promise<{modo?: string}>}) {
   const session = await auth();
   const email = session?.user?.email;
-  if (!email) redirect("/entrar");
+  const individual = (await searchParams).modo === "individual";
+  if (!email) redirect(individual ? "/entrar?estudo=07" : "/entrar");
   if (!await permittedTrail(session?.user?.email,"letramento-em-ia")) redirect("/painel?acesso=restrito");
   const role = await roleForEmailAsync(email);
   const editorial = can(role, "drafts:read") && await permittedEmail(email, "drafts:read");
   const course = getGuidedCourse(process.env.BIBLIOTECA_LETRAMENTO_IA);
   if (!course) notFound();
 
-  const materials = editorial ? course.materials : course.materials.filter(item => item.title.startsWith("Caderno "));
+  const materials = editorial && !individual ? course.materials : course.materials.filter(item => item.title.startsWith("Caderno "));
   const { books, videos } = trailResources(course.references, materials);
   const steps = course.lessons.map((lesson, i) => ({
     title: lesson.title, body: lesson.result, action: { id: "encontro-" + (i + 1), label: "Abrir encontro " + (i + 1) },
   }));
 
-  return <LearningTrail number="07" className={styles.page}
-    title={<>Letramento <em>em IA.</em></>}
-    question="Que evidência você precisa conferir antes de assumir uma decisão?"
-    introduction="Em quatro encontros, você vai investigar onde a IA participa do trabalho, conferir uma síntese com as fontes originais e decidir o que cabe delegar."
-    picture={{
+  const picture = {
       src: "https://escolaatemporal.com.br/wp-content/uploads/2026/08/DSC9619-1024x681.jpg",
       width: 1024, height: 681, photograph: true, alt: "Participantes da Escola reunidos em torno de uma atividade de grupo.",
       caption: "EXPERIÊNCIA COLETIVA · ESCOLA ATEMPORAL",
-    }}
+    };
+  const question = "Que evidência você precisa conferir antes de assumir uma decisão?";
+  if (individual) return <IndividualTrail number="07" slug="letramento-em-ia" title="Letramento em IA"
+    email={email} course={course} question={question} picture={picture} materials={materials.map(asBook)} books={books} videos={videos} />;
+
+  return <LearningTrail number="07" className={styles.page}
+    title={<>Letramento <em>em IA.</em></>}
+    question={question}
+    introduction="Em quatro encontros, você vai investigar onde a IA participa do trabalho, conferir uma síntese com as fontes originais e decidir o que cabe delegar."
+    picture={picture}
     facts={[`${course.lessons.length} encontros de 50 min`, "3h20 de formação",
       `${books.length + videos.length} referências de estudo`, "Aplicação após duas semanas"]}
+    formatLink={{href: "/trilhas/letramento-em-ia?modo=individual", label: "Estudar individualmente"}}
     start={{ id: "encontro-1", label: "Começar a trilha" }}
     resources={{ id: "referencias", label: "Explorar referências" }}
     sections={[

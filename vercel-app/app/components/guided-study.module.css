@@ -37,3 +37,23 @@
   .caseTable table { font-size: .85rem; }
   .caseTable th, .caseTable td { padding: .5rem .22rem; }
 }
+
+.soloTasks { max-width: 68ch; padding-inline-start: 1.6rem; }
+.soloTasks li { padding-inline-start: .35rem; margin-block: .65rem; }
+.soloTasks li::marker { font-weight: 700; color: var(--ea-violet); }
+.hint { padding-inline: 1rem; }
+.soloActions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.soloActions .textButton:enabled { color: var(--ea-violet); background: transparent; text-decoration: underline; }
+.soloNext { display: inline-flex; min-height: 44px; align-items: center; font-weight: 700; color: var(--ea-violet); }
+.worksheet a { color: var(--ea-violet); }
+.worksheet [hidden] { display: none; }
+@media (max-width: 480px) { .soloActions > button { width: 100%; } }
+
+.finish { margin-block: 1rem; }
+.finish button { min-height: 44px; padding: .6rem 1rem; border: 1px solid var(--ea-violet); color: var(--ea-violet); background: white; font: inherit; cursor: pointer; }
+.finish button:hover, .finish button:focus-visible { color: white; background: var(--ea-violet); }
+
+@media (max-width: 760px) {
+  .page :global(.trail-section-picker) { min-width: 0; width: 100%; }
+  .page :global(.trail-section-picker select) { width: 60%; flex-shrink: 1; }
+}

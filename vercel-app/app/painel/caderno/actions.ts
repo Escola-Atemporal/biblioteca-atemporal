@@ -5,7 +5,8 @@ import { auth } from "../../../auth";
 import { roleForEmailAsync } from "../../../lib/access";
 import { can } from "../../../lib/permissions";
 import { databaseConfigured, dbQuery } from "../../../lib/database";
-import { resolveTrail } from "../../../lib/learning-progress";
+import { worksheetId } from "../../../lib/individual-study";
+import { LEARNING_TRAILS, SOLO_SECTIONS, resolveTrail } from "../../../lib/learning-progress";
 import { permittedTrail } from "../../../lib/individual-access";
 
 async function requireOwner(){
@@ -26,9 +27,13 @@ export async function saveReflection(form:FormData):Promise<void>{
    throw new Error("Verifique título e reflexão (até 8.000 caracteres).");
  if(!await permittedTrail(email,trail))throw new Error("Esta trilha não está liberada para sua conta.");
  if(id){
+   // A worksheet moved to another trail becomes an independent notebook entry.
+   const detach = LEARNING_TRAILS.some(t => (t.number === "07" || t.number === "08") && t.slug !== trail &&
+     SOLO_SECTIONS.some(([step]) => worksheetId(email,t.slug,step) === id));
    await dbQuery(`UPDATE biblioteca_reflection_notes
-       SET title=$1,content=$2,trail_slug=$3,updated_at=now()
-       WHERE id=$4::uuid AND email=$5`,[title,content,trail,id,email]);
+       SET title=$1,content=$2,trail_slug=$3,updated_at=now(),
+           id=CASE WHEN $6 AND trail_slug<>$3 THEN gen_random_uuid() ELSE id END
+       WHERE id=$4::uuid AND email=$5`,[title,content,trail,id,email,detach]);
  }else{
    await dbQuery(`INSERT INTO biblioteca_reflection_notes(email,trail_slug,title,content)
        VALUES($1,$2,$3,$4)`,[email,trail,title,content]);

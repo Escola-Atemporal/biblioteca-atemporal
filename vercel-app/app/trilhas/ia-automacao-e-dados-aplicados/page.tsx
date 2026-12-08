@@ -6,6 +6,7 @@ import { can } from "../../../lib/permissions";
 import { getGuidedCourse } from "../../../lib/guided-course";
 import { studyMaterial } from "../../../data/study-material";
 import { books, videos } from "../../../data/recursos-ia-automacao";
+import IndividualTrail from "../../components/IndividualTrail";
 import GuidedStudySections from "../../components/GuidedStudySections";
 import LearningTrail, { TrailSteps } from "../../components/LearningTrail";
 import styles from "../../components/guided-study.module.css";
@@ -14,10 +15,11 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "Trilha 08 — IA, automação e dados aplicados | Biblioteca Atemporal",
   robots: { index: false, follow: false, noarchive: true } };
 
-export default async function IAAutomacao() {
+export default async function IAAutomacao({searchParams}: {searchParams: Promise<{modo?: string}>}) {
   const session = await auth();
   const email = session?.user?.email;
-  if (!email) redirect("/entrar");
+  const individual = (await searchParams).modo === "individual";
+  if (!email) redirect(individual ? "/entrar?estudo=08" : "/entrar");
   if (!await permittedTrail(session?.user?.email,"ia-automacao-e-dados-aplicados")) redirect("/painel?acesso=restrito");
   const editorial = can(await roleForEmailAsync(email), "drafts:read") && await permittedEmail(email, "drafts:read");
   const course = getGuidedCourse(process.env.BIBLIOTECA_IA_AUTOMACAO);
@@ -25,13 +27,20 @@ export default async function IAAutomacao() {
   const steps = course.lessons.map((lesson, i) => ({ title: lesson.title, body: lesson.result,
     action: { id: "encontro-" + (i + 1), label: "Abrir encontro " + (i + 1) } }));
 
-  return <LearningTrail number="08" className={styles.page} title={<>IA, automação e <em>dados aplicados.</em></>}
-    question="Se a triagem ficou mais rápida, como saber se quem pediu ajuda foi atendido?"
-    introduction="Acompanhe uma fila de pedidos da Biblioteca, teste as sugestões de IA e decida se o piloto deve avançar."
-    picture={{ src: "https://escolaatemporal.com.br/wp-content/uploads/2026/08/DSC9502-1024x681.jpg",
+  const picture = { src: "https://escolaatemporal.com.br/wp-content/uploads/2026/08/DSC9502-1024x681.jpg",
       width: 1024, height: 681, photograph: true, alt: "Facilitadora em conversa com um grupo durante uma formação da Escola Atemporal.",
-      caption: "FORMAÇÃO EM GRUPO · ESCOLA ATEMPORAL" }}
+      caption: "FORMAÇÃO EM GRUPO · ESCOLA ATEMPORAL" };
+  const question = "Se a triagem ficou mais rápida, como saber se quem pediu ajuda foi atendido?";
+  if (individual) return <IndividualTrail number="08" slug="ia-automacao-e-dados-aplicados" title="IA, automação e dados aplicados"
+    email={email} course={course} question={question} picture={picture} materials={course.materials.map((item, i) => studyMaterial(item, i, true))} books={books}
+    booksTitle="Cinco livros para trabalhar com o caso" otherSources={course.references.map((item, i) => studyMaterial(item, i))} videos={videos} />;
+
+  return <LearningTrail number="08" className={styles.page} title={<>IA, automação e <em>dados aplicados.</em></>}
+    question={question}
+    introduction="Acompanhe uma fila de pedidos da Biblioteca, teste as sugestões de IA e decida se o piloto deve avançar."
+    picture={picture}
     facts={["4 encontros de 50 min", "3h20 de formação", books.length + " livros", videos.length + " vídeos", "Aplicação após duas semanas"]}
+    formatLink={{href: "/trilhas/ia-automacao-e-dados-aplicados?modo=individual", label: "Estudar individualmente"}}
     start={{ id: "encontro-1", label: "Começar a trilha" }} resources={{ id: "referencias", label: "Explorar referências" }}
     sections={[{ id: "investigacao", label: "A investigação" }, { id: "percurso", label: "Percurso" },
       { id: "encontros", label: "Encontros" }, { id: "caderno", label: "Caderno e materiais" },

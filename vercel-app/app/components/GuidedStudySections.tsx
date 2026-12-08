@@ -1,7 +1,9 @@
 import type { Course } from "../../lib/guided-course";
 import ReflectionQuestionLink from "./ReflectionQuestionLink";
+import StudyTable from "./StudyTable";
+import StudyResources from "./StudyResources";
 import StudyWorksheet from "./StudyWorksheet";
-import { TrailBookShelf, TrailVideoGrid, type TrailBook, type TrailVideo } from "./TrailResourceCards";
+import { TrailBookShelf, type TrailBook, type TrailVideo } from "./TrailResourceCards";
 import styles from "./guided-study.module.css";
 
 type Props = {
@@ -26,13 +28,7 @@ export default function GuidedStudySections({ course, title, slug, number, fileP
           </div>
           <p><strong>Entrega do encontro. </strong>{lesson.result}</p>
           <details><summary>Fazer a atividade</summary>
-            {lesson.table && <div className={styles.caseTable}><table>
-              <caption>{lesson.table.caption}</caption>
-              <thead><tr>{lesson.table.headers.map(header => <th scope="col" key={header}>{header}</th>)}</tr></thead>
-              <tbody>{lesson.table.rows.map((row, n) => <tr key={n}>
-                <th scope="row">{row[0]}</th>{row.slice(1).map((cell, col) => <td key={col}>{cell}</td>)}
-              </tr>)}</tbody>
-            </table></div>}
+            {lesson.table && <StudyTable table={lesson.table} />}
             <StudyWorksheet courseTitle={title} filePrefix={filePrefix} id={id} title={lesson.title} questions={lesson.questions} />
           </details>
           <ReflectionQuestionLink trail={slug} question={lesson.questions[0]} />
@@ -43,28 +39,7 @@ export default function GuidedStudySections({ course, title, slug, number, fileP
       })}
     </section>
 
-    <section id="caderno" className="learning-section learning-books"><div className="learning-wrap">
-      <div className="learning-section-header"><div><span className="eyebrow dark">ACERVO DA ESCOLA</span>
-        <h2>Caderno e <em>materiais.</em></h2></div></div>
-      {materials.length > 0 && <TrailBookShelf trail={number} books={materials} title="Materiais dos encontros"
-        introduction="Abra o caderno para acompanhar os casos e guardar suas respostas ao longo dos quatro encontros." />}
-    </div></section>
-    <section id="referencias" className="learning-section learning-books"><div className="learning-wrap">
-      <div className="learning-section-header"><div><span className="eyebrow dark">CURADORIA DE FONTES</span>
-        <h2>Leituras para <em>aprofundar.</em></h2></div></div>
-      {books.length > 0 && <TrailBookShelf trail={number} books={books} title={booksTitle}
-        introduction="Escolha uma leitura e use as indicações para relacioná-la ao caso do encontro." />}
-      {otherSources.length > 0 && <TrailBookShelf trail={number} books={otherSources}
-        title="Guias, pesquisas e fontes de estudo" />}
-      {books.length === 0 && otherSources.length === 0 && videos.length > 0 && <a className="outline" href="#videos">Ver referências em vídeo ↓</a>}
-    </div></section>
-    {videos.length > 0 && <section id="videos" className="learning-section learning-muted" aria-labelledby="titulo-videos">
-      <div className="learning-wrap"><div className="learning-section-header"><div>
-        <span className="eyebrow dark">REPERTÓRIO AUDIOVISUAL</span>
-        <h2 id="titulo-videos">Vídeos e <em>conversas.</em></h2></div>
-        <p>Escolha um vídeo e leve a pergunta-guia para o próximo encontro.</p>
-      </div><TrailVideoGrid videos={videos} /></div>
-    </section>}
+    <StudyResources {...{number, materials, books, videos, otherSources, booksTitle}} />
     <section id="avaliacao" className="learning-section learning-muted"><div className="learning-wrap">
       <div className="learning-section-header"><div><span className="eyebrow dark">CRITÉRIOS DE AVALIAÇÃO</span>
         <h2>Como avaliar a <em>aprendizagem.</em></h2></div>
