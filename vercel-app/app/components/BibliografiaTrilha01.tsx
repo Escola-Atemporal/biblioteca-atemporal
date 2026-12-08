@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { livrosTrilha01 } from "../../data/referencias-trilha-01";
-import type { LivroTrilha01 } from "../../data/referencias-trilha-01";
+import { TrailBookCard } from "./TrailResourceCards";
 
 const temas = [...new Set(livrosTrilha01.map(livro => livro.categoria))].sort((a, b) => a.localeCompare(b, "pt-BR"));
 const ptCount = livrosTrilha01.filter(livro => livro.idioma === "Português").length;
@@ -10,36 +10,6 @@ const enCount = livrosTrilha01.filter(livro => livro.idioma === "Inglês").lengt
 
 function normalized(text: string) {
   return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-}
-
-function BookCard({ livro, index }: { livro: LivroTrilha01; index: number }) {
-  return (
-    <article className="book-reference-card" id={livro.id}>
-      <div className={"book-reference-cover tone-" + livro.tom} aria-hidden="true">
-        <span className="book-cover-mark">ESCOLA ATEMPORAL / TRILHA 01</span>
-        <span className="book-cover-index">{String(index + 1).padStart(2, "0")}</span>
-        <strong>{livro.capa}</strong>
-        <span className="book-cover-base">REFERÊNCIA DE LEITURA ↗</span>
-      </div>
-      <div className="book-reference-info">
-        <div className="book-reference-eyebrow">
-          <span>{livro.tipo}</span><span>·</span><span>{livro.ano}</span><span>·</span><span>{livro.formato}</span>
-        </div>
-        <h4>{livro.titulo}</h4>
-        <p className="book-reference-author">{livro.autor} <span>· {livro.instituicao}</span></p>
-        <div className="book-reference-taxonomy"><span>{livro.categoria}</span><span>{livro.idioma}</span></div>
-        <p className="book-reference-summary">{livro.resumo}</p>
-        <p className="book-reference-guide"><strong>Por onde começar:</strong> {livro.recomendacao}</p>
-        <p className="book-reference-question"><strong>Para refletir:</strong> {livro.pergunta}</p>
-        <p className="book-reference-access">{livro.acesso}</p>
-        <div className="book-reference-actions">
-          {livro.urlDownload ? <a className="book-download" href={livro.urlDownload} target="_blank" rel="noopener noreferrer" aria-label={(livro.formato === "EPUB" ? "Abrir EPUB: " : "Abrir / baixar PDF: ") + livro.titulo}>{livro.formato === "EPUB" ? "Abrir EPUB" : "Abrir / baixar PDF"} <span aria-hidden="true">↗</span></a> : <span className="book-record-only">Arquivo pelo site da fonte</span>}
-          <a className="book-source" href={livro.urlFonte} target="_blank" rel="noopener noreferrer">Ver fonte e licença <span aria-hidden="true">↗</span></a>
-        </div>
-        <p className="book-reference-rights">{livro.direitos}</p>
-      </div>
-    </article>
-  );
 }
 
 export default function BibliografiaTrilha01() {
@@ -100,7 +70,7 @@ export default function BibliografiaTrilha01() {
           <div><span className="learning-book-group-number">A / 01</span><h3>LEITURAS EM PORTUGUÊS</h3></div>
           <p>De fundamentos filosóficos a dilemas de liderança, cultura de integridade e ética aplicada às novas tecnologias.</p>
         </div>
-        <div className="learning-book-grid">{emPortugues.map((livro, index) => <BookCard livro={livro} index={index} key={livro.id}/>)}</div>
+        <div className="learning-book-grid">{emPortugues.map((livro, index) => <TrailBookCard trilha="01" livro={livro} index={index} key={livro.id}/>)}</div>
       </div>}
 
       {emIngles.length > 0 && <div className="learning-book-group" id="livros-ingles">
@@ -108,7 +78,7 @@ export default function BibliografiaTrilha01() {
           <div><span className="learning-book-group-number">B / 02</span><h3>CLÁSSICOS E LIVROS EM INGLÊS</h3></div>
           <p>Da ética das virtudes e do estoicismo à filosofia moral contemporânea e à ética empresarial.</p>
         </div>
-        <div className="learning-book-grid">{emIngles.map((livro, index) => <BookCard livro={livro} index={index + emPortugues.length} key={livro.id}/>)}</div>
+        <div className="learning-book-grid">{emIngles.map((livro, index) => <TrailBookCard trilha="01" livro={livro} index={index + emPortugues.length} key={livro.id}/>)}</div>
       </div>}
 
       {selecionados.length === 0 && <div className="learning-book-empty">

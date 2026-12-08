@@ -11,7 +11,7 @@
     "prebuild": "npm run check:imagens && npm run check:acessos && npm run test:acessos && npm run test:trilhas",
     "check:acessos": "node scripts/check-access-guards.mjs",
     "test:acessos": "node scripts/test-access-policy.mjs",
-    "test:trilhas": "node scripts/test-learning-catalog.mjs"
+    "test:trilhas": "node scripts/test-learning-catalog.mjs && node scripts/test-trail-resources.mjs"
   },
   "dependencies": {
     "next": "^15.5.0",

@@ -1,3 +1,4 @@
+import { TrailVideoGrid } from "../../components/TrailResourceCards";
 import LearningTrail, { TrailSteps } from "../../components/LearningTrail";
 import { auth } from "../../../auth";
 import { permittedTrail } from "../../../lib/individual-access";
@@ -246,7 +247,7 @@ export default async function Trilha01Page(){
         <div className="learning-wrap">
           <div className="learning-section-header"><div><span className="eyebrow dark">REPERTÓRIOS EM DIÁLOGO</span><h2>Vídeos para <em>ampliar a lente.</em></h2></div><p>Um episódio da Escola e cinco palestras externas para examinar escolhas, critérios e julgamento. Abra a fonte original e registre uma pergunta que deseja levar à prática.</p></div>
           <RoteiroVideos trilha="01" total={videos.length}/>
-          <div className="learning-videos">{videos.map(v=><article className="learning-video" key={v.href}><a href={v.href} className="curated-video-cover" target="_blank" rel="noopener noreferrer" aria-label={"Assistir na fonte original: "+v.title}><div className="learning-video-icon">{v.image?<img src={v.image} alt="" loading="lazy" width="480" height="360"/>:<div className="video-curadoria-placeholder"><span>TED · REFERÊNCIA AUDIOVISUAL</span><strong>{v.title}</strong></div>}<span className="learning-video-play" aria-hidden="true"><span>▶</span></span></div></a><div className="learning-video-body"><span>{v.creator}</span><h3>{v.title}</h3><p className="learning-video-theme">{v.topic}</p><p>{v.observation}</p><p className="learning-prompt"><strong>Pergunta-guia:</strong> {v.question}</p><a href={v.href} target="_blank" rel="noopener noreferrer">Assistir na fonte original ↗</a></div></article>)}</div>
+          <TrailVideoGrid videos={videos} />
           <p className="learning-disclaimer">Os vídeos permanecem nos canais e páginas dos respectivos criadores. O episódio com Bruno Stuchi foi divulgado pela Escola Atemporal; as demais palestras são referências externas. A Biblioteca não hospeda ou republica as gravações.</p>
         </div>
       </section>

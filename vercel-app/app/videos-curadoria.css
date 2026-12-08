@@ -138,6 +138,20 @@
   height:48px;
   font-size:20px;
 }
+.learning-page #videos .trail-play-disc {
+  padding: 0;
+}
+.learning-page #videos .trail-play-disc::before {
+  content: "";
+  width: 0;
+  height: 0;
+  border-block: 8px solid transparent;
+  border-left: 14px solid currentColor;
+  margin-left: 3px;
+}
+.learning-page #videos .curated-video-cover:focus-visible {
+  outline-offset: -4px;
+}
 .learning-page #videos .curated-colab-fallback{
   position:absolute;
   inset:0;
