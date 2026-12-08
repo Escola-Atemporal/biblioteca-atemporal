@@ -1044,5 +1044,79 @@
       "image": "/capas-materiais/video-10-usdJgEwMinM.webp",
       "sha256": "c32e7e353df8fa2545d7b0a0cd63e777c6c41a89f856478fc355ecaa23e48ad7"
     }
+  ],
+  "11": [
+    {
+      "kind": "pdf",
+      "title": "Caderno do participante · Pensamento criativo",
+      "credit": "Escola Atemporal",
+      "source": "Caderno do participante · Trilha 11",
+      "origin": "Acervo pedagógico da Escola Atemporal. Cabeçalho da primeira página de Caderno do participante · Pensamento criativo.",
+      "image": "/capas-materiais/caderno-11.webp",
+      "sha256": "c43f21f2308163f0b416d0b5cf6428c1b6545c5c5f3e55a9d2a723146f07c8eb"
+    },
+    {
+      "kind": "pdf",
+      "title": "Guia pedagógico · Pensamento criativo",
+      "credit": "Escola Atemporal",
+      "source": "Guia pedagógico · Trilha 11",
+      "origin": "Acervo pedagógico da Escola Atemporal. Cabeçalho da primeira página de Guia pedagógico · Pensamento criativo.",
+      "image": "/capas-materiais/guia-11.webp",
+      "sha256": "74364bfcb84892a8a7f3904e24cbe218574894999064e5f11acb39b83ceb11d2"
+    },
+    {
+      "kind": "video",
+      "title": "How to build your creative confidence",
+      "credit": "David Kelley · TED · Inglês",
+      "source": "https://www.ted.com/talks/david_kelley_how_to_build_your_creative_confidence",
+      "origin": "https://pi.tedcdn.com/r/pe.tedcdn.com/images/ted/25308d79fc7c5a343317a5bdbe0d0f62adc4491c_2880x1620.jpg?u%5Br%5D=2&u%5Bs%5D=0.5&u%5Ba%5D=0.8&u%5Bt%5D=0.03&quality=80&w=1200",
+      "image": "/capas-materiais/video-11-kelley.webp",
+      "sha256": "86db8ac213eb963eefe06541182f2056fc98a3fb2ee364a6a489e60000bd6652"
+    },
+    {
+      "kind": "video",
+      "title": "Ideação",
+      "credit": "Projeto Integrador IV · Univesp · Português",
+      "source": "https://www.youtube.com/watch?v=ZSY8gf7OKyM",
+      "origin": "https://img.youtube.com/vi/ZSY8gf7OKyM/hqdefault.jpg",
+      "image": "/capas-materiais/video-11-ZSY8gf7OKyM.webp",
+      "sha256": "2c41be0e97c1560953be38e6375006304434e44fa2b2625d9e53f5a61ffdea56"
+    },
+    {
+      "kind": "video",
+      "title": "Liderança e Legado com Luciano Sobral",
+      "credit": "Gabriela Jardim Presto e Luciano Sobral · Liderança Atemporal · Português",
+      "source": "https://www.youtube.com/watch?v=JxvOwAtV0i4",
+      "origin": "https://img.youtube.com/vi/JxvOwAtV0i4/hqdefault.jpg",
+      "image": "/capas-materiais/video-11-JxvOwAtV0i4.webp",
+      "sha256": "78642e47d526ff0eaa81226bc5ad959e6c2747339f7796ee00969507743843b4"
+    },
+    {
+      "kind": "video",
+      "title": "Ferramentas e métodos para confecção do protótipo",
+      "credit": "Univesp · Português",
+      "source": "https://www.youtube.com/watch?v=qXrxaTkFkEY",
+      "origin": "https://img.youtube.com/vi/qXrxaTkFkEY/hqdefault.jpg",
+      "image": "/capas-materiais/video-11-qXrxaTkFkEY.webp",
+      "sha256": "c72581927ac55f28a9ce94977fb7f1733c77385c39732454914ecb96a6d6ae3e"
+    },
+    {
+      "kind": "video",
+      "title": "Build a tower, build a team",
+      "credit": "Tom Wujec · TED · Inglês",
+      "source": "https://www.ted.com/talks/tom_wujec_build_a_tower_build_a_team",
+      "origin": "https://pi.tedcdn.com/r/talkstar-photos.s3.amazonaws.com/uploads/2d39c28c-132c-48a4-bce5-eb29c6be862a/TomWujec_2010U-embed.jpg?u%5Br%5D=2&u%5Bs%5D=0.5&u%5Ba%5D=0.8&u%5Bt%5D=0.03&quality=80&w=1200",
+      "image": "/capas-materiais/video-11-wujec.webp",
+      "sha256": "9deecf6582caaff6f3b2b8aa327e58e286e94eb4575c939e3469f81a918bbfbf"
+    },
+    {
+      "kind": "video",
+      "title": "A espiral da aprendizagem criativa",
+      "credit": "Rede Brasileira de Aprendizagem Criativa · Português",
+      "source": "https://www.youtube.com/watch?v=VRK7PWL5lKY",
+      "origin": "https://img.youtube.com/vi/VRK7PWL5lKY/hqdefault.jpg",
+      "image": "/capas-materiais/video-11-VRK7PWL5lKY.webp",
+      "sha256": "283d8f68765e6d83789947857c86a19f3814fdf3d95dab5cc6c94089c1a87d43"
+    }
   ]
 }
