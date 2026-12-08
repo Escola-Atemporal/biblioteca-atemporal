@@ -58,6 +58,40 @@ for (const { capaCatalogo } of manifest.imagens) {
     violations.push("Capa diferente do arquivo registrado: " + capaCatalogo.arquivo);
   }
 }
+const galleries = JSON.parse(readFileSync(join(root, "data/capas-materiais.json"), "utf8"));
+const catalog = JSON.parse(readFileSync(join(root, "data/catalogo-publico.json"), "utf8"));
+for (const { track } of catalog.items) {
+  const slides = galleries[track] ?? [];
+  const sources = new Set();
+  for (const slide of slides) {
+    if (!slide.title || !slide.credit || !slide.source || sources.has(slide.source)) {
+      violations.push("Trilha " + track + ": identificação da prévia incompleta ou repetida.");
+    }
+    sources.add(slide.source);
+    if (!/^\/capas-materiais\/[\w-]+\.webp$/.test(slide.image) || !slide.origin) {
+      violations.push("Trilha " + track + ": capa sem origem em " + slide.title);
+      continue;
+    }
+    const bytes = readFileSync(join(root, "public", slide.image));
+    if (createHash("sha256").update(bytes).digest("hex") !== slide.sha256) {
+      violations.push("Trilha " + track + ": miniatura alterada em " + slide.title);
+    }
+    if (slide.kind === "pdf") continue;
+    if (slide.kind === "video") {
+      const source = new URL(slide.source);
+      const image = new URL(slide.origin);
+      const id = image.pathname.match(/^\/vi\/([\w-]{11})\/hqdefault\.jpg$/)?.[1];
+      if (image.protocol === "https:" && image.hostname === "img.youtube.com" && id && youtubeIds.has(id)) {
+        if (source.hostname === "www.youtube.com" && source.searchParams.get("v") === id) continue;
+        // A curadoria da trilha também pode vincular a transcrição oficial da mesma gravação.
+        if (source.hostname === "www.ted.com" && allText.includes(source.origin + source.pathname)) continue;
+      }
+      if (source.hostname === "www.ted.com" && allText.includes(source.origin + source.pathname)
+        && image.protocol === "https:" && image.hostname === "pi.tedcdn.com") continue;
+    }
+    violations.push("Trilha " + track + ": origem da capa inválida em " + slide.title);
+  }
+}
 let approvedCount = 0;
 let previews = 0;
 
