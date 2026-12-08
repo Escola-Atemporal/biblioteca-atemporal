@@ -1118,5 +1118,79 @@
       "image": "/capas-materiais/video-11-VRK7PWL5lKY.webp",
       "sha256": "283d8f68765e6d83789947857c86a19f3814fdf3d95dab5cc6c94089c1a87d43"
     }
+  ],
+  "12": [
+    {
+      "kind": "pdf",
+      "title": "Caderno do participante · Liderança e influência social",
+      "credit": "Escola Atemporal",
+      "source": "Caderno do participante · Trilha 12",
+      "origin": "Documento pedagógico da Escola Atemporal. Cabeçalho da primeira página de Caderno do participante · Liderança e influência social.",
+      "image": "/capas-materiais/caderno-12.webp",
+      "sha256": "2cd9923f2cf1abf9d48ed7601169d60e3992346c04acc0076839bdc246809aaa"
+    },
+    {
+      "kind": "pdf",
+      "title": "Guia pedagógico · Liderança e influência social",
+      "credit": "Escola Atemporal",
+      "source": "Guia pedagógico · Trilha 12",
+      "origin": "Documento pedagógico da Escola Atemporal. Cabeçalho da primeira página de Guia pedagógico · Liderança e influência social.",
+      "image": "/capas-materiais/guia-12.webp",
+      "sha256": "b486e1804f287953451fb262667df4c420eb627fdd90471cc642044867f4fb7b"
+    },
+    {
+      "kind": "video",
+      "title": "How to turn a group of strangers into a team",
+      "credit": "Amy C. Edmondson · TED · Inglês",
+      "source": "https://www.youtube.com/watch?v=3boKz0Exros",
+      "origin": "https://img.youtube.com/vi/3boKz0Exros/hqdefault.jpg",
+      "image": "/capas-materiais/video-12-3boKz0Exros.webp",
+      "sha256": "6419893212374197ef45acf709b6c1eeddafb99aa80c6f188b9c1e706f6d41f6"
+    },
+    {
+      "kind": "video",
+      "title": "How to lead in a crisis",
+      "credit": "Amy C. Edmondson · TED · Inglês",
+      "source": "https://www.youtube.com/watch?v=Cxf_SRCcaGo",
+      "origin": "https://img.youtube.com/vi/Cxf_SRCcaGo/hqdefault.jpg",
+      "image": "/capas-materiais/video-12-Cxf_SRCcaGo.webp",
+      "sha256": "7d5c508d9132560a54e8a6e8c5b7cc12b3bbf253d8deef2dfc60f69e6cce3230"
+    },
+    {
+      "kind": "video",
+      "title": "Listen, learn ... then lead",
+      "credit": "Stanley McChrystal · TED · Inglês",
+      "source": "https://www.youtube.com/watch?v=FmpIMt95ndU",
+      "origin": "https://img.youtube.com/vi/FmpIMt95ndU/hqdefault.jpg",
+      "image": "/capas-materiais/video-12-FmpIMt95ndU.webp",
+      "sha256": "d0816c19231ba3bcfae97c877f448cd9c03077fec6b6986209ea89037ec17cbc"
+    },
+    {
+      "kind": "video",
+      "title": "How to be a great listener",
+      "credit": "Maegan Stephens e Nicole Lowenbraun · TED · Inglês",
+      "source": "https://www.youtube.com/watch?v=o_P0zoGqOYA",
+      "origin": "https://img.youtube.com/vi/o_P0zoGqOYA/hqdefault.jpg",
+      "image": "/capas-materiais/video-12-o_P0zoGqOYA.webp",
+      "sha256": "3d10c0e8af333d21b930cd1a132a1f8b884566c1265b9252b885d9118b4438d9"
+    },
+    {
+      "kind": "video",
+      "title": "Is generosity the most underrated leadership skill?",
+      "credit": "Joe Davis · TED · Inglês",
+      "source": "https://www.youtube.com/watch?v=PsFlp3u74mI",
+      "origin": "https://img.youtube.com/vi/PsFlp3u74mI/hqdefault.jpg",
+      "image": "/capas-materiais/video-12-PsFlp3u74mI.webp",
+      "sha256": "97a0a15fed74f3a345843eb9d1af0eb31c429cc0ecd4671b745315f8799f24a6"
+    },
+    {
+      "kind": "video",
+      "title": "4 tips to kickstart honest conversations at work",
+      "credit": "Betsy Kauffman · TED · Inglês",
+      "source": "https://www.youtube.com/watch?v=8NNazV_75B4",
+      "origin": "https://img.youtube.com/vi/8NNazV_75B4/hqdefault.jpg",
+      "image": "/capas-materiais/video-12-8NNazV_75B4.webp",
+      "sha256": "fbb4c383e44c999e2cd12dc3a368118423e9b699ba370c8345f8e859adc25e36"
+    }
   ]
 }
