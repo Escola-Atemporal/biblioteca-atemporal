@@ -3,6 +3,7 @@
  * Uses only the real public catalog, with no database or user information.
  */
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { LEARNING_TRAILS, resolveTrail, validSection } from "../lib/learning-progress.ts";
 
 const expectedSlugs=[
@@ -14,9 +15,16 @@ const expectedSlugs=[
  "resultados-e-legado",
  "letramento-em-ia",
 ];
-assert.deepEqual(LEARNING_TRAILS.map(t=>t.slug),expectedSlugs,"As sete trilhas devem continuar registradas na ordem oficial.");
+assert.deepEqual(LEARNING_TRAILS.slice(0,expectedSlugs.length).map(t=>t.slug),expectedSlugs,"As sete trilhas devem continuar registradas na ordem oficial.");
 let count=1;
-for(const trail of LEARNING_TRAILS) {
+for(const [index,trail] of LEARNING_TRAILS.entries()) {
+ assert.equal(trail.number,String(index+1).padStart(2,"0"),"A numeração deve seguir a ordem do catálogo.");
+ if(index===0 || index>=6) {
+   const page=readFileSync(new URL(`../app/trilhas/${trail.slug}/page.tsx`,import.meta.url),"utf8");
+   assert.match(page,/<LearningTrail\b/,trail.slug+" deve usar o modelo de Princípios e Discernimento.");
+   count++;
+ }
+ count++;
  assert.equal(resolveTrail(trail.slug)?.slug,trail.slug,trail.slug+" precisa ser identificavel.");
  count++;
  assert.ok(trail.sections.length>=5,trail.slug+" precisa possuir percurso editorial.");
