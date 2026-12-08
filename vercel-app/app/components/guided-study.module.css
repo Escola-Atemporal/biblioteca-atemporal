@@ -34,7 +34,8 @@
 .caseTable th, .caseTable td { padding: .6rem .45rem; border-bottom: 1px solid var(--ea-edge); text-align: left; }
 .caseTable thead { background: var(--ea-light); }
 @media (max-width: 500px) {
-  .caseTable table { font-size: .85rem; }
+  .caseTable { margin-inline: .35rem; }
+  .caseTable table { font-size: .85rem; overflow-wrap: anywhere; hyphens: auto; }
   .caseTable th, .caseTable td { padding: .5rem .22rem; }
 }
 

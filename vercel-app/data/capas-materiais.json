@@ -970,5 +970,79 @@
       "image": "/capas-materiais/video-09-2vkhvt1UGKQ.webp",
       "sha256": "98577b1ab1092c4830b3e722deb2cc322e00178ca32ff4754ae5ce49285f6221"
     }
+  ],
+  "10": [
+    {
+      "kind": "pdf",
+      "title": "Caderno do participante · Pensamento analítico e sistêmico",
+      "credit": "Escola Atemporal",
+      "source": "Caderno do participante · Trilha 10",
+      "origin": "Acervo pedagógico da Escola Atemporal. Cabeçalho da primeira página de Caderno do participante · Pensamento analítico e sistêmico.",
+      "image": "/capas-materiais/caderno-10.webp",
+      "sha256": "9f821ed69d3f368293ffd7ee0a7ebad799bf3b3ac56165caca066058212b76e0"
+    },
+    {
+      "kind": "pdf",
+      "title": "Guia pedagógico · Pensamento analítico e sistêmico",
+      "credit": "Escola Atemporal",
+      "source": "Guia pedagógico · Trilha 10",
+      "origin": "Acervo pedagógico da Escola Atemporal. Cabeçalho da primeira página de Guia pedagógico · Pensamento analítico e sistêmico.",
+      "image": "/capas-materiais/guia-10.webp",
+      "sha256": "06c9a7a59dfbbc97b1b5b63135395d2eedf2d47bfb06135d722c3da7519ae9bc"
+    },
+    {
+      "kind": "video",
+      "title": "Associação não é causalidade",
+      "credit": "Jonathan Milhomens dos Santos Lima · e-Aulas USP · Português",
+      "source": "https://eaulas.usp.br/portal/skins/default/video?idItem=32523",
+      "origin": "https://eaulas.usp.br/portal/VMSResources/videos/images/1636943541388.JPG",
+      "image": "/capas-materiais/video-10-usp.webp",
+      "sha256": "ada686a80f8bd86846fd4de40ad2e9ff7001af79e7ab22c881f66c37c148b28f"
+    },
+    {
+      "kind": "video",
+      "title": "Teoria de filas e interdependência",
+      "credit": "Anibal Tavares de Azevedo · Univesp · Português",
+      "source": "https://www.youtube.com/watch?v=9lPzsELu3S8",
+      "origin": "https://img.youtube.com/vi/9lPzsELu3S8/hqdefault.jpg",
+      "image": "/capas-materiais/video-10-9lPzsELu3S8.webp",
+      "sha256": "822e256da2bfb4ce66c557851713e674896ba5fa1845a70676ea3ca431937c4c"
+    },
+    {
+      "kind": "video",
+      "title": "O pensamento sistêmico como novo paradigma da ciência",
+      "credit": "Maria José Esteves de Vasconcellos · Enap Entrevista · Português",
+      "source": "https://www.youtube.com/watch?v=fmmpQ6vLbKI",
+      "origin": "https://img.youtube.com/vi/fmmpQ6vLbKI/hqdefault.jpg",
+      "image": "/capas-materiais/video-10-fmmpQ6vLbKI.webp",
+      "sha256": "cfbe26b6fd21796bfb5707726b73a728a07677df9d9dc38ed958a68ea5d8feb6"
+    },
+    {
+      "kind": "video",
+      "title": "Got a wicked problem? First, tell me how you make toast",
+      "credit": "Tom Wujec · TED · Inglês",
+      "source": "https://www.ted.com/talks/tom_wujec_got_a_wicked_problem_first_tell_me_how_you_make_toast",
+      "origin": "https://pi.tedcdn.com/r/pe.tedcdn.com/images/ted/4c6dfc9fa9e4e7b966a9cb04791be03a9b3eb359_2880x1620.jpg?u%5Br%5D=2&u%5Bs%5D=0.5&u%5Ba%5D=0.8&u%5Bt%5D=0.03&quality=80&w=1200",
+      "image": "/capas-materiais/video-10-wujec.webp",
+      "sha256": "5081c59a4165eb00ebe3c80bd3c3c64de386a8911a9438f3c1c70430bacae0a4"
+    },
+    {
+      "kind": "video",
+      "title": "Liderança Atemporal com Dagoberto Gabriel",
+      "credit": "Gabriela Jardim Presto e Dagoberto Gabriel · Escola Atemporal · Português",
+      "source": "https://pt.linkedin.com/posts/escolaatemporal_valores-n%C3%A3o-se-revelam-apenas-quando-tudo-activity-7483883280547864576-26HZ",
+      "origin": "https://media.licdn.com/dms/image/v2/D4D05AQGWhAByFMtw4A/videocover-high/B4DZ3aH2p7JsBM-/0/1777480987197",
+      "image": "/capas-materiais/video-10-dagoberto.webp",
+      "sha256": "1ac8aed44e4ab8e0a28b258183302258e835c3d749d160e130c072b259cea230"
+    },
+    {
+      "kind": "video",
+      "title": "The best stats you’ve ever seen",
+      "credit": "Hans Rosling · TED-Ed · Inglês",
+      "source": "https://www.youtube.com/watch?v=usdJgEwMinM",
+      "origin": "https://img.youtube.com/vi/usdJgEwMinM/hqdefault.jpg",
+      "image": "/capas-materiais/video-10-usdJgEwMinM.webp",
+      "sha256": "c32e7e353df8fa2545d7b0a0cd63e777c6c41a89f856478fc355ecaa23e48ad7"
+    }
   ]
 }

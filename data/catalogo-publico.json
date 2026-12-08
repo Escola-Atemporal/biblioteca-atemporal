@@ -126,6 +126,20 @@
         "continuidade"
       ],
       "status": "orientacao"
+    },
+    {
+      "id": "tema-pensamento-analitico-sistemico",
+      "type": "tema",
+      "track": "10",
+      "title": "Pensamento analítico e sistêmico",
+      "description": "Investigue uma fila de atendimento, compare explicações e desenhe um teste que leve em conta quem espera pela solução.",
+      "tags": [
+        "indicadores",
+        "pensamento sistêmico",
+        "tomada de decisão",
+        "causalidade"
+      ],
+      "status": "orientacao"
     }
   ]
 }
