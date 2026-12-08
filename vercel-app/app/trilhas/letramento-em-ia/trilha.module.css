@@ -25,3 +25,31 @@
 .sources p { line-height: 1.55; margin: .6rem 0 0; }
 .page :is(a,summary,textarea,button):focus-visible { outline: 3px solid #1286ad; outline-offset: 3px; }
 @media (max-width: 700px) { .overview { padding: .5rem 1rem; margin-bottom: 2rem; } }
+
+.page .overview { border-left-color: var(--ea-yellow); }
+.page .overview ol { margin-block: .4rem 0; }
+.page .overview li { padding-block: 0; }
+.page .overview a { display: inline-flex; align-items: center; min-height: 44px; }
+.page .lesson, .page .panel { background: var(--ea-paper); color: var(--ea-ink); }
+.page .lesson { border-top: 0; border-left: 4px solid var(--ea-violet); }
+.page .label { color: var(--ea-violet); }
+.page .lesson p,.page .panel p { max-width: 66ch; }
+.page .case { background: var(--ea-light); border-left: 2px solid var(--ea-gray); padding: .75rem 1.1rem; }
+.page .lesson details,.page .panel details { border: 1px solid var(--ea-edge); border-radius: 4px; }
+.page :is(.lesson,.panel) summary { min-height: 44px; padding: .75rem 1rem; color: var(--ea-violet); }
+.page :is(.lesson,.panel) summary:hover { background: var(--ea-light); }
+.page :is(.lesson,.panel) details[open] { box-shadow: inset 0 1px white,var(--ea-shadow); border-color: var(--ea-violet); }
+.page :is(.lesson,.panel) details[open] > summary { background: var(--ea-violet); color: white; }
+.page .worksheet { max-width: 68ch; padding: .4rem clamp(12px,2vw,24px) 1rem; }
+.page .worksheet textarea { font-size: 1rem; border-color: var(--ea-secondary); }
+.page .worksheet button { min-height: 44px; background: var(--ea-violet); color: white; }
+.page .worksheet button:disabled { background: var(--ea-light); color: var(--ea-secondary); border: 1px dashed var(--ea-gray); }
+.page .worksheet button:enabled:hover { background: var(--ea-ink); }
+.page .lesson :global(.learning-reflection-save) { color: var(--ea-violet); }
+.page :is(.lesson,.panel) details[open] { position: relative; }
+.page :is(.lesson,.panel) details[open]::after {
+  content: ""; pointer-events: none; position: absolute;
+  inset: 100% 2px auto; height: 4px; border-radius: 0 0 3px 3px;
+  background: linear-gradient(100deg,var(--ea-edge),var(--ea-violet));
+  transform-origin: top; transform: perspective(180px) rotateX(-30deg);
+}

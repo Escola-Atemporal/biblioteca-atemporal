@@ -1,0 +1,252 @@
+@font-face {
+  font-family: "Direções";
+  src: url("/fonts/direcoes.woff") format("woff");
+  unicode-range: U+2190-2199;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+/* Manual visual da Escola, novembro de 2026. As superfícies misturam apenas os neutros da marca. */
+.biblioteca-interface {
+  --ea-ink: #161616;
+  --ea-black: #000;
+  --ea-paper: #fff;
+  --ea-gray: #c2c2c2;
+  --ea-violet: #624993;
+  --ea-yellow: #ffd201;
+  --ea-light: color-mix(in srgb, var(--ea-paper) 88%, var(--ea-gray));
+  --ea-edge: color-mix(in srgb, var(--ea-violet) 18%, var(--ea-paper));
+  --ea-secondary: color-mix(in srgb, var(--ea-ink) 72%, var(--ea-gray));
+  --ea-type: "Direções", Montserrat, Arial, sans-serif;
+  --ea-shadow: 0 2px 1px rgb(0 0 0 / .08), 0 8px 20px -14px rgb(0 0 0 / .36);
+}
+.brand-signature {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.biblioteca-interface .topbar .brand-lockup {
+  padding: 6px 0;
+  gap: 14px;
+}
+.biblioteca-interface .topbar .brand-logo {
+  width: clamp(108px, 11vw, 150px);
+  height: auto;
+  flex: none;
+  object-fit: contain;
+}
+.biblioteca-interface main .topbar { background: var(--ea-ink); }
+.biblioteca-interface main .topbar nav :is(a,button) {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-underline-offset: .28em;
+}
+.biblioteca-interface .topbar nav a:not(.nav-login):hover { text-decoration: underline; }
+.biblioteca-interface main :is(a,button,input,textarea,select,summary):focus-visible {
+  outline: 3px solid var(--ea-ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--ea-yellow);
+}
+.biblioteca-interface main :is(button,select):disabled { cursor: not-allowed; }
+.biblioteca-interface .topbar .home-menu-trigger { display: none; }
+#home-navigation-links { display: flex; align-items: center; gap: clamp(14px,2vw,28px); }
+
+/* Uma área de leitura escura ao lado da fotografia institucional. */
+.biblioteca-interface .biblioteca-home .atemporal-masthead,
+.biblioteca-interface .biblioteca-home .atemporal-masthead-main { min-height: auto; }
+.biblioteca-interface .biblioteca-home .atemporal-masthead::before {
+  background: linear-gradient(90deg, #161616 0%, #161616 31%, rgb(22 22 22 / .97) 44%, rgb(22 22 22 / .55) 65%, rgb(0 0 0 / .1) 100%);
+}
+.biblioteca-interface .biblioteca-home .atemporal-masthead-content {
+  max-width: 780px; min-height: 0;
+  padding: clamp(54px,7vw,105px) clamp(24px,6vw,96px);
+}
+.biblioteca-interface .biblioteca-home .school-real-hero img { object-position: 67% 48%; filter: grayscale(.55) brightness(.84); }
+.biblioteca-interface .biblioteca-home.referencia-trilha01 .atemporal-masthead h1 {
+  font: 400 clamp(58px,6vw,94px)/.99 'Bebas Neue',Impact,sans-serif;
+  letter-spacing: .004em; margin: 18px 0; max-width: 100%; text-wrap: initial;
+}
+.biblioteca-interface .biblioteca-home.referencia-trilha01 .atemporal-masthead h1 span { color: var(--ea-paper); }
+.biblioteca-interface .biblioteca-home.referencia-trilha01 .atemporal-masthead-question {
+  font: 500 clamp(17px,1.55vw,23px)/1.48 var(--ea-type); max-width: 38ch;
+}
+.biblioteca-interface .biblioteca-home.referencia-trilha01 .atemporal-masthead-description {
+  max-width: 45ch; font: 400 1rem/1.65 var(--ea-type); color: #fff;
+}
+.biblioteca-interface .biblioteca-home.referencia-trilha01 .atemporal-hero-actions :is(.primary,.outline),
+.biblioteca-interface .learning-page:is(.referencia-trilha01,.circulo-inspired) .learning-hero .learning-hero-links a,
+.biblioteca-interface .dashboard-atm .dashboard-study-link {
+  min-height: 46px; padding: 12px 18px; border-radius: 4px;
+  font: 700 .875rem/1.4 var(--ea-type); text-transform: none; letter-spacing: normal;
+}
+.biblioteca-interface .biblioteca-home.referencia-trilha01 .atemporal-hero-actions .primary,
+.biblioteca-interface .learning-page:is(.referencia-trilha01,.circulo-inspired) .learning-hero .primary,
+.biblioteca-interface .dashboard-atm .dashboard-study-link {
+  background: var(--ea-yellow); color: var(--ea-ink); border: 1px solid var(--ea-yellow);
+}
+.biblioteca-interface .biblioteca-home.referencia-trilha01 .atemporal-hero-actions .outline,
+.biblioteca-interface .learning-page:is(.referencia-trilha01,.circulo-inspired) .learning-hero .outline {
+  background: var(--ea-ink); color: var(--ea-paper); border: 1px solid var(--ea-gray);
+}
+.biblioteca-interface .biblioteca-home .atemporal-masthead-bottom { padding-block: 12px; background: var(--ea-ink); }
+.biblioteca-interface .biblioteca-home .atemporal-journeys { background: var(--ea-light); }
+.biblioteca-interface .biblioteca-home.referencia-trilha01 .atemporal-journeys .atemporal-section-heading :is(h2,h2 span) { color: var(--ea-ink); }
+.biblioteca-interface .biblioteca-home.referencia-trilha01 .atemporal-journeys .atemporal-section-heading p { color: var(--ea-secondary); max-width: 54ch; }
+.biblioteca-interface .biblioteca-home .atemporal-journeys .eyebrow.dark { color: var(--ea-violet); }
+.biblioteca-interface .biblioteca-home .atemporal-journeys .atemporal-section-heading {
+  align-items: end; margin-bottom: clamp(24px,3.5vw,48px);
+}
+.biblioteca-interface .biblioteca-home.referencia-trilha01 .atemporal-track.track-is-live {
+  min-height: 0; gap: 0; background: var(--ea-paper); border: 1px solid var(--ea-edge);
+  border-radius: 5px; padding: clamp(19px,2vw,30px); box-shadow: none;
+  transition: box-shadow .16s ease, border-color .16s ease; transform: none;
+}
+.biblioteca-interface .biblioteca-home .atemporal-track.track-is-live .atemporal-track-top {
+  padding: 0; border: 0; font: 700 .74rem/1.5 var(--ea-type); letter-spacing: .085em; color: var(--ea-violet);
+}
+.biblioteca-interface .biblioteca-home .atemporal-track.track-is-live .atemporal-track-content {
+  min-height: 0; padding: 18px 0 10px; display: flex; flex-direction: column;
+}
+.biblioteca-interface .biblioteca-home .atemporal-track.track-is-live h3 {
+  margin: 0 0 12px; font: 800 clamp(1.19rem,1.8vw,1.7rem)/1.18 var(--ea-type);
+  order: -1; letter-spacing: -.035em; text-transform: none;
+}
+.biblioteca-interface .biblioteca-home .atemporal-track.track-is-live .atemporal-track-kicker {
+  color: var(--ea-secondary); font: 500 .82rem/1.45 var(--ea-type); letter-spacing: normal; text-transform: none;
+}
+.biblioteca-interface .biblioteca-home .atemporal-track.track-is-live .atemporal-track-content p {
+  margin: 10px 0; font: 400 .96rem/1.55 var(--ea-type); color: var(--ea-ink);
+}
+.biblioteca-interface .biblioteca-home .atemporal-track.track-is-live .atemporal-track-foot { border: 0; padding: 0; margin-top: auto; }
+.biblioteca-interface .biblioteca-home .atemporal-track.track-is-live .atemporal-track-foot a {
+  display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0;
+  color: var(--ea-violet); font: 700 .88rem/1.4 var(--ea-type);
+  text-decoration: underline; text-underline-offset: .28em;
+}
+.biblioteca-interface .biblioteca-home .atemporal-track.track-is-live:focus-within {
+  box-shadow: var(--ea-shadow); border-color: var(--ea-violet);
+}
+@media (hover: hover) {
+  .biblioteca-interface .biblioteca-home .atemporal-track.track-is-live:hover {
+    box-shadow: var(--ea-shadow); border-color: var(--ea-violet); transform: none;
+  }
+  .biblioteca-interface .biblioteca-home.referencia-trilha01 .atemporal-hero-actions .primary:hover,
+  .biblioteca-interface .learning-page:is(.referencia-trilha01,.circulo-inspired) .learning-hero .primary:hover,
+  .biblioteca-interface .dashboard-atm .dashboard-study-link:hover { background: var(--ea-paper); color: var(--ea-ink); }
+}
+
+/* A tarefa vem primeiro no DOM; a identidade ocupa a coluna à esquerda em telas amplas. */
+.biblioteca-interface :is(.login-atm-shell,.request-atm-layout) { grid-template-areas: 'identity form'; }
+.biblioteca-interface :is(.login-atm-identity,.request-atm-context) { grid-area: identity; }
+.biblioteca-interface :is(.login-atm-form-wrap,.request-atm-form-panel) { grid-area: form; background: var(--ea-paper); }
+.biblioteca-interface :is(.login-atm-panel,.request-atm-form-inner) h1,
+.biblioteca-interface .admin-atm-activation-panel h1 {
+  color: var(--ea-ink); font: 800 clamp(1.9rem,3.5vw,3.2rem)/1.12 var(--ea-type);
+  letter-spacing: -.045em; margin: 0 0 14px; text-transform: none;
+}
+.biblioteca-interface :is(.login-atm-narrative,.request-atm-context) h2 {
+  color: white; font: 400 clamp(44px,5.4vw,82px)/1.05 'Bebas Neue',Impact,sans-serif;
+  margin: 12px 0 18px; max-width: 17ch;
+}
+.biblioteca-interface :is(.login-atm-narrative,.request-atm-context) h2 em { font-style: normal; }
+.biblioteca-interface .login-atm :is(.login-atm-submit,.login-atm-secondary) { min-height: 46px; border-radius: 4px; }
+.biblioteca-interface .login-atm .login-atm-submit { background: var(--ea-violet); color: white; }
+.biblioteca-interface .login-atm .login-atm-submit:hover { background: var(--ea-ink); }
+.biblioteca-interface .login-atm :is(input,textarea,select) { font-family: var(--ea-type); border-color: var(--ea-secondary); }
+.biblioteca-interface .login-atm .login-atm-back { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .25em; }
+
+/* O relevo indica o ponto de retomada e o formulário de atividade aberto. */
+.biblioteca-interface .dashboard-atm .dashboard-atm-hero { padding-block: clamp(32px,4.5vw,68px); }
+.biblioteca-interface .dashboard-atm .dashboard-study-link { display: inline-flex; align-items: center; gap: 14px; margin: 12px 0; text-decoration: none; }
+.biblioteca-interface .dashboard-atm .dashboard-atm-user { margin-top: 14px; }
+.biblioteca-interface .dashboard-atm .personal-learning-continue,
+.biblioteca-interface .dashboard-atm .learning-progress-track[data-progress="em_andamento"] {
+  border: 1px solid var(--ea-edge); border-inline-start: 4px solid var(--ea-violet);
+  border-radius: 4px; background: var(--ea-paper); box-shadow: inset 0 1px white, var(--ea-shadow);
+}
+.biblioteca-interface .dashboard-atm .personal-learning-continue :is(h3,p) { color: var(--ea-ink); }
+.biblioteca-interface .dashboard-atm :is(.personal-learning-cta,.learning-progress-track > a) {
+  display: inline-flex; align-items: center; min-height: 44px; gap: 10px; text-underline-offset: .25em;
+}
+.biblioteca-interface .dashboard-atm .learning-progress-track > a { color: var(--ea-violet); text-decoration: underline; }
+.biblioteca-interface .arquivos-filters :is(input,select)[data-active="true"] {
+  border-color: var(--ea-violet); box-shadow: inset 3px 0 var(--ea-violet); font-weight: 600;
+}
+.biblioteca-interface .arquivo-actions a { min-height: 44px; display: inline-flex; align-items: center; }
+.biblioteca-interface .reflection-page .reflection-edit > summary { min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: .25em; }
+.biblioteca-interface .reflection-page .reflection-edit[open] { border-left: 3px solid var(--ea-violet); padding-left: 14px; }
+.biblioteca-interface .learning-page:is(.referencia-trilha01,.circulo-inspired) .learning-hero {
+  background-color: var(--ea-ink);
+  background-image: linear-gradient(110deg,#161616 0%,#161616 36%,rgb(22 22 22 / .94) 53%,rgb(0 0 0 / .82) 100%), var(--school-bgl);
+}
+.biblioteca-interface .learning-page:is(.referencia-trilha01,.circulo-inspired) .learning-hero .learning-wrap { padding-block: clamp(32px,5vw,72px); }
+.biblioteca-interface .learning-page:is(.referencia-trilha01,.circulo-inspired) .learning-hero :is(.learning-intro,.learning-lead) { max-width: 60ch; }
+.biblioteca-interface .learning-page:is(.referencia-trilha01,.circulo-inspired) .trail-navigation .learning-wrap {
+  gap: 2px 20px; flex-wrap: wrap; overflow: visible;
+}
+.biblioteca-interface .learning-page .trail-navigation a {
+  display: inline-flex; align-items: center; min-height: 44px; padding-block: 10px;
+  border-bottom: 3px solid transparent;
+}
+.biblioteca-interface .learning-page .trail-navigation a[aria-current="location"] { border-color: var(--ea-yellow); color: var(--ea-yellow); }
+.trail-section-picker { display: none; }
+@media (max-width: 760px) {
+  .biblioteca-interface main .topbar { padding: 8px 16px; gap: 6px 12px; min-height: 60px; }
+  .biblioteca-interface .topbar .brand-library,.biblioteca-interface .topbar .brand-divider { display: none; }
+  .biblioteca-interface main .topbar nav { gap: 4px 12px; }
+  .biblioteca-interface .biblioteca-home .topbar .home-navigation { position: static; margin-left: auto; }
+  .biblioteca-interface .home-navigation .nav-login { padding-inline: 14px; }
+  .biblioteca-interface .topbar .home-navigation[data-enhanced="true"] .home-menu-trigger {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px;
+    font: 700 .85rem/1.4 var(--ea-type); color: white; background: transparent; border: 1px solid var(--ea-gray); border-radius: 3px;
+  }
+  .biblioteca-interface .topbar .home-navigation[data-enhanced="true"] #home-navigation-links {
+    display: none; position: absolute; inset: 100% 0 auto; z-index: 5;
+    padding: 8px 16px; background: var(--ea-ink); border-block: 1px solid var(--ea-gray);
+  }
+  .biblioteca-interface .topbar .home-navigation[data-enhanced="true"] #home-navigation-links[data-open="true"] { display: grid; grid-template-columns: 1fr 1fr; }
+  .biblioteca-interface #home-navigation-links { flex-wrap: wrap; gap: 4px 14px; }
+  .biblioteca-interface .biblioteca-home .topbar #home-navigation-links a { display: inline-flex; }
+  .biblioteca-interface .biblioteca-home .atemporal-masthead::before { background: linear-gradient(90deg,rgb(0 0 0 / .90) 0%,rgb(0 0 0 / .85) 58%,rgb(0 0 0 / .72) 100%); }
+  .biblioteca-interface .biblioteca-home .atemporal-masthead-content { padding: 38px 22px 32px; }
+  .biblioteca-interface .biblioteca-home.referencia-trilha01 .atemporal-masthead h1 { font-size: clamp(44px,11.5vw,68px); max-width: 100%; }
+  .biblioteca-interface .biblioteca-home .atemporal-hero-actions { gap: 8px; margin-top: 20px; }
+  .biblioteca-interface .biblioteca-home .school-real-hero figcaption { position: static; }
+  .biblioteca-interface :is(.login-atm-shell,.request-atm-layout) { grid-template-columns: minmax(0,1fr); grid-template-areas: 'form' 'identity'; min-height: auto; }
+  .biblioteca-interface :is(.login-atm-identity,.request-atm-context) { min-height: 0; padding: 28px 22px; }
+  .biblioteca-interface .login-atm-narrative { margin: 6px 0 16px; }
+  .biblioteca-interface :is(.login-atm-form-wrap,.request-atm-form-panel) { min-height: auto; padding: 30px 22px; }
+  .biblioteca-interface .login-atm :is(input,textarea,select) { font-size: 16px; }
+  .biblioteca-interface .learning-page:is(.referencia-trilha01,.circulo-inspired) .trail-navigation .learning-wrap { gap: 4px; }
+  .biblioteca-interface .learning-page .trail-navigation[data-enhanced="true"] a { display: none; }
+  .trail-navigation[data-enhanced="true"] .trail-section-picker {
+    display: flex; align-items: center; flex: 1; justify-content: space-between; gap: 10px;
+    color: white; font: 600 .85rem/1.4 var(--ea-type); padding-block: 6px;
+  }
+  .trail-section-picker select { min-height: 44px; min-width: 0; max-width: 65%; font: 500 1rem/1.4 var(--ea-type); padding: 4px 8px; color: white; background: var(--ea-ink); border: 1px solid var(--ea-gray); border-radius: 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within, html, .biblioteca-interface * { scroll-behavior: auto !important; }
+  .biblioteca-interface main :is(a,button,summary,article,.personal-learning-continue) {
+    transition: none !important; animation: none !important;
+  }
+}
+
+
+.biblioteca-interface main .topbar nav :is(a,button),
+.biblioteca-interface :is(.login-atm,.dashboard-atm,.admin-atm-page) :is(a:not(.brand-lockup),button),
+.biblioteca-interface main :is(a,button) > span[aria-hidden="true"] { font-family: var(--ea-type); }
+.biblioteca-interface .biblioteca-home .atemporal-masthead-visual.school-real-hero { max-height: none; }
+/* Larguras de leitura e altura da navegação independem do número de links. */
+.biblioteca-interface .biblioteca-home .atemporal-section-heading > div { flex: 1; }
+.biblioteca-interface .biblioteca-home .atemporal-journeys .atemporal-section-heading > p { flex: 0 1 38%; }
+.biblioteca-interface .admin-atm-page .admin-atm-hero { padding-block: clamp(28px,4vw,60px); }
+.biblioteca-interface .admin-atm-page .admin-atm-hero p { max-width: 65ch; }
+@media (max-width: 760px) {
+  .biblioteca-interface main .topbar { display: flex; flex-direction: row; align-items: center; justify-content: space-between; }
+  .biblioteca-interface main .topbar nav { width: auto; max-width: 100%; }
+  .biblioteca-interface .biblioteca-home .topbar .home-navigation { flex: 0 1 auto; }
+  .biblioteca-interface .learning-page:is(.referencia-trilha01,.circulo-inspired) .learning-hero .learning-wrap { padding-block: 25px; }
+}

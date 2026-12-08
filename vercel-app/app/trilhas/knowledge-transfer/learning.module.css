@@ -22,7 +22,6 @@
 .brandPage .brandHero :global(.learning-lead){font:500 clamp(18px,2.2vw,26px)/1.4 Montserrat,Arial,sans-serif;color:#fff;margin:0 0 12px}
 .heroDescription{max-width:660px;font:400 15px/1.8 Montserrat,Arial,sans-serif;color:#dedede;margin:0 0 26px}
 .brandPage .brandHero :global(.learning-facts){border-top:1px solid #525252;color:#e2e2e2;padding-top:16px;margin-top:24px;gap:12px 26px;font:500 12px/1.6 Montserrat,Arial,sans-serif}
-.spectrum{height:5px;width:100%;background:linear-gradient(90deg,#C60344 0%,#E35918 20%,#FFD201 40%,#82B41B 60%,#0BB4D7 80%,#624993 100%)}
 .brandPage .course{--kt-ink:#161616;--kt-accent:#624993;--kt-line:#dedede;--kt-paper:#fff;max-width:1440px;padding:clamp(24px,4vw,54px) clamp(16px,4vw,58px) clamp(40px,6vw,90px);background:#f5f5f5;color:#161616}
 .brandPage .course h2,.brandPage .course h3{font-family:Montserrat,Arial,sans-serif;color:#161616;letter-spacing:-.025em;font-weight:600;text-transform:none}
 .brandPage .progress{background:white;padding:20px 24px;margin-bottom:28px;border:1px solid #dedede;border-radius:3px;gap:12px}
@@ -134,3 +133,9 @@
 .brandPage .resourceDomain{display:block;margin-top:5px;font-size:11px;line-height:1.5;color:#5e5665;overflow-wrap:anywhere}
 .brandPage .resourceAction{color:#624993;font-size:12px;font-weight:600;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:540px){.brandPage .resourceList a{grid-template-columns:2rem minmax(0,1fr);gap:8px 12px}.brandPage .resourceAction{grid-column:2;justify-self:start}}
+
+.brandPage .navModule .activeLesson {
+  min-height: 44px; background: white; border-inline-start: 3px solid var(--ea-violet);
+  box-shadow: var(--ea-shadow); color: var(--ea-ink); font-weight: 700;
+}
+.brandPage .navModule :is(summary,.navLesson) { min-height: 44px; }

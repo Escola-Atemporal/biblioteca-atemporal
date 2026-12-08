@@ -1,3 +1,4 @@
+import HomeNavigation from "./components/HomeNavigation";
 import BrandLogo from "./components/BrandLogo";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -52,19 +53,13 @@ export default function HomePage() {
       <a className="skip-to-content" href="#trilhas">Ir para as trilhas</a>
       <header className="topbar">
         <BrandLogo />
-        <nav aria-label="Navegação principal">
-          <Link href="#trilhas">Trilhas</Link>
-          <Link href="#fontes">Referências</Link>
-          <Link href="/arquivos">Arquivos</Link>
-          <a href="https://escolaatemporal.com.br/" target="_blank" rel="noopener noreferrer">A Escola ↗</a>
-          <Link href="/entrar" className="nav-login">Área de acesso ↗</Link>
-        </nav>
+        <HomeNavigation />
       </header>
 
       <section className="atemporal-masthead" aria-labelledby="home-title">
         <div className="atemporal-masthead-main">
           <div className="atemporal-masthead-content">
-            <div className="atemporal-overline"><span className="square-dot" aria-hidden="true" /> ESCOLA ATEMPORAL <span className="overline-divider">/</span> ACERVO EXPERIENCIALISTA</div>
+            <div className="atemporal-overline"><span className="square-dot" aria-hidden="true" /> BIBLIOTECA ATEMPORAL <span className="overline-divider">/</span> ACERVO EXPERIENCIALISTA</div>
             <h1 id="home-title">O QUE NÃO MUDA <span>QUANDO TUDO MUDA?</span></h1>
             <p className="atemporal-masthead-question">O essencial permanece. O aprendizado continua.</p>
             <p className="atemporal-masthead-description">Uma biblioteca viva da Escola Atemporal. Sete jornadas para ampliar repertórios, investigar escolhas e transformar conhecimento em prática.</p>
@@ -82,7 +77,6 @@ export default function HomePage() {
           <span>UM ACERVO PARA PERGUNTAS QUE VALEM A PENA</span>
           <span>01 — {TRAIL_COUNT} <span aria-hidden="true">↘</span></span>
         </div>
-        <div className="spectrum-strip" aria-hidden="true"><i/><i/><i/><i/><i/><i/></div>
       </section>
 
       <section className="atemporal-statement" aria-label="Proposta da Biblioteca">
@@ -109,9 +103,8 @@ export default function HomePage() {
               const journey = LEARNING_TRAILS.find(trail => trail.number === item.track);
               const available = Boolean(journey);
               return <article className={`atemporal-track track-color-${item.track}${available ? " track-is-live" : ""}`} key={item.id}>
-                <div className="atemporal-track-top"><span>TRILHA {item.track}</span><span className="atemporal-track-status">{available ? "DISPONÍVEL" : "EM DESENVOLVIMENTO"}</span></div>
+                <div className="atemporal-track-top"><span>TRILHA {item.track}</span>{!available && <span className="atemporal-track-status">EM DESENVOLVIMENTO</span>}</div>
                 <div className="atemporal-track-content">
-                  <span className="atemporal-track-index" aria-hidden="true">{item.track}</span>
                   <span className="atemporal-track-kicker">{track.kicker}</span>
                   <h3>{track.name}</h3>
                   <p>{track.inquiry}</p>
@@ -171,9 +164,9 @@ export default function HomePage() {
           <span className="eyebrow">A FILOSOFIA QUE NOS MOVE</span>
           <h2>Profundidade <span>com simplicidade.</span></h2>
           <div className="atemporal-values">
-            <div><span>01</span><h3>O ESSENCIAL PERMANECE</h3><p>Reconhecer o que não pode se perder, mesmo quando o contexto exige mudança.</p></div>
-            <div><span>02</span><h3>A SABEDORIA É COLETIVA</h3><p>Ampliar o repertório pela escuta e pelo encontro entre perspectivas.</p></div>
-            <div><span>03</span><h3>PEQUENAS ESCOLHAS, GRANDES LEGADOS</h3><p>Levar princípios para os gestos, as relações e as decisões do cotidiano.</p></div>
+            <div><h3>O ESSENCIAL PERMANECE</h3><p>Reconhecer o que não pode se perder, mesmo quando o contexto exige mudança.</p></div>
+            <div><h3>A SABEDORIA É COLETIVA</h3><p>Ampliar o repertório pela escuta e pelo encontro entre perspectivas.</p></div>
+            <div><h3>PEQUENAS ESCOLHAS, GRANDES LEGADOS</h3><p>Levar princípios para os gestos, as relações e as decisões do cotidiano.</p></div>
           </div>
           <a className="manifesto-source" href="https://escolaatemporal.com.br/hub-de-desenvolvimento-humano/principios-norteadores/" target="_blank" rel="noopener noreferrer">Conheça os Princípios Norteadores da Escola ↗</a>
         </div>

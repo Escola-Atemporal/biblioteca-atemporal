@@ -1,3 +1,4 @@
+import TrailNavigation from "../../components/TrailNavigation";
 import { auth } from "../../../auth";
 import { permittedTrail } from "../../../lib/individual-access";
 import { redirect } from "next/navigation";
@@ -90,19 +91,16 @@ export default async function Trilha02Page(){
         </div>
       </section>
 
-      <nav className="learning-nav" aria-label="Seções da Trilha 02">
-        <div className="learning-wrap">
-          <a href="#investigacao">A investigação</a>
-          <a href="#percurso">Percurso</a>
-          <a href="#emocao-e-informacao">As emoções</a>
-          <a href="#biblioteca">Artigos da Escola</a>
-          <a href="#livros">Livros e e-books</a>
-          <a href="#videos">Vídeos</a>
-          <a href="#pratica">Prática</a>
-          <a href="#caderno-emocoes">Caderno</a>
-        </div>
-        <span className="emotion-nav-hint" aria-hidden="true">Deslize para explorar as seções →</span>
-      </nav>
+      <TrailNavigation className="learning-nav" label="Seções da Trilha 02" sections={[
+        { id: "investigacao", label: "A investigação" },
+        { id: "percurso", label: "Percurso" },
+        { id: "emocao-e-informacao", label: "As emoções" },
+        { id: "biblioteca", label: "Artigos da Escola" },
+        { id: "livros", label: "Livros e e-books" },
+        { id: "videos", label: "Vídeos" },
+        { id: "pratica", label: "Prática" },
+        { id: "caderno-emocoes", label: "Caderno" }
+      ]} />
 
       <section className="learning-section learning-wrap" id="investigacao">
         <div className="learning-two-col">

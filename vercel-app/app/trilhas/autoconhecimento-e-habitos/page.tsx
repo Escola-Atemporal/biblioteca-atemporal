@@ -1,3 +1,4 @@
+import TrailNavigation from "../../components/TrailNavigation";
 import { auth } from "../../../auth";
 import { permittedTrail } from "../../../lib/individual-access";
 import { redirect } from "next/navigation";
@@ -70,18 +71,16 @@ export default async function Trilha03Page(){
    </div>
   </section>
 
-  <nav className="learning-nav habit-nav" aria-label="Seções da Trilha 03">
-   <div className="learning-wrap">
-    <a href="#investigacao">O ponto de partida</a>
-    <a href="#movimentos">Movimentos</a>
-    <a href="#padroes">Padrões</a>
-    <a href="#biblioteca">A Escola</a>
-    <a href="#livros">Livros e e-books</a>
-    <a href="#videos">Vídeos</a>
-    <a href="#pratica">Prática</a>
-    <a href="#diario-habitos">Diário</a>
-   </div><span className="habit-nav-hint" aria-hidden="true">Deslize para explorar as seções →</span>
-  </nav>
+  <TrailNavigation className="learning-nav habit-nav" label="Seções da Trilha 03" sections={[
+        { id: "investigacao", label: "O ponto de partida" },
+        { id: "movimentos", label: "Movimentos" },
+        { id: "padroes", label: "Padrões" },
+        { id: "biblioteca", label: "A Escola" },
+        { id: "livros", label: "Livros e e-books" },
+        { id: "videos", label: "Vídeos" },
+        { id: "pratica", label: "Prática" },
+        { id: "diario-habitos", label: "Diário" }
+      ]} />
 
   <section id="investigacao" className="learning-section learning-wrap">
    <div className="learning-two-col">

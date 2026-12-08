@@ -1,3 +1,4 @@
+import TrailNavigation from "../../components/TrailNavigation";
 import { auth } from "../../../auth";
 import { permittedTrail } from "../../../lib/individual-access";
 import { redirect } from "next/navigation";
@@ -153,9 +154,15 @@ export default async function Trilha01Page(){
         </div>
       </section>
 
-      <nav className="learning-nav" aria-label="Seções da trilha">
-        <div className="learning-wrap"><a href="#investigacao">A investigação</a><a href="#percurso">Percurso</a><a href="#biblioteca">Artigos e fontes</a><a href="#livros">Livros e e-books</a><a href="#videos">Vídeos</a><a href="#pratica">Aplicação</a><a href="#caderno">Caderno</a></div>
-      </nav>
+      <TrailNavigation className="learning-nav" label="Seções da trilha" sections={[
+        { id: "investigacao", label: "A investigação" },
+        { id: "percurso", label: "Percurso" },
+        { id: "biblioteca", label: "Artigos e fontes" },
+        { id: "livros", label: "Livros e e-books" },
+        { id: "videos", label: "Vídeos" },
+        { id: "pratica", label: "Aplicação" },
+        { id: "caderno", label: "Caderno" }
+      ]} />
 
       <section id="investigacao" className="learning-section learning-wrap">
         <div className="learning-two-col">

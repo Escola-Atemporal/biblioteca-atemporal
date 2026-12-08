@@ -1,3 +1,4 @@
+import TrailNavigation from "../../components/TrailNavigation";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { auth } from "../../../auth";
@@ -51,10 +52,13 @@ export default async function LetramentoIA() {
         </aside>
       </div>
     </section>
-    <nav className="learning-nav" aria-label="Nesta trilha"><div className="learning-wrap">
-      <a href="#encontros">Encontros</a><a href="#caderno">Caderno e materiais</a>
-      <a href="#referencias">Fontes e livros</a><a href="#avaliacao">Avaliação</a><a href="#retorno">Aplicação no trabalho</a>
-    </div></nav>
+    <TrailNavigation className="learning-nav" label="Nesta trilha" sections={[
+        { id: "encontros", label: "Encontros" },
+        { id: "caderno", label: "Caderno e materiais" },
+        { id: "referencias", label: "Fontes e livros" },
+        { id: "avaliacao", label: "Avaliação" },
+        { id: "retorno", label: "Aplicação no trabalho" }
+      ]} />
     <section className="learning-section learning-wrap" id="encontros">
       <div className="learning-two-col"><div><h2>Encontros de <em>aprendizagem.</em></h2></div><div className="reading-copy"><p>{course.intro}</p></div></div>
       {course.lessons.map((lesson, index) => {

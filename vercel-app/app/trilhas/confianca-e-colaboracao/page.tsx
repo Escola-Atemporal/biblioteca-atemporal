@@ -1,3 +1,4 @@
+import TrailNavigation from "../../components/TrailNavigation";
 import { auth } from "../../../auth";
 import { permittedTrail } from "../../../lib/individual-access";
 import { redirect } from "next/navigation";
@@ -52,7 +53,16 @@ export default async function Trilha04Page(){
    </div>
    <div className="learning-facts"><span>{artigosTrilha04.length} fontes da Escola</span><span>{livrosTrilha04.length} livros e guias</span><span>{videosTrilha04.length} vídeos</span><span>04 movimentos</span><span>01 caderno de reflexão</span></div>
   </div></section>
-  <nav className="learning-nav colab-nav" aria-label="Seções da Trilha 04"><div className="learning-wrap"><a href="#investigacao">Ponto de partida</a><a href="#movimentos">Movimentos</a><a href="#lentes">Três lentes</a><a href="#escola">A Escola</a><a href="#livros">Livros</a><a href="#videos">Vídeos</a><a href="#pratica">Prática</a><a href="#caderno-confianca">Caderno</a></div></nav>
+  <TrailNavigation className="learning-nav colab-nav" label="Seções da Trilha 04" sections={[
+        { id: "investigacao", label: "Ponto de partida" },
+        { id: "movimentos", label: "Movimentos" },
+        { id: "lentes", label: "Três lentes" },
+        { id: "escola", label: "A Escola" },
+        { id: "livros", label: "Livros" },
+        { id: "videos", label: "Vídeos" },
+        { id: "pratica", label: "Prática" },
+        { id: "caderno-confianca", label: "Caderno" }
+      ]} />
   <section id="investigacao" className="learning-section learning-wrap">
    <div className="learning-two-col"><div><span className="eyebrow dark">O PONTO DE PARTIDA</span><h2>Ninguém constrói <em>sozinho.</em></h2></div><div className="reading-copy">
     <p>Colaborar não significa estar sempre de acordo. Uma relação de confiança pode acolher diferenças, dúvidas e decisões difíceis sem reduzir as pessoas a seus erros ou opiniões.</p>

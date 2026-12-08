@@ -19,6 +19,7 @@ import "./acesso-seguro.css";
 import "./gestao-acessos.css";
 import "./institutional-design-2026.css";
 import "./institutional-all-pages.css";
+import "./biblioteca-interface.css";
 
 export const metadata: Metadata = {
   title: "Biblioteca Atemporal | Escola Atemporal",
@@ -34,5 +35,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="pt-BR"><head><link rel="preconnect" href="https://escolaatemporal.com.br" /><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" /></head><body>{children}</body></html>;
+  return <html lang="pt-BR"><head><link rel="preconnect" href="https://escolaatemporal.com.br" /><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" /></head><body className="biblioteca-interface">{children}<img className="brand-signature" src="/branding/assinatura-cromatica.png" width={2500} height={15} alt="" /></body></html>;
 }
