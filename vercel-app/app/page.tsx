@@ -1,4 +1,6 @@
 import HomeNavigation from "./components/HomeNavigation";
+import TrailCover from "./components/TrailCover";
+import shelf from "./components/trail-shelf.module.css";
 import BrandLogo from "./components/BrandLogo";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -10,15 +12,55 @@ export const metadata: Metadata = {
   description: "Explore as trilhas de desenvolvimento humano, reflexões e referências da Escola Atemporal. Uma biblioteca viva para experiencialistas.",
 };
 
-const tracks: Record<string, { name: string; kicker: string; inquiry: string }> = {
-  "01": { name: "Princípios e Discernimento", kicker: "O essencial permanece", inquiry: "O que orienta nossas escolhas quando não existe resposta simples?" },
-  "02": { name: "Emoções e Autoconsciência", kicker: "Reconhecer para escolher", inquiry: "O que sentimos antes de decidir e como isso modifica nossas relações?" },
-  "03": { name: "Autoconhecimento e Hábitos", kicker: "Pequenas escolhas, grandes mudanças", inquiry: "Quais padrões repetimos sem perceber?" },
-  "04": { name: "Confiança e Colaboração", kicker: "A sabedoria é coletiva", inquiry: "Que condições permitem construir com outras pessoas?" },
-  "05": { name: "Paradoxos da Liderança", kicker: "Sustentar a complexidade", inquiry: "Como encontrar direção em meio a tensões legítimas?" },
-  "06": { name: "Resultados e Legado", kicker: "O como também importa", inquiry: "O que permanece depois que a meta é alcançada?" },
-  "07": { name: "Letramento em IA", kicker: "Conferir antes de decidir", inquiry: "Que evidência você precisa conferir antes de assumir uma decisão?" },
-  "08": { name: "IA, automação e dados aplicados", kicker: "Da triagem à decisão", inquiry: "Se a triagem ficou mais rápida, como saber se quem pediu ajuda foi atendido?" },
+const tracks: Record<string, { name: string; kicker: string; inquiry: string; images: [string, string] }> = {
+  "01": {
+    name: "Princípios e Discernimento",
+    kicker: "O essencial permanece",
+    inquiry: "O que orienta nossas escolhas quando não existe resposta simples?",
+    images: ["/capas-trilhas/equilibrio.webp", "/capas-trilhas/coerencia.webp"],
+  },
+  "02": {
+    name: "Emoções e Autoconsciência",
+    kicker: "Reconhecer para escolher",
+    inquiry: "O que sentimos antes de decidir e como isso modifica nossas relações?",
+    images: ["/capas-trilhas/emocoes.webp", "/capas-trilhas/encontro.webp"],
+  },
+  "03": {
+    name: "Autoconhecimento e Hábitos",
+    kicker: "Pequenas escolhas, grandes mudanças",
+    inquiry: "Quais padrões repetimos sem perceber?",
+    images: ["/capas-trilhas/autoconhecimento.webp", "/capas-trilhas/leitura.webp"],
+  },
+  "04": {
+    name: "Confiança e Colaboração",
+    kicker: "A sabedoria é coletiva",
+    inquiry: "Que condições permitem construir com outras pessoas?",
+    images: ["/capas-trilhas/roda.webp", "/capas-trilhas/encontro.webp"],
+  },
+  "05": {
+    name: "Paradoxos da Liderança",
+    kicker: "Sustentar a complexidade",
+    inquiry: "Como encontrar direção em meio a tensões legítimas?",
+    images: ["/capas-trilhas/escolhas.webp", "/capas-trilhas/equilibrio.webp"],
+  },
+  "06": {
+    name: "Resultados e Legado",
+    kicker: "O como também importa",
+    inquiry: "O que permanece depois que a meta é alcançada?",
+    images: ["/capas-trilhas/presenca.webp", "/capas-trilhas/legado.webp"],
+  },
+  "07": {
+    name: "Letramento em IA",
+    kicker: "Conferir antes de decidir",
+    inquiry: "Que evidência você precisa conferir antes de assumir uma decisão?",
+    images: ["/capas-trilhas/leitura.webp", "/capas-trilhas/onda.webp"],
+  },
+  "08": {
+    name: "IA, automação e dados aplicados",
+    kicker: "Da triagem à decisão",
+    inquiry: "Se a triagem ficou mais rápida, como saber se quem pediu ajuda foi atendido?",
+    images: ["/capas-trilhas/onda.webp", "/capas-trilhas/emocoes.webp"],
+  },
 };
 
 const schoolArticles = [
@@ -92,28 +134,32 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="atemporal-journeys" id="trilhas">
+      <section className="atemporal-journeys" id="trilhas" aria-labelledby="catalogo-titulo">
         <div className="atemporal-container">
           <div className="atemporal-section-heading">
-            <div><span className="eyebrow dark">PERCURSOS DE INVESTIGAÇÃO · 01 — {TRAIL_COUNT}</span><h2>Oito trilhas.<br/><span>Múltiplas perspectivas.</span></h2></div>
+            <div><span className="eyebrow dark">PERCURSOS DE INVESTIGAÇÃO · 01 — {TRAIL_COUNT}</span><h2 id="catalogo-titulo">Oito trilhas.<br/><span>Múltiplas perspectivas.</span></h2></div>
             <p>Temas que se conectam e se desdobram em textos, vídeos, referências e perguntas para a vida real. Conheça os temas de cada trilha. O acesso ao conteúdo integral é individual e depende das permissões de cada participante.</p>
           </div>
-          <div className="atemporal-tracks">
+          <div className={shelf.grid}>
             {catalog.items.map((item) => {
               const track = tracks[item.track];
               const journey = LEARNING_TRAILS.find(trail => trail.number === item.track);
-              const available = Boolean(journey);
-              return <article className={`atemporal-track track-color-${item.track}${available ? " track-is-live" : ""}`} key={item.id}>
-                <div className="atemporal-track-top"><span>TRILHA {item.track}</span>{!available && <span className="atemporal-track-status">EM DESENVOLVIMENTO</span>}</div>
-                <div className="atemporal-track-content">
-                  <span className="atemporal-track-kicker">{track.kicker}</span>
-                  <h3>{track.name}</h3>
-                  <p>{track.inquiry}</p>
-                </div>
-                <div className="atemporal-track-foot">
-                  {journey ? <Link href={`/trilhas/${journey.slug}`} aria-label={"Explorar trilha " + item.track + " — " + track.name}>Explorar trilha <span aria-hidden="true">↗</span></Link> : <span>Conteúdo em preparação <span aria-hidden="true">·</span></span>}
-                </div>
-              </article>;
+              return (
+                <article key={item.id} className={shelf.card} data-track={item.track}>
+                  <TrailCover number={item.track} images={track.images} />
+                  <div className={shelf.copy}>
+                    <h3>{track.name}</h3>
+                    <span className={shelf.kicker}>{track.kicker}</span>
+                    <p>{track.inquiry}</p>
+                    {journey ? (
+                      <Link className={shelf.action} href={`/trilhas/${journey.slug}`}
+                        aria-label={`Explorar trilha ${item.track} — ${track.name}`}>
+                        Explorar trilha <span className={shelf.arrow} aria-hidden="true">↗</span>
+                      </Link>
+                    ) : <span className={shelf.action}>Conteúdo em preparação</span>}
+                  </div>
+                </article>
+              );
             })}
           </div>
           <div className="atemporal-new-track legacy-launch">
