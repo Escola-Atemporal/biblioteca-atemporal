@@ -4,18 +4,10 @@
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { LEARNING_TRAILS } from "../lib/learning-progress.ts";
 
 const root = process.cwd();
 const read = path => readFileSync(join(root,path),"utf8");
-const slugs = [
- "principios-e-discernimento",
- "emocoes-e-autoconsciencia",
- "autoconhecimento-e-habitos",
- "confianca-e-colaboracao",
- "paradoxos-da-lideranca",
- "resultados-e-legado",
- "letramento-em-ia",
-];
 let checked = 0;
 function assertGuard(condition, message) {
  if (!condition) {
@@ -23,7 +15,7 @@ function assertGuard(condition, message) {
   process.exitCode = 1;
  } else checked++;
 }
-for (const slug of slugs) {
+for (const {slug} of LEARNING_TRAILS) {
  const source=read("app/trilhas/"+slug+"/page.tsx");
  assertGuard(source.includes('permittedTrail(session?.user?.email,"'+slug+'")') &&
   source.includes('redirect("/painel?acesso=restrito")'),

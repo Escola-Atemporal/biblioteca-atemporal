@@ -14,8 +14,9 @@ const expectedSlugs=[
  "paradoxos-da-lideranca",
  "resultados-e-legado",
  "letramento-em-ia",
+ "ia-automacao-e-dados-aplicados",
 ];
-assert.deepEqual(LEARNING_TRAILS.slice(0,expectedSlugs.length).map(t=>t.slug),expectedSlugs,"As sete trilhas devem continuar registradas na ordem oficial.");
+assert.deepEqual(LEARNING_TRAILS.slice(0,expectedSlugs.length).map(t=>t.slug),expectedSlugs,"As oito trilhas devem continuar registradas na ordem oficial.");
 let count=1;
 for(const [index,trail] of LEARNING_TRAILS.entries()) {
  assert.equal(trail.number,String(index+1).padStart(2,"0"),"A numeração deve seguir a ordem do catálogo.");

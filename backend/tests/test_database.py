@@ -10,7 +10,7 @@ import psycopg
 import pytest
 
 DB_URL = os.environ.get("TEST_DATABASE_URL")
-MIGRATION = Path(__file__).resolve().parents[1] / "migrations" / "001_init.sql"
+MIGRATIONS = Path(__file__).resolve().parents[1] / "migrations"
 
 @pytest.fixture(scope="module")
 def db():
@@ -20,7 +20,8 @@ def db():
         pytest.fail("Integration tests may only run on local disposable PostgreSQL")
     connection = psycopg.connect(DB_URL, autocommit=True)
     with connection.cursor() as cur:
-        cur.execute(MIGRATION.read_text(encoding="utf-8"))
+        for migration in sorted(MIGRATIONS.glob("*.sql")):
+            cur.execute(migration.read_text(encoding="utf-8"))
     yield connection
     connection.close()
 
@@ -30,14 +31,20 @@ def seed_user(cur, subject):
         (subject, "administrator")
     )
 
-def seed_record(cur, subject):
+def seed_record(cur, subject, track="04"):
     cur.execute("""
         INSERT INTO content_records
            (title,content_type,track_code,source_title,created_by,updated_by)
-        VALUES ('Teste', 'tema', '04', 'Fonte de teste', %s, %s)
+        VALUES ('Teste', 'tema', %s, 'Fonte de teste', %s, %s)
         RETURNING id
-    """, (subject, subject))
+    """, (track, subject, subject))
     return cur.fetchone()[0]
+
+def test_eighth_track_accepts_an_editorial_record(db):
+    subject = "ci-" + uuid4().hex
+    with db.cursor() as cur:
+        seed_user(cur, subject)
+        assert seed_record(cur, subject, "08")
 
 def test_new_records_default_to_non_publication(db):
     subject = "ci-" + uuid4().hex
@@ -97,4 +104,4 @@ def test_invalid_track_rejected_by_database(db):
             cur.execute("""
                 INSERT INTO content_records(title,content_type,track_code,source_title,created_by,updated_by)
                 VALUES ('Teste','tema','99','Fonte de teste',%s,%s)
-            """, (subject,subject))
+            """, (subject, subject))

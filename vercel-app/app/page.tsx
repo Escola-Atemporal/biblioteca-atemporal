@@ -18,6 +18,7 @@ const tracks: Record<string, { name: string; kicker: string; inquiry: string }> 
   "05": { name: "Paradoxos da Liderança", kicker: "Sustentar a complexidade", inquiry: "Como encontrar direção em meio a tensões legítimas?" },
   "06": { name: "Resultados e Legado", kicker: "O como também importa", inquiry: "O que permanece depois que a meta é alcançada?" },
   "07": { name: "Letramento em IA", kicker: "Conferir antes de decidir", inquiry: "Que evidência você precisa conferir antes de assumir uma decisão?" },
+  "08": { name: "IA, automação e dados aplicados", kicker: "Da triagem à decisão", inquiry: "Se a triagem ficou mais rápida, como saber se quem pediu ajuda foi atendido?" },
 };
 
 const schoolArticles = [
@@ -62,7 +63,7 @@ export default function HomePage() {
             <div className="atemporal-overline"><span className="square-dot" aria-hidden="true" /> BIBLIOTECA ATEMPORAL <span className="overline-divider">/</span> ACERVO EXPERIENCIALISTA</div>
             <h1 id="home-title">O QUE NÃO MUDA <span>QUANDO TUDO MUDA?</span></h1>
             <p className="atemporal-masthead-question">O essencial permanece. O aprendizado continua.</p>
-            <p className="atemporal-masthead-description">Uma biblioteca viva da Escola Atemporal. Sete jornadas para ampliar repertórios, investigar escolhas e transformar conhecimento em prática.</p>
+            <p className="atemporal-masthead-description">Uma biblioteca viva da Escola Atemporal. Oito jornadas para ampliar repertórios, investigar escolhas e transformar conhecimento em prática.</p>
             <div className="atemporal-hero-actions">
               <a href="#trilhas" className="primary">Explorar as trilhas <span aria-hidden="true">↗</span></a>
               <Link href="/entrar" className="outline">Acessar minha biblioteca <span aria-hidden="true">↗</span></Link>
@@ -94,8 +95,8 @@ export default function HomePage() {
       <section className="atemporal-journeys" id="trilhas">
         <div className="atemporal-container">
           <div className="atemporal-section-heading">
-            <div><span className="eyebrow dark">PERCURSOS DE INVESTIGAÇÃO · 01 — {TRAIL_COUNT}</span><h2>Sete trilhas.<br/><span>Múltiplas perspectivas.</span></h2></div>
-            <p>Temas que se conectam e se desdobram em textos, vídeos, referências e perguntas para a vida real. Conheça os temas das sete trilhas. O acesso ao conteúdo integral é individual e depende das permissões de cada participante.</p>
+            <div><span className="eyebrow dark">PERCURSOS DE INVESTIGAÇÃO · 01 — {TRAIL_COUNT}</span><h2>Oito trilhas.<br/><span>Múltiplas perspectivas.</span></h2></div>
+            <p>Temas que se conectam e se desdobram em textos, vídeos, referências e perguntas para a vida real. Conheça os temas de cada trilha. O acesso ao conteúdo integral é individual e depende das permissões de cada participante.</p>
           </div>
           <div className="atemporal-tracks">
             {catalog.items.map((item) => {
@@ -117,11 +118,11 @@ export default function HomePage() {
           </div>
           <div className="atemporal-new-track legacy-launch">
             <div>
-              <span className="atemporal-new-track-label">RECÉM-PUBLICADA · TRILHA 07</span>
-              <h3>LETRAMENTO <em>EM IA.</em></h3>
-              <p>Quatro encontros para conferir fontes, identificar o que uma síntese omitiu e decidir o que delegar à inteligência artificial.</p>
+              <span className="atemporal-new-track-label">RECÉM-PUBLICADA · TRILHA 08</span>
+              <h3>IA, AUTOMAÇÃO E <em>DADOS APLICADOS.</em></h3>
+              <p>Quatro encontros para testar a triagem de pedidos e decidir, com evidências de tempo e qualidade, se um piloto de automação deve avançar.</p>
             </div>
-            <Link href="/trilhas/letramento-em-ia" className="primary">Explorar a Trilha 07 <span aria-hidden="true">↗</span></Link>
+            <Link href="/trilhas/ia-automacao-e-dados-aplicados" className="primary">Explorar a Trilha 08 <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
       </section>

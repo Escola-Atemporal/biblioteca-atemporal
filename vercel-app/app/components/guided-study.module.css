@@ -27,3 +27,13 @@
 .worksheet button:disabled { background: var(--ea-light); color: var(--ea-secondary); border: 1px dashed var(--ea-gray); cursor: not-allowed; }
 .worksheet button:enabled:hover { background: var(--ea-ink); }
 .page .lesson :global(.learning-reflection-save) { color: var(--ea-violet); }
+
+.caseTable { margin: 1rem clamp(10px,2vw,24px); }
+.caseTable table { width: 100%; border-collapse: collapse; font-size: .94rem; line-height: 1.45; }
+.caseTable caption { text-align: left; padding-block: .4rem .75rem; font-weight: 700; }
+.caseTable th, .caseTable td { padding: .6rem .45rem; border-bottom: 1px solid var(--ea-edge); text-align: left; }
+.caseTable thead { background: var(--ea-light); }
+@media (max-width: 500px) {
+  .caseTable table { font-size: .85rem; }
+  .caseTable th, .caseTable td { padding: .5rem .22rem; }
+}

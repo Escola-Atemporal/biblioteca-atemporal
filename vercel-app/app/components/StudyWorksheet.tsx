@@ -1,20 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import styles from "./trilha.module.css";
+import styles from "./guided-study.module.css";
 
-type Props = { title: string; id: string; questions: string[] };
+type Props = { courseTitle: string; filePrefix: string; title: string; id: string; questions: string[] };
 
-export default function Worksheet({ title, id, questions }: Props) {
+export default function StudyWorksheet({ courseTitle, filePrefix, title, id, questions }: Props) {
   const [answers, setAnswers] = useState<string[]>(() => questions.map(() => ""));
 
   function download() {
     const entries = questions.map((question, i) => question + "\n" + (answers[i].trim() || "Em aberto"));
-    const content = ["Biblioteca Atemporal | Letramento em IA", title, ...entries].join("\n\n");
+    const content = ["Biblioteca Atemporal | " + courseTitle, title, ...entries].join("\n\n");
     const url = URL.createObjectURL(new Blob([content], { type: "text/plain;charset=utf-8" }));
     const link = document.createElement("a");
     link.href = url;
-    link.download = "Letramento_em_IA_" + id + ".txt";
+    link.download = filePrefix + "_" + id + ".txt";
     link.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }

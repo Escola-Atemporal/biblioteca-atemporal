@@ -98,6 +98,20 @@
         "decisão"
       ],
       "status": "orientacao"
+    },
+    {
+      "id": "tema-ia-automacao",
+      "type": "tema",
+      "track": "08",
+      "title": "IA, automação e dados aplicados",
+      "description": "Mapeamento de processos, triagem de pedidos e avaliação dos efeitos da automação sobre as pessoas.",
+      "tags": [
+        "inteligência artificial",
+        "automação",
+        "processos",
+        "qualidade dos dados"
+      ],
+      "status": "orientacao"
     }
   ]
 }

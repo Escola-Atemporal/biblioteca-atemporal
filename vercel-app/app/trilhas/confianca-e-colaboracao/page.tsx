@@ -1,3 +1,4 @@
+import { TRAIL_COUNT } from "../../../lib/learning-progress";
 import TrailNavigation from "../../components/TrailNavigation";
 import { auth } from "../../../auth";
 import { permittedTrail } from "../../../lib/individual-access";
@@ -41,7 +42,7 @@ export default async function Trilha04Page(){
   <section className="learning-hero colab-hero" aria-labelledby="titulo-trilha-04"><div className="learning-wrap">
    <div className="learning-hero-copy">
     <div className="learning-crumb"><Link href="/">Biblioteca</Link><span>/</span>Trilha 04</div>
-    <span className="eyebrow">JORNADA DE INVESTIGAÇÃO · 04 / 07</span>
+    <span className="eyebrow">JORNADA DE INVESTIGAÇÃO · 04 / {TRAIL_COUNT}</span>
     <h1 id="titulo-trilha-04">Confiança <em>e Colaboração.</em></h1>
     <p className="learning-lead">O que nos permite construir com outras pessoas?</p>
     <p className="learning-intro">A sabedoria é coletiva quando diferentes pessoas podem participar de verdade. Uma jornada para praticar a escuta, reconhecer a diversidade de perspectivas e transformar encontros em compromissos compartilhados.</p>
@@ -112,7 +113,7 @@ export default async function Trilha04Page(){
       <p>Quando escutamos com curiosidade e assumimos compromissos compartilhados, criamos condições para que boas ideias não precisem nascer de uma só pessoa.</p>
       <p className="colab-end-question">O que podemos construir juntos a partir daqui?</p>
       <div className="colab-end-actions">
-       <Link className="primary light" href="/">Explorar as sete trilhas <span aria-hidden="true">↗</span></Link>
+       <Link className="primary light" href="/">Explorar o catálogo de trilhas <span aria-hidden="true">↗</span></Link>
        <Link className="outline" href="/trilhas/autoconhecimento-e-habitos">Revisitar a Trilha 03 <span aria-hidden="true">→</span></Link>
       </div>
      </div>

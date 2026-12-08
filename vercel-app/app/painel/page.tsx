@@ -85,7 +85,7 @@ export default async function Painel({searchParams}:{searchParams:Promise<{progr
         <div className="dashboard-atm-heading" id="minhas-trilhas">
           <div>
             <span className="dashboard-atm-eyebrow dark">SUAS JORNADAS</span>
-            <h2>Sete trilhas para <em>seguir investigando.</em></h2>
+            <h2>Oito trilhas para <em>seguir investigando.</em></h2>
           </div>
           <p>Escolha um tema. Cada percurso reúne textos, referências e perguntas para experimentar na vida real.</p>
         </div>
@@ -94,7 +94,7 @@ export default async function Painel({searchParams}:{searchParams:Promise<{progr
         <section className="dashboard-atm-editorial" aria-labelledby="dashboard-caderno">
           <div><span className="dashboard-atm-eyebrow">SEU ESPAÇO DE REFLEXÃO</span>
             <h2 id="dashboard-caderno">Um caderno para <em>revisitar suas ideias.</em></h2>
-            <p>Registre reflexões pessoais inspiradas nas sete trilhas. Suas anotações ficam vinculadas à sua conta e podem ser editadas ou excluídas por você.</p>
+            <p>Registre reflexões pessoais inspiradas nas trilhas. Suas anotações ficam vinculadas à sua conta e podem ser editadas ou excluídas por você.</p>
           </div>
           <Link href="/painel/caderno" className="dashboard-atm-editorial-link">Abrir meu caderno ↗</Link>
         </section>

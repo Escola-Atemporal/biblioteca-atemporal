@@ -36,7 +36,7 @@ export type TrailBook = {
   titulo: string; capa: string; tom: string; tipo: string; resumo: string; urlFonte: string;
   autor?: string; instituicao?: string; ano?: string; formato?: string; categoria?: string; idioma?: string;
   recomendacao?: string; pergunta?: string; acesso?: string; direitos?: string; urlDownload?: string;
-  acaoFonte?: string;
+  acaoFonte?: string; complemento?: { href: string; label: string };
 };
 
 export function TrailBookCard({ livro, index, trilha }: { livro: TrailBook; index: number; trilha: string }) {
@@ -65,6 +65,8 @@ export function TrailBookCard({ livro, index, trilha }: { livro: TrailBook; inde
           href={livro.urlFonte} target="_blank" rel="noopener noreferrer" aria-label={(livro.acaoFonte ?? "Ver fonte e licença") + ": " + livro.titulo}>
           {livro.acaoFonte ?? "Ver fonte e licença"} <span aria-hidden="true">↗</span>
         </a>}
+        {livro.complemento && <a className="book-source" href={livro.complemento.href} target="_blank" rel="noopener noreferrer"
+          aria-label={livro.complemento.label + ": " + livro.titulo}>{livro.complemento.label} <span aria-hidden="true">↗</span></a>}
       </div>
       {livro.direitos && <p className="book-reference-rights">{livro.direitos}</p>}
     </div>
