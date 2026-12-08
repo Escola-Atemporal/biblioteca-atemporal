@@ -140,6 +140,20 @@
         "causalidade"
       ],
       "status": "orientacao"
+    },
+    {
+      "id": "tema-pensamento-criativo",
+      "type": "tema",
+      "track": "11",
+      "title": "Pensamento criativo",
+      "description": "Transforme uma leitura em uma atividade de cinco minutos. Crie alternativas, teste uma instrução e revise o que a pessoa consegue fazer com ela.",
+      "tags": [
+        "criatividade",
+        "ideação",
+        "prototipagem",
+        "escuta"
+      ],
+      "status": "orientacao"
     }
   ]
 }
