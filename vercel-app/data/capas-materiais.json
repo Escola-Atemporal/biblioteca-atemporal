@@ -1,0 +1,891 @@
+{
+  "01": [
+    {
+      "kind": "pdf",
+      "title": "Programa de Integridade: Diretrizes para Empresas Privadas — Volume II",
+      "credit": "Controladoria-Geral da União",
+      "source": "https://www.gov.br/cgu/pt-br/assuntos/integridade-privada/materiaisdeorientacao/manuais/programa-de-integridade-diretrizes-para-empresas-privadas-vol-ii-2024.pdf",
+      "image": "/capas-materiais/pdf-138fab1ca8a4.webp",
+      "origin": "https://www.gov.br/cgu/pt-br/assuntos/noticias/2024/10/cgu-publica-novo-guia-de-diretrizes-para-empresas-privadas/GuiaDiretrizes_v14out1.pdf/@@download/file",
+      "sha256": "36a699b60d40f89be60b2be60ea6853b6de9cbffc4cb6220e24d93ba802d8d22"
+    },
+    {
+      "kind": "pdf",
+      "title": "Liderança e Gestão de Equipes — Módulo 1: Essência da Liderança",
+      "credit": "Anderson Costa",
+      "source": "https://repositorio.enap.gov.br/items/f7c20898-6682-4b4f-8acd-8c45f50921f3",
+      "image": "/capas-materiais/pdf-a19f07591772.webp",
+      "origin": "https://repositorio.enap.gov.br/bitstreams/87e26e8e-eda0-4dce-86f3-5e08b4dd0e5e/download",
+      "sha256": "3a5411be5c3997d7ecb9297d83a0998f122622648ef200b6be30dd1a52adc369"
+    },
+    {
+      "kind": "pdf",
+      "title": "Recomendação sobre a Ética da Inteligência Artificial",
+      "source": "https://unesdoc.unesco.org/ark:/48223/pf0000381137_por",
+      "credit": "UNESCO",
+      "origin": "https://unesdoc.unesco.org/in/rest/annotationSVC/DownloadWatermarkedAttachment/attach_import_9946263c-f568-4674-8cd0-154ab58eba98?_=381137por.pdf&from=1&to=45",
+      "image": "/capas-materiais/pdf-014318b87457.webp",
+      "sha256": "0cafe74f1fcf3e5969fca9a1552d05c7b969273b7ba56b3377de141c6b31a101"
+    },
+    {
+      "kind": "pdf",
+      "title": "Guia de Integridade Pública",
+      "source": "https://basedeconhecimento.cgu.gov.br/items/22f1a7c2-ab4a-4dff-be4b-4ca1265e176e",
+      "credit": "Controladoria-Geral da União",
+      "origin": "https://basedeconhecimento.cgu.gov.br/server/api/core/bitstreams/b0af78f9-8408-4a55-8608-5d8c5147ed9e/content",
+      "image": "/capas-materiais/pdf-00850d17bdb0.webp",
+      "sha256": "5bf007a47895504066dda6ae9da693ac4b3fa248e29ebae576efb77253c4dc07"
+    },
+    {
+      "kind": "pdf",
+      "title": "Guia dos Instrumentos da Gestão da Integridade Pública Organizacional",
+      "source": "https://basedeconhecimento.cgu.gov.br/items/39074b18-868b-4b43-9c25-298822af424c",
+      "credit": "Controladoria-Geral da União",
+      "origin": "https://www.gov.br/cgu/pt-br/assuntos/integridade-publica/guia-dos-instrumentos-da-gestao-8_0758-1.pdf",
+      "image": "/capas-materiais/pdf-5b4121517035.webp",
+      "sha256": "841f53a2608a3704aeaefe9f9abec15f11a751878925cf97935002cd98ff11ea"
+    },
+    {
+      "kind": "pdf",
+      "title": "Filosofia e Ética",
+      "credit": "Selvino José Assmann",
+      "source": "https://educapes.capes.gov.br/handle/capes/719506",
+      "image": "/capas-materiais/pdf-3751e19a3c25.webp",
+      "origin": "https://educapes.capes.gov.br/bitstream/capes/719506/2/Filosofia%20e%20%C3%89tica.pdf",
+      "sha256": "707b87af11f107e02baa654ebd976fbc86c51ab218918053bb858619aeae1d9e"
+    },
+    {
+      "kind": "pdf",
+      "title": "Ética Geral e Profissional",
+      "credit": "Inacilma Rita Silva Andrade",
+      "source": "https://educapes.capes.gov.br/handle/capes/203523",
+      "image": "/capas-materiais/pdf-a80edaf691b4.webp",
+      "origin": "https://educapes.capes.gov.br/bitstream/capes/203523/2/eBook_Etica_Geral_Profissional-Ciencias_Contabeis_UFBA.pdf",
+      "sha256": "66546e4b17d631d920b09555fb8f3eaa8b492e5e49fbd7d25a7dc180473d7c50"
+    },
+    {
+      "kind": "pdf",
+      "title": "Ética na Gestão Pública",
+      "credit": "Antônio Pereira Cândido",
+      "source": "https://educapes.capes.gov.br/handle/capes/206375",
+      "image": "/capas-materiais/pdf-4ae4e151ccae.webp",
+      "origin": "https://educapes.capes.gov.br/bitstream/capes/206375/2/CST%20GP%20-%20%C3%89tica%20na%20gest%C3%A3o%20p%C3%BAblica%20-%20MIOLO.pdf",
+      "sha256": "2c1e90c3058b1c1346f8fff300ad6e405791b21d981a02e4bf267e5ab9d2d30d"
+    },
+    {
+      "kind": "pdf",
+      "title": "Ética e Serviço Público — Módulo 1: Conceitos Básicos",
+      "credit": "Cícero Romão e Agnaldo Cuoco Portugal",
+      "source": "https://repositorio.enap.gov.br/items/490242f2-02ea-4ebb-9824-220d9d04124c",
+      "image": "/capas-materiais/pdf-45dd5a9098e3.webp",
+      "origin": "https://repositorio.enap.gov.br/bitstreams/b935c38d-d5ec-48b5-b4f5-9f4f7516bff5/download",
+      "sha256": "d6abcaaf286faf1bd3bbc13dd473c72dabf08214ad6a4b63c38fc9f6fbd694b8"
+    },
+    {
+      "kind": "pdf",
+      "title": "Ética, Valores e Responsabilidades na Contemporaneidade",
+      "credit": "Ermano Rodrigues do Nascimento e José Tadeu Batista de Souza",
+      "source": "https://educapes.capes.gov.br/handle/capes/732217",
+      "image": "/capas-materiais/pdf-77bf3bb95abb.webp",
+      "origin": "https://educapes.capes.gov.br/bitstream/capes/732217/4/%c3%89tica%2c%20Valores%20e%20Responsabilidades%20na%20Contemporaneidade.pdf",
+      "sha256": "335479f68653fa536267973adcb03b72679e55926c7ea5f789c24afca35eac71"
+    },
+    {
+      "kind": "pdf",
+      "title": "Da Técnica à Ética: olhar crítico de Hans Jonas para a construção de uma ética da responsabilidade",
+      "credit": "Ednard Willams Alves Bezerra",
+      "source": "https://educapes.capes.gov.br/handle/capes/868860",
+      "image": "/capas-materiais/pdf-cd73e1987bc2.webp",
+      "origin": "https://educapes.capes.gov.br/bitstream/capes/868860/4/Da%20T%C3%A9cnica%20%C3%A0%20%C3%89tica%20olhar%20cr%C3%ADtico%20de%20Hans%20Jonas.pdf",
+      "sha256": "8463ee242ae603a59c638e773462f96f1f2b6f0c5d7ca3e66c53053ec9911a35"
+    },
+    {
+      "kind": "pdf",
+      "title": "Manual de Integridade Pública da OCDE",
+      "credit": "Organização para a Cooperação e Desenvolvimento Econômico",
+      "source": "https://www.oecd.org/pt/publications/manual-de-integridade-publica-da-ocde_db62f5a7-pt.html",
+      "image": "/capas-materiais/pdf-8c09eaaf535e.webp",
+      "origin": "https://www.oecd.org/content/dam/oecd/pt/publications/reports/2020/05/oecd-public-integrity-handbook_598692a5/db62f5a7-pt.pdf",
+      "sha256": "a3e6bd318a77719736e4a2ac2a8f35453dcf9677d2d35c1bd1772952fd819354"
+    },
+    {
+      "kind": "pdf",
+      "title": "Business Ethics",
+      "credit": "OpenStax / Rice University",
+      "source": "https://openstax.org/details/books/business-ethics",
+      "image": "/capas-materiais/pdf-8b7f151627fc.webp",
+      "origin": "https://assets.openstax.org/oscms-prodcms/media/documents/business-ethics_-_WEB.pdf",
+      "sha256": "62f3f7dfca02a1bd91001091264b4a2ca41d34735799ec44e318d63da4a6f46f"
+    },
+    {
+      "kind": "pdf",
+      "title": "Introduction to Philosophy",
+      "credit": "Nathan Smith e colaboradores",
+      "source": "https://openstax.org/details/books/introduction-philosophy",
+      "image": "/capas-materiais/pdf-51a4c473dafa.webp",
+      "origin": "https://assets.openstax.org/oscms-prodcms/media/documents/Introduction_to_Philosophy-WEB.pdf",
+      "sha256": "7c95ddefbf8a2144e10795cd6676ced1b8f9b72650215e9a4f97610aaa7bbfd6"
+    },
+    {
+      "kind": "video",
+      "title": "Our loss of wisdom",
+      "credit": "Barry Schwartz · TED-Ed",
+      "source": "https://www.youtube.com/watch?v=VYu0kMCxFEE",
+      "image": "/capas-materiais/video-a9e44ac8c386.webp",
+      "origin": "https://img.youtube.com/vi/VYu0kMCxFEE/hqdefault.jpg",
+      "sha256": "f420a452022e53a0eb001018d564199e798423f40991e7a37460ad789e32e9fa"
+    },
+    {
+      "kind": "video",
+      "title": "Why good leaders make you feel safe",
+      "credit": "Simon Sinek · TED",
+      "source": "https://www.youtube.com/watch?v=lmyZMtPVodo",
+      "image": "/capas-materiais/video-34d12af0b2cd.webp",
+      "origin": "https://img.youtube.com/vi/lmyZMtPVodo/hqdefault.jpg",
+      "sha256": "96c56804ce89bf7e0ec570d4b9a2c64406cb06d4c2872cd3fa2b89635417cd99"
+    },
+    {
+      "kind": "video",
+      "title": "Liderança e Legado — conversa com Bruno Stuchi",
+      "credit": "Podcast Liderança Atemporal · Escola Atemporal",
+      "source": "https://www.youtube.com/watch?v=2vfuWjQ8Ztk",
+      "image": "/capas-materiais/video-ce071321f168.webp",
+      "origin": "https://img.youtube.com/vi/2vfuWjQ8Ztk/hqdefault.jpg",
+      "sha256": "fb264310346acd9a8f8a6f303a46c74351db1c5a36135e608de6ddc1be2a1102"
+    },
+    {
+      "kind": "video",
+      "title": "How to make hard choices",
+      "credit": "Ruth Chang · TEDSalon NY2014",
+      "source": "https://www.ted.com/talks/ruth_chang_how_to_make_hard_choices",
+      "image": "/capas-materiais/video-537fb50b6487.webp",
+      "origin": "https://pi.tedcdn.com/r/pe.tedcdn.com/images/ted/a74696f0bf766d304840d03388d4234145fed6f1_2400x1800.jpg?op=%5E&c=560%2C315&gravity=t&u%5Br%5D=2&u%5Bs%5D=0.5&u%5Ba%5D=0.8&u%5Bt%5D=0.03&quality=80&w=560&h=315",
+      "sha256": "f459f45b7b5b7a7a73be04c2c1a8ad5f92be2a9876f1ef8238757ef48f8dcad2"
+    },
+    {
+      "kind": "video",
+      "title": "The art of choosing",
+      "credit": "Sheena Iyengar · TEDGlobal 2010",
+      "source": "https://www.ted.com/talks/sheena_iyengar_the_art_of_choosing",
+      "image": "/capas-materiais/video-458597a93bad.webp",
+      "origin": "https://pi.tedcdn.com/r/talkstar-photos.s3.amazonaws.com/uploads/a40be2d3-65b1-4278-9715-75f91a067118/SheenaIyengar_2010G-embed.jpg?op=%5E&c=560%2C315&gravity=t&u%5Br%5D=2&u%5Bs%5D=0.5&u%5Ba%5D=0.8&u%5Bt%5D=0.03&quality=80&w=560&h=315",
+      "sha256": "6c2652fd9dc47aa860cd82fbedb2e75276bb68c6c2f21c0908e1dec23a998744"
+    },
+    {
+      "kind": "video",
+      "title": "Why we make bad decisions",
+      "credit": "Daniel Gilbert · TEDGlobal 2005",
+      "source": "https://www.ted.com/talks/dan_gilbert_why_we_make_bad_decisions",
+      "image": "/capas-materiais/video-0521e9ff2f68.webp",
+      "origin": "https://pi.tedcdn.com/r/talkstar-photos.s3.amazonaws.com/uploads/4e616f5f-c48d-40f2-8c0f-f4540ba719eb/DanGilbert_2005G-embed.jpg?op=%5E&c=560%2C315&gravity=t&u%5Br%5D=2&u%5Bs%5D=0.5&u%5Ba%5D=0.8&u%5Bt%5D=0.03&quality=80&w=560&h=315",
+      "sha256": "2dfc509038ef61ca770d5e4d450ce6ec3475c0e7df19cf091aca6a29f83e19c2"
+    }
+  ],
+  "02": [
+    {
+      "kind": "pdf",
+      "title": "A influência da inteligência emocional no controle das emoções do indivíduo no ambiente de trabalho",
+      "credit": "Gladys Nogueira Cabral",
+      "source": "https://educapes.capes.gov.br/handle/capes/973071",
+      "image": "/capas-materiais/pdf-ffc9aefb20ff.webp",
+      "origin": "https://educapes.capes.gov.br/bitstream/capes/973071/2/A%20influ%C3%AAncia%20da%20intelig%C3%AAncia%20emocional.pdf",
+      "sha256": "3ffd27651c8fa3d0a992f4bf5d72872e17e5ed0786331bd5ccf921c8ec469c16"
+    },
+    {
+      "kind": "pdf",
+      "title": "Relacionamento interpessoal e inteligência emocional no trabalho",
+      "credit": "Claudia Regina de Freitas",
+      "source": "https://educapes.capes.gov.br/handle/capes/741797",
+      "image": "/capas-materiais/pdf-ea8d31e7aced.webp",
+      "origin": "https://educapes.capes.gov.br/bitstream/capes/741797/2/LIVRO%20RELACIONAMENTO%20INTERPESSOAL.pdf",
+      "sha256": "6bc36041c90cf8213359ed91f34971e1b0b9c5d7372cff3b415385477d0e6a91"
+    },
+    {
+      "kind": "pdf",
+      "title": "Educação Emocional: um mergulho em si mesmo",
+      "credit": "Gisele Wanzeler e Admilson Prates",
+      "source": "https://educapes.capes.gov.br/handle/capes/601723",
+      "image": "/capas-materiais/pdf-324ea1d92b3a.webp",
+      "origin": "https://educapes.capes.gov.br/bitstream/capes/601723/2/DIRETRIZES%20DO%20CURSO%20EDUCA%C3%87%C3%83O%20EMOCIONAL%20UM%20MERGULHO%20EM%20SI%20MESMO%20_Final%20%283%29.pdf",
+      "sha256": "4b8d58bde9e986ff5dba8265c4708f4fe31f69c2535abde6203708e2b3201186"
+    },
+    {
+      "kind": "pdf",
+      "title": "Um olhar sobre as emoções",
+      "credit": "Claudia Oliveira e Ana Lúcia Borges",
+      "source": "https://educapes.capes.gov.br/handle/capes/870249",
+      "image": "/capas-materiais/pdf-9ff2594c3f39.webp",
+      "origin": "https://educapes.capes.gov.br/bitstream/capes/870249/2/Um%20olhar%20sobre%20as%20emo%C3%A7%C3%B5es.pdf",
+      "sha256": "8f6c6e0f31e9addf23332b16f50a78a60505329bce1674371467c94b4872abe8"
+    },
+    {
+      "kind": "pdf",
+      "title": "Turbine suas Emoções: um Guia Divertido para Desenvolver a Inteligência Emocional e Transformar a Vida",
+      "credit": "Giselle Alfena Schmidt e Marcos André Fernandes Sposito",
+      "source": "https://educapes.capes.gov.br/handle/capes/1131786",
+      "image": "/capas-materiais/pdf-33333a98b757.webp",
+      "origin": "https://educapes.capes.gov.br/bitstream/capes/1131786/2/Produto%20Educacional%20Giselle%20Alfena%20Schmidt.pdf",
+      "sha256": "64bcb4ceb0999c2738c039356e506c48705809ddef27c82715187eaf4126c299"
+    },
+    {
+      "kind": "pdf",
+      "title": "Fazer o que importa em tempos de stress: um guia ilustrado",
+      "credit": "Organização Mundial da Saúde · tradução de Bruno Carraça e Cátia Magalhães",
+      "source": "https://iris.who.int/bitstream/handle/10665/331901/9789240003910-por.pdf",
+      "image": "/capas-materiais/pdf-35c8365446b0.webp",
+      "origin": "https://www.saudemental.ufscar.br/pt-br/assets/arquivos/fazer-o-que-importa-em-tempos-de-estresse.pdf",
+      "sha256": "c8b537bb66289ca8ec7a88d7c1496c22a2359a4015425746e634dac5cc0bcf28"
+    },
+    {
+      "kind": "pdf",
+      "title": "Competências para a vida: trilhando caminhos de cidadania",
+      "credit": "UNICEF Brasil",
+      "source": "https://www.unicef.org/brazil/media/1476/file/Competencias_para_vida%E2%80%93trilhando_caminhos_de_cidadania%20.pdf",
+      "image": "/capas-materiais/pdf-3c5eb3a78a6f.webp",
+      "origin": "https://www.unicef.org/brazil/media/1476/file/Competencias_para_vida%E2%80%93trilhando_caminhos_de_cidadania%20.pdf",
+      "sha256": "bcbf5c5f5cc44d11c2c23226540ef821a6d146916e18b9b226487d3ccbecc22d"
+    },
+    {
+      "kind": "pdf",
+      "title": "Ansiedade nos estudos: caminhos possíveis",
+      "credit": "José Amilton de Morais e Waléria Batista da Silva Vaz Mendes",
+      "source": "https://educapes.capes.gov.br/handle/capes/1001399",
+      "image": "/capas-materiais/pdf-fa87c822bdd4.webp",
+      "origin": "https://educapes.capes.gov.br/bitstream/capes/1001399/2/ANSIEDADE%20NOS%20ESTUDOS%20-%20CAMINHOS%20POSSIVEIS.pdf",
+      "sha256": "cf437462138260b65fc389989c93f4dc30155cd5ed0f8b2b3da71ebaa71d4806"
+    },
+    {
+      "kind": "pdf",
+      "title": "Psychology 2e",
+      "credit": "Rose M. Spielman, William J. Jenkins e Marilyn D. Lovett",
+      "source": "https://openstax.org/details/books/psychology-2e",
+      "image": "/capas-materiais/pdf-989255976b7d.webp",
+      "origin": "https://assets.openstax.org/oscms-prodcms/media/documents/Psychology2e_WEB.pdf",
+      "sha256": "12dd47ea40035f54a352e67272c4dd6beb8beaf8ddc0a7cc2a6450416d79ed34"
+    },
+    {
+      "kind": "pdf",
+      "title": "Organizational Behavior",
+      "credit": "OpenStax / Rice University",
+      "source": "https://openstax.org/details/books/organizational-behavior",
+      "image": "/capas-materiais/pdf-e7851cc46f8f.webp",
+      "origin": "https://assets.openstax.org/oscms-prodcms/media/documents/organizational-behavior_-_WEB.pdf",
+      "sha256": "c651f2b779e58cc172649a2c574891022a768a267b95653062bd7eeaa90945d1"
+    },
+    {
+      "kind": "video",
+      "title": "The gift and power of emotional courage",
+      "credit": "Susan David · TED",
+      "source": "https://www.youtube.com/watch?v=NDQ1Mi5I4rg",
+      "image": "/capas-materiais/video-769878110a80.webp",
+      "origin": "https://img.youtube.com/vi/NDQ1Mi5I4rg/hqdefault.jpg",
+      "sha256": "df02f880ab5264ac8868a44bd1252636112acde493bc5816fc72f02dd9ad27ad"
+    },
+    {
+      "kind": "video",
+      "title": "You aren't at the mercy of your emotions — your brain creates them",
+      "credit": "Lisa Feldman Barrett · TED",
+      "source": "https://www.youtube.com/watch?v=0gks6ceq4eQ",
+      "image": "/capas-materiais/video-f91386d7fab5.webp",
+      "origin": "https://img.youtube.com/vi/0gks6ceq4eQ/hqdefault.jpg",
+      "sha256": "54cc49b8e4c4b7c8379c866dfeb7ca69646fcf3c0e0d90112b40653b6243b076"
+    },
+    {
+      "kind": "video",
+      "title": "Brené Brown sobre empatia",
+      "credit": "Vídeo de Brené Brown · referenciado em artigo da Escola Atemporal",
+      "source": "https://www.youtube.com/watch?v=1Evwgu369Jw",
+      "image": "/capas-materiais/video-e52964e668d5.webp",
+      "origin": "https://img.youtube.com/vi/1Evwgu369Jw/hqdefault.jpg",
+      "sha256": "5b25146e64937e8247779f00256004cc65717cb6bef06a58a62f183f3fa7a357"
+    },
+    {
+      "kind": "video",
+      "title": "Renata Marques: presença e autorregulação na liderança",
+      "credit": "Trecho citado no artigo A tecnologia que mais importa · Escola Atemporal",
+      "source": "https://www.youtube.com/watch?v=2s-VVbkhx9U",
+      "image": "/capas-materiais/video-5f91e7edad92.webp",
+      "origin": "https://img.youtube.com/vi/2s-VVbkhx9U/hqdefault.jpg",
+      "sha256": "6098dbcef5c261c0a5425b6955eb1c7a8f65561630d9f4243a848a64ca4f58d6"
+    },
+    {
+      "kind": "video",
+      "title": "Why we all need to practice emotional first aid",
+      "credit": "Guy Winch · TEDxLinnaeusUniversity",
+      "source": "https://www.ted.com/talks/guy_winch_why_we_all_need_to_practice_emotional_first_aid",
+      "image": "/capas-materiais/video-0f3e33d9f810.webp",
+      "origin": "https://pi.tedcdn.com/r/pe.tedcdn.com/images/ted/b33233cca0742b55981bdc8a9b7c8f17eb919268_2880x1620.jpg?op=%5E&c=560%2C315&gravity=t&u%5Br%5D=2&u%5Bs%5D=0.5&u%5Ba%5D=0.8&u%5Bt%5D=0.03&quality=80&w=560&h=315",
+      "sha256": "03fa5116f887fb76056b9c8eb59d96fabb60f8ae582182144e1c86cf2b87d99f"
+    },
+    {
+      "kind": "video",
+      "title": "The power of vulnerability",
+      "credit": "Brené Brown · TEDxHouston",
+      "source": "https://www.ted.com/talks/brene_brown_the_power_of_vulnerability",
+      "image": "/capas-materiais/video-f5ba44b01f1a.webp",
+      "origin": "https://pi.tedcdn.com/r/talkstar-photos.s3.amazonaws.com/uploads/9595cdc1-fd8e-4aa1-863a-2c6641ae3cbb/BreneBrown_2010X-embed.jpg?op=%5E&c=560%2C315&gravity=t&u%5Br%5D=2&u%5Bs%5D=0.5&u%5Ba%5D=0.8&u%5Bt%5D=0.03&quality=80&w=560&h=315",
+      "sha256": "5dfa54d0001d83b30725cb9fdd22bbafef1b53751d841e25a3259f6c3d1bdaf7"
+    },
+    {
+      "kind": "video",
+      "title": "All it takes is 10 mindful minutes",
+      "credit": "Andy Puddicombe · TEDSalon London",
+      "source": "https://www.ted.com/talks/andy_puddicombe_all_it_takes_is_10_mindful_minutes",
+      "image": "/capas-materiais/video-546333073ab8.webp",
+      "origin": "https://pi.tedcdn.com/r/talkstar-photos.s3.amazonaws.com/uploads/fc646047-513d-40cd-b610-b70f9e582a02/AndyPuddicombe_2012S-embed.jpg?op=%5E&c=560%2C315&gravity=t&u%5Br%5D=2&u%5Bs%5D=0.5&u%5Ba%5D=0.8&u%5Bt%5D=0.03&quality=80&w=560&h=315",
+      "sha256": "b00e763f021698b67cff1a2ffd46613a156fa918670537c83b8315153c9ddbeb"
+    }
+  ],
+  "03": [
+    {
+      "kind": "pdf",
+      "title": "Autoconhecimento e Motivação — apostila de minicurso",
+      "source": "https://repositorio.enap.gov.br/jspui/bitstream/1/7659/1/Apostila%20Autoconhecimento%20e%20Motiva%C3%A7%C3%A3o.pdf",
+      "credit": "Escola Nacional de Administração Pública",
+      "origin": "https://repositorio.enap.gov.br/server/api/core/bitstreams/635b766d-52f8-49bb-bd32-149bf9b802d4/content",
+      "image": "/capas-materiais/pdf-34b2b0abf570.webp",
+      "sha256": "fae3b018463a0739bdaedcae791940c7ebfca3efd29f68907750b531969fa82e"
+    },
+    {
+      "kind": "pdf",
+      "title": "Orientações pedagógicas para os estudos e a aprendizagem",
+      "credit": "Instituto Federal do Pará · Mariane (autoria indicada no registro)",
+      "source": "https://educapes.capes.gov.br/handle/capes/870555",
+      "image": "/capas-materiais/pdf-792d55ce39f5.webp",
+      "origin": "https://educapes.capes.gov.br/bitstream/capes/870555/2/Orienta%C3%A7%C3%B5es%20Pedag%C3%B3gicas%20-%20IFPA.pdf",
+      "sha256": "7c95bc79df41d1dfa325d2d8791b18e952961f815c5f69702048e91caae064f2"
+    },
+    {
+      "kind": "pdf",
+      "title": "Autorregulação da aprendizagem: conversas para aprender mais e melhor na Educação Profissional e Tecnológica",
+      "credit": "Christiane Guimarães de Aquino",
+      "source": "https://educapes.capes.gov.br/handle/capes/1130844",
+      "image": "/capas-materiais/pdf-4287a6b5e68c.webp",
+      "origin": "https://educapes.capes.gov.br/bitstream/capes/1130844/2/PRODUTO%20EDUCACIONAL%20CHRISTIANE.pdf",
+      "sha256": "0f0040d23dabcf5f9905ecc8f64dbfaf2b795c0c17f1eed7690c96e35aa5ba81"
+    },
+    {
+      "kind": "pdf",
+      "title": "Sequência didática para a promoção da autorregulação da aprendizagem",
+      "credit": "Lucas Maciaseki Silva e Andréia Modrzejewski Zucolotto",
+      "source": "https://educapes.capes.gov.br/handle/capes/921632",
+      "image": "/capas-materiais/pdf-e9e6759351fb.webp",
+      "origin": "https://educapes.capes.gov.br/bitstream/capes/921632/2/1234567891930.pdf",
+      "sha256": "590d2f3e1465793b446b2a34ade0863ba24424b37cd4983d2e85ab87da3a3463"
+    },
+    {
+      "kind": "pdf",
+      "title": "Conversas Autorregulatórias sobre o ensinar e o aprender na Educação Profissional e Tecnológica",
+      "credit": "Tânia Midian Freitas de Souza e Ana Cláudia Ribeiro de Souza",
+      "source": "https://educapes.capes.gov.br/handle/capes/569185",
+      "image": "/capas-materiais/pdf-8ca7d1289d47.webp",
+      "origin": "https://educapes.capes.gov.br/bitstream/capes/569185/2/PE-Conversas%20Autorregulat%C3%B3rias%20sobre%20o%20ensinar%20e%20o%20aprender%20na%20EPT.pdf",
+      "sha256": "dce064e714cff130ac31c28a53fd5ec4e001482742021c80973ce4237c678528"
+    },
+    {
+      "kind": "pdf",
+      "title": "Manual Sobre Autocuidado",
+      "credit": "Maria Beatriz Duarte, Mylene Barbosa, Almira Alves dos Santos e Lucia Regina Arana Leite",
+      "source": "https://educapes.capes.gov.br/handle/capes/568907",
+      "image": "/capas-materiais/pdf-1a9bd657e538.webp",
+      "origin": "https://educapes.capes.gov.br/bitstream/capes/568907/2/Manual%20Sobre%20Autocuidado.pdf",
+      "sha256": "242b5013ed01b4ad988a9534fbee838313d28365748fc32b4f7674f25ed72c62"
+    },
+    {
+      "kind": "pdf",
+      "title": "Psychology 2e",
+      "credit": "Rose M. Spielman, William J. Jenkins e Marilyn D. Lovett",
+      "source": "https://openstax.org/details/books/psychology-2e",
+      "image": "/capas-materiais/pdf-989255976b7d.webp",
+      "origin": "https://assets.openstax.org/oscms-prodcms/media/documents/Psychology2e_WEB.pdf",
+      "sha256": "12dd47ea40035f54a352e67272c4dd6beb8beaf8ddc0a7cc2a6450416d79ed34"
+    },
+    {
+      "kind": "pdf",
+      "title": "Organizational Behavior",
+      "credit": "OpenStax / Rice University",
+      "source": "https://openstax.org/details/books/organizational-behavior",
+      "image": "/capas-materiais/pdf-e7851cc46f8f.webp",
+      "origin": "https://assets.openstax.org/oscms-prodcms/media/documents/organizational-behavior_-_WEB.pdf",
+      "sha256": "c651f2b779e58cc172649a2c574891022a768a267b95653062bd7eeaa90945d1"
+    },
+    {
+      "kind": "video",
+      "title": "A Simple Way to Break a Bad Habit",
+      "credit": "Judson Brewer · TED",
+      "source": "https://www.youtube.com/watch?v=-moW9jvvMr4",
+      "image": "/capas-materiais/video-231fe860a50a.webp",
+      "origin": "https://img.youtube.com/vi/-moW9jvvMr4/hqdefault.jpg",
+      "sha256": "11b6352530cce39b2fc106c0288b62880878b4cdfa1ebe4f4f12e0c615db30c1"
+    },
+    {
+      "kind": "video",
+      "title": "The Power of Believing That You Can Improve",
+      "credit": "Carol Dweck · TED",
+      "source": "https://www.youtube.com/watch?v=_X0mgOOSpLU",
+      "image": "/capas-materiais/video-e41e1e74be8f.webp",
+      "origin": "https://img.youtube.com/vi/_X0mgOOSpLU/hqdefault.jpg",
+      "sha256": "b3b23612f8cd46ca0ec80de88b3a0fba62e47031f5a017fcda1985472817cd22"
+    },
+    {
+      "kind": "video",
+      "title": "Habit Formation from a Physiological Point of View",
+      "credit": "It's Okay To Be Smart · vídeo indicado em guia acadêmico OpenStax",
+      "source": "https://www.youtube.com/watch?v=vN1aRN5bQQ0",
+      "image": "/capas-materiais/video-5a414b456bc1.webp",
+      "origin": "https://img.youtube.com/vi/vN1aRN5bQQ0/hqdefault.jpg",
+      "sha256": "191d3d78f2df1b6ef196a2007e5c15202a51298f9bc0bd9a3ec01b2169bf0c6b"
+    },
+    {
+      "kind": "video",
+      "title": "Try something new for 30 days",
+      "credit": "Matt Cutts · TED2011",
+      "source": "https://www.ted.com/talks/matt_cutts_try_something_new_for_30_days",
+      "image": "/capas-materiais/video-4891519ff068.webp",
+      "origin": "https://pi.tedcdn.com/r/talkstar-photos.s3.amazonaws.com/uploads/424e6719-7627-40bc-ae35-1ed70a66ed2a/MattCutts_2011U-embed.jpg?op=%5E&c=560%2C315&gravity=t&u%5Br%5D=2&u%5Bs%5D=0.5&u%5Ba%5D=0.8&u%5Bt%5D=0.03&quality=80&w=560&h=315",
+      "sha256": "e147c3e20447a3eb63ca575aebb9bd1565a5a5845313048969fe7b52bdd1e41c"
+    },
+    {
+      "kind": "video",
+      "title": "How to gain control of your free time",
+      "credit": "Laura Vanderkam · TEDWomen 2016",
+      "source": "https://www.ted.com/talks/laura_vanderkam_how_to_gain_control_of_your_free_time",
+      "image": "/capas-materiais/video-a13c85a53364.webp",
+      "origin": "https://pi.tedcdn.com/r/talkstar-photos.s3.amazonaws.com/uploads/90c69f27-5216-46fa-a1ae-42e3c4243ddd/LauraVanderkam_2016W-embed.jpg?op=%5E&c=560%2C315&gravity=t&u%5Br%5D=2&u%5Bs%5D=0.5&u%5Ba%5D=0.8&u%5Bt%5D=0.03&quality=80&w=560&h=315",
+      "sha256": "126d488cd42205d5aeed2e622cc37037cab2cdf9d9a9b05a82ed2f63fed77f1f"
+    },
+    {
+      "kind": "video",
+      "title": "The puzzle of motivation",
+      "credit": "Daniel H. Pink · TEDGlobal 2009",
+      "source": "https://www.ted.com/talks/dan_pink_the_puzzle_of_motivation",
+      "image": "/capas-materiais/video-2d212c69788d.webp",
+      "origin": "https://pi.tedcdn.com/r/pe.tedcdn.com/images/ted/110884_800x600.jpg?op=%5E&c=560%2C315&gravity=t&u%5Br%5D=2&u%5Bs%5D=0.5&u%5Ba%5D=0.8&u%5Bt%5D=0.03&quality=80&w=560&h=315",
+      "sha256": "27b16dc4b9697459a1545e559ae07cd9e29a5834452e9b6b7e4920101b08ca7b"
+    }
+  ],
+  "04": [
+    {
+      "kind": "pdf",
+      "title": "Small Group Communication: Forming and Sustaining Teams",
+      "credit": "Jasmine R. Linabary",
+      "source": "https://pressbooks.pub/smallgroup/",
+      "image": "/capas-materiais/pdf-21a091fc7cc3.webp",
+      "origin": "https://pressbooks.pub/app/uploads/sites/1529/2022/08/Small-Group-Book-Cover.jpg",
+      "sha256": "0b9b0855f8cdc1e8b4f5f6a82cbe972d01fa3ce14f7e4bdee8cda8cf4c4fb026"
+    },
+    {
+      "kind": "pdf",
+      "title": "Communication in Practice",
+      "source": "https://open.lib.umn.edu/commpractice/",
+      "credit": "Jeremy Rose",
+      "origin": "https://open.lib.umn.edu/app/uploads/sites/311/2025/01/1.png",
+      "image": "/capas-materiais/pdf-24932323abf3.webp",
+      "sha256": "0f41f219c123f5974e7fd50b460ba70b23bc483258ba91a2e9bae4c570be189f"
+    },
+    {
+      "kind": "pdf",
+      "title": "Os Sete Desafios da Comunicação Cooperativa",
+      "credit": "Dennis Rivers",
+      "source": "https://communication-skills.net/download-workbook/",
+      "image": "/capas-materiais/pdf-bef829ab48e1.webp",
+      "origin": "https://communication-skills.net/pdf/os-sete-desafios.pdf",
+      "sha256": "29e723e2d64c8c76ce826ea2ace2ad13bbe31bc3490b66b207895ae302f51148"
+    },
+    {
+      "kind": "pdf",
+      "title": "Becoming a Change Facilitator",
+      "source": "https://open.lib.umn.edu/orgdev/",
+      "credit": "Ana Carolina Rodriguez e Taylor Cavallo",
+      "origin": "https://open.lib.umn.edu/app/uploads/sites/315/2025/03/5.png",
+      "image": "/capas-materiais/pdf-72434c40cf5a.webp",
+      "sha256": "3a2fc9da4bd63618b18f0878510e5401cb90d9b8a8db9e860499d055187365f7"
+    },
+    {
+      "kind": "video",
+      "title": "10 ways to have a better conversation",
+      "credit": "Celeste Headlee · TED",
+      "source": "https://www.youtube.com/watch?v=R1vskiVDwl4",
+      "image": "/capas-materiais/video-8be642340e78.webp",
+      "origin": "https://img.youtube.com/vi/R1vskiVDwl4/hqdefault.jpg",
+      "sha256": "af33512a13f481c66250076e05d373129ac41e52dbaa6c1a6113a0d4e2d0b98e"
+    },
+    {
+      "kind": "video",
+      "title": "Building a psychologically safe workplace",
+      "credit": "Amy Edmondson · TEDxHGSE",
+      "source": "https://www.youtube.com/watch?v=LhoLuui9gX8",
+      "image": "/capas-materiais/video-47be7a8cb964.webp",
+      "origin": "https://img.youtube.com/vi/LhoLuui9gX8/hqdefault.jpg",
+      "sha256": "17c3403c4c726781044693b8ad112f4876da832bd15b82b65689da5a99144ea6"
+    },
+    {
+      "kind": "video",
+      "title": "Dare to disagree",
+      "credit": "Margaret Heffernan · TED",
+      "source": "https://www.ted.com/talks/margaret_heffernan_dare_to_disagree",
+      "image": "/capas-materiais/video-fdf041db12df.webp",
+      "origin": "https://pi.tedcdn.com/r/talkstar-photos.s3.amazonaws.com/uploads/b08b58c6-0d4c-4909-96c1-1f6bddf53087/MargaretHeffernan_2012G-embed.jpg?op=%5E&c=560%2C315&gravity=t&u%5Br%5D=2&u%5Bs%5D=0.5&u%5Ba%5D=0.8&u%5Bt%5D=0.03&quality=80&w=560&h=315",
+      "sha256": "e92a0361b0b589267911eabcde7bb6d6942c45f9ae77d06d64b8e33239d192b8"
+    },
+    {
+      "kind": "video",
+      "title": "How to build (and rebuild) trust",
+      "credit": "Frances Frei · TED2018",
+      "source": "https://www.ted.com/talks/frances_frei_how_to_build_and_rebuild_trust",
+      "image": "/capas-materiais/video-e9ce6cdba432.webp",
+      "origin": "https://pi.tedcdn.com/r/talkstar-photos.s3.amazonaws.com/uploads/611ad8b7-2d90-4b39-9bf9-cbd59d5d26d4/FrancesFrei_2018-embed.jpg?op=%5E&c=560%2C315&gravity=t&u%5Br%5D=2&u%5Bs%5D=0.5&u%5Ba%5D=0.8&u%5Bt%5D=0.03&quality=80&w=560&h=315",
+      "sha256": "29f0072cff0b46adc639fcca5320c400d6bbba04363187a5965c06d1851e8720"
+    },
+    {
+      "kind": "video",
+      "title": "How to turn a group of strangers into a team",
+      "credit": "Amy C. Edmondson · TED Salon",
+      "source": "https://www.ted.com/talks/amy_edmondson_how_to_turn_a_group_of_strangers_into_a_team",
+      "image": "/capas-materiais/video-4ac3eb55ac12.webp",
+      "origin": "https://pi.tedcdn.com/r/talkstar-photos.s3.amazonaws.com/uploads/58997892-ff1f-4993-b47a-d6ef5c703047/AmyEdmondson_2017S-embed.jpg?op=%5E&c=560%2C315&gravity=t&u%5Br%5D=2&u%5Bs%5D=0.5&u%5Ba%5D=0.8&u%5Bt%5D=0.03&quality=80&w=560&h=315",
+      "sha256": "64014ce560ba916c6e6c4475dd9ab74d47ff1a5eb38ba361a52e7a0a04ebe4d1"
+    },
+    {
+      "kind": "video",
+      "title": "How to speak so that people want to listen",
+      "credit": "Julian Treasure · TEDGlobal 2013",
+      "source": "https://www.ted.com/talks/julian_treasure_how_to_speak_so_that_people_want_to_listen",
+      "image": "/capas-materiais/video-517c5dd453a5.webp",
+      "origin": "https://pi.tedcdn.com/r/talkstar-photos.s3.amazonaws.com/uploads/46964e3c-1231-42b7-9288-671ff9fdde2e/JulianTreasure_2013U-embed.jpg?op=%5E&c=560%2C315&gravity=t&u%5Br%5D=2&u%5Bs%5D=0.5&u%5Ba%5D=0.8&u%5Bt%5D=0.03&quality=80&w=560&h=315",
+      "sha256": "db4a2b0dbd0ed3750ec4ae90d46590050f8fc8244cbb52f1a13768b656e28dec"
+    }
+  ],
+  "05": [
+    {
+      "kind": "pdf",
+      "title": "The Enactment of Strategic Leadership",
+      "source": "https://link.springer.com/book/10.1007/978-3-031-03799-3",
+      "credit": "Darko Tipurić · Springer, 2022",
+      "origin": "https://media.springernature.com/w316/springer-static/cover/book/978-3-031-03799-3.jpg",
+      "image": "/capas-materiais/pdf-ddc7f1b95d4d.webp",
+      "sha256": "edb31254d11f7d70bef80d9b33d8cb353b148c9a3d4b1ffa1152c4d5b9df2a6b"
+    },
+    {
+      "kind": "pdf",
+      "title": "The Anatomy of Ethical Leadership",
+      "source": "https://www.aupress.ca/books/120184-the-anatomy-of-ethical-leadership/",
+      "credit": "Lyse Langlois · Athabasca University Press, 2011",
+      "origin": "https://www.aupress.ca/app/uploads/120184_The-Anatomy-of-Ethical-Leadership-cover-367x600.jpg",
+      "image": "/capas-materiais/pdf-b09d5069b4d2.webp",
+      "sha256": "1ceea1c932f513ea9af6c072d0e5bc115728113c406cd7f1b946bed2c58ece0a"
+    },
+    {
+      "kind": "pdf",
+      "title": "Organizational Dialectics",
+      "credit": "Stewart R. Clegg e Miguel Pina e Cunha · 2017",
+      "source": "https://opus.lib.uts.edu.au/handle/10453/127762",
+      "image": "/capas-materiais/pdf-632818e62d65.webp",
+      "origin": "https://opus.lib.uts.edu.au/bitstream/10453/127762/4/DIALECTICS_Final%20RRR.pdf",
+      "sha256": "114df7359e1f1b055a8e66cbc6463ad75865645ea2d2424ad0e26e24c7a8279e"
+    },
+    {
+      "kind": "pdf",
+      "title": "Destructive Leadership Paradoxes",
+      "credit": "Miguel Pina e Cunha e colaboradores · 2024",
+      "source": "https://repositorio.ucp.pt/entities/publication/dbe98968-2ed1-44f9-a618-f1b48cb9263b",
+      "image": "/capas-materiais/pdf-b10288e50410.webp",
+      "origin": "https://repositorio.ucp.pt/server/api/core/bitstreams/7a8c3f46-bd43-40dc-841e-97d2fd6f63e1/content",
+      "sha256": "82d78a0e86dbb5488abb44eae88a230c4b9a148a0d1623880de659ff7eb06d38"
+    },
+    {
+      "kind": "video",
+      "title": "How great leaders take on uncertainty",
+      "credit": "Anjali Sud e Stephanie Mehta · TEDWomen Presents",
+      "source": "https://www.ted.com/talks/anjali_sud_and_stephanie_mehta_how_great_leaders_take_on_uncertainty",
+      "image": "/capas-materiais/video-5ec604892269.webp",
+      "origin": "https://pi.tedcdn.com/r/talkstar-photos.s3.amazonaws.com/uploads/2ec6ea96-b167-4ea9-846f-e811dc871e29/AnjaliSud_StephanieMehta_2022W-embed.jpg?op=%5E&c=560%2C315&gravity=t&u%5Br%5D=2&u%5Bs%5D=0.5&u%5Ba%5D=0.8&u%5Bt%5D=0.03&quality=80&w=560&h=315",
+      "sha256": "deea17704df83a1af4be7ea8e150022d239d94ba462efab92fab76c281ed8dd9"
+    },
+    {
+      "kind": "video",
+      "title": "How to make big decisions in challenging circumstances",
+      "credit": "Jonathan Reimer · TEDxVictoria",
+      "source": "https://www.ted.com/talks/jonathan_reimer_how_to_make_big_decisions_in_challenging_circumstances",
+      "image": "/capas-materiais/video-887ad70d0ea5.webp",
+      "origin": "https://pi.tedcdn.com/r/talkstar-assets.s3.amazonaws.com/production/talks/talk_142396/990419e1-6015-42c8-9dea-7bdc28526863/JonathanReimer_2024X-embed.jpg?op=%5E&c=560%2C315&gravity=t&u%5Br%5D=2&u%5Bs%5D=0.5&u%5Ba%5D=0.8&u%5Bt%5D=0.03&quality=80&w=560&h=315",
+      "sha256": "3f48ce79fc061aace28651352ff4bad1cb744f056abc3656416ae3185d10286c"
+    },
+    {
+      "kind": "video",
+      "title": "The key to navigating change with confidence",
+      "credit": "Kristy Ellmer · TED@BCG",
+      "source": "https://www.ted.com/talks/kristy_ellmer_the_key_to_navigating_change_with_confidence",
+      "image": "/capas-materiais/video-f1c63800fdf8.webp",
+      "origin": "https://pi.tedcdn.com/r/talkstar-assets.s3.amazonaws.com/production/talks/talk_145675/2562d8d1-036a-476f-87b9-7c4c95876cab/KristyEllmer_2024S-embed.jpg?op=%5E&c=560%2C315&gravity=t&u%5Br%5D=2&u%5Bs%5D=0.5&u%5Ba%5D=0.8&u%5Bt%5D=0.03&quality=80&w=560&h=315",
+      "sha256": "56ca46b66f4fd0d8952c7d8e8186fc8602698ef2830a77de968aa6612878f6c1"
+    },
+    {
+      "kind": "video",
+      "title": "How to lead with radical candor",
+      "credit": "Kim Scott · TEDxPortland",
+      "source": "https://www.ted.com/talks/kim_scott_how_to_lead_with_radical_candor",
+      "image": "/capas-materiais/video-74b0359bf906.webp",
+      "origin": "https://pi.tedcdn.com/r/talkstar-photos.s3.amazonaws.com/uploads/f50cbd6d-8867-48fb-9a29-04aa661b8e2f/KimScott_2023X-embed.jpg?op=%5E&c=560%2C315&gravity=t&u%5Br%5D=2&u%5Bs%5D=0.5&u%5Ba%5D=0.8&u%5Bt%5D=0.03&quality=80&w=560&h=315",
+      "sha256": "a66a2d0e9485bac66fda1e413a378871b4cc0cdd57789a016f50f43f72d44498"
+    },
+    {
+      "kind": "video",
+      "title": "How to manage for collective creativity",
+      "credit": "Linda Hill · TEDxCambridge",
+      "source": "https://www.ted.com/talks/linda_hill_how_to_manage_for_collective_creativity",
+      "image": "/capas-materiais/video-699fd5d666d3.webp",
+      "origin": "https://pi.tedcdn.com/r/pe.tedcdn.com/images/ted/4c7f887bb77d695e37bd0b619601058918de7060_2880x1620.jpg?op=%5E&c=560%2C315&gravity=t&u%5Br%5D=2&u%5Bs%5D=0.5&u%5Ba%5D=0.8&u%5Bt%5D=0.03&quality=80&w=560&h=315",
+      "sha256": "17c842679254fc8627461fc05c6091507d1b3e86f2515e07a56345b6be762deb"
+    },
+    {
+      "kind": "video",
+      "title": "How to lead in a crisis",
+      "credit": "Amy C. Edmondson · The Way We Work",
+      "source": "https://www.ted.com/talks/amy_c_edmondson_how_to_lead_in_a_crisis",
+      "image": "/capas-materiais/video-47ffc487ec9d.webp",
+      "origin": "https://pi.tedcdn.com/r/talkstar-photos.s3.amazonaws.com/uploads/2771ea27-242e-42fd-a708-8181ddca31f9/AmyEdmondson_2020V-embed.jpg?op=%5E&c=560%2C315&gravity=t&u%5Br%5D=2&u%5Bs%5D=0.5&u%5Ba%5D=0.8&u%5Bt%5D=0.03&quality=80&w=560&h=315",
+      "sha256": "644575cf28a4a85e32ed84ce066218ce5606c97ed7db06cf6c417eae21b8b7a4"
+    }
+  ],
+  "06": [
+    {
+      "kind": "pdf",
+      "title": "A Guide to Sustainable Corporate Responsibility: From Theory to Action",
+      "source": "https://link.springer.com/book/10.1007/978-3-030-88203-7",
+      "credit": "Caroline D. Ditlev-Simonsen · Springer Nature · 2022",
+      "origin": "https://media.springernature.com/w316/springer-static/cover/book/978-3-030-88203-7.jpg",
+      "image": "/capas-materiais/pdf-5b541f024936.webp",
+      "sha256": "66110d11cb4037cbbf6d376dac8dd3ae7dac632e946e5e3d19150581e6189ca1"
+    },
+    {
+      "kind": "pdf",
+      "title": "Organizing for Sustainability: A Guide to Developing New Business Models",
+      "source": "https://link.springer.com/book/10.1007/978-3-030-78157-6",
+      "credit": "Jan Jonker e Niels Faber · Springer Nature · 2021",
+      "origin": "https://media.springernature.com/w316/springer-static/cover/book/978-3-030-78157-6.jpg",
+      "image": "/capas-materiais/pdf-89b071c62d92.webp",
+      "sha256": "a20cb066b7170b5b76450a5fb6b202399b364bf7e32f718d2b5217dd251e24dc"
+    },
+    {
+      "kind": "pdf",
+      "title": "Business Ethics",
+      "credit": "OpenStax / Rice University",
+      "source": "https://openstax.org/details/books/business-ethics",
+      "image": "/capas-materiais/pdf-8b7f151627fc.webp",
+      "origin": "https://assets.openstax.org/oscms-prodcms/media/documents/business-ethics_-_WEB.pdf",
+      "sha256": "62f3f7dfca02a1bd91001091264b4a2ca41d34735799ec44e318d63da4a6f46f"
+    },
+    {
+      "kind": "pdf",
+      "title": "Principles of Management",
+      "credit": "David S. Bright e colaboradores · OpenStax · 2019",
+      "source": "https://openstax.org/details/books/principles-management",
+      "image": "/capas-materiais/pdf-f803cd8fc68c.webp",
+      "origin": "https://d3bxy9euw4e147.cloudfront.net/oscms-prodcms/media/documents/PrinciplesofManagement-OP.pdf",
+      "sha256": "b3b2cd1eeffeab26c983ddab46601e7be99efea7fea49d52ad116ad70a35904d"
+    },
+    {
+      "kind": "video",
+      "title": "Why the secret to success is setting the right goals",
+      "credit": "John Doerr · TED2018",
+      "source": "https://www.ted.com/talks/john_doerr_why_the_secret_to_success_is_setting_the_right_goals",
+      "image": "/capas-materiais/video-eb57d5d74d89.webp",
+      "origin": "https://pi.tedcdn.com/r/talkstar-photos.s3.amazonaws.com/uploads/91fb476b-57fa-446f-93f2-8d879b4dc727/JohnDoerr_2018-embed.jpg?op=%5E&c=560%2C315&gravity=t&u%5Br%5D=2&u%5Bs%5D=0.5&u%5Ba%5D=0.8&u%5Bt%5D=0.03&quality=80&w=560&h=315",
+      "sha256": "f6e82021d030fb634cf07869e1ff3dae4d5cb75bd5ae1a48932a32d89547e420"
+    },
+    {
+      "kind": "video",
+      "title": "What makes a good life? Lessons from the longest study on happiness",
+      "credit": "Robert Waldinger · TEDxBeaconStreet",
+      "source": "https://www.ted.com/talks/robert_waldinger_what_makes_a_good_life_lessons_from_the_longest_study_on_happiness",
+      "image": "/capas-materiais/video-d2ec9eb2135a.webp",
+      "origin": "https://pi.tedcdn.com/r/talkstar-photos.s3.amazonaws.com/uploads/1dc3550a-4ff0-44cf-9be6-2aa6ef9c43dd/RobertWaldinger_2015X-embed.jpg?op=%5E&c=560%2C315&gravity=t&u%5Br%5D=2&u%5Bs%5D=0.5&u%5Ba%5D=0.8&u%5Bt%5D=0.03&quality=80&w=560&h=315",
+      "sha256": "6528f085b282a490be5a041414ac980cbccc49972ce742c847bcd2d49a69e900"
+    },
+    {
+      "kind": "video",
+      "title": "The way we think about charity is dead wrong",
+      "credit": "Dan Pallotta · TED2013",
+      "source": "https://www.ted.com/talks/dan_pallotta_the_way_we_think_about_charity_is_dead_wrong",
+      "image": "/capas-materiais/video-11a004b9f125.webp",
+      "origin": "https://pi.tedcdn.com/r/pe.tedcdn.com/images/ted/d5577fdfa6524f0b91a00fd8d9df84810fb5a10c_1600x1200.jpg?op=%5E&c=560%2C315&gravity=t&u%5Br%5D=2&u%5Bs%5D=0.5&u%5Ba%5D=0.8&u%5Bt%5D=0.03&quality=80&w=560&h=315",
+      "sha256": "5208f6b31403a661ded117f5d01052ab5fb839945806baaa3d1877ed186d0e8d"
+    },
+    {
+      "kind": "video",
+      "title": "The business logic of sustainability",
+      "credit": "Ray Anderson · TED2009",
+      "source": "https://www.ted.com/talks/ray_anderson_the_business_logic_of_sustainability",
+      "image": "/capas-materiais/video-cf89583a1de7.webp",
+      "origin": "https://pi.tedcdn.com/r/pe.tedcdn.com/images/ted/89288_800x600.jpg?op=%5E&c=560%2C315&gravity=t&u%5Br%5D=2&u%5Bs%5D=0.5&u%5Ba%5D=0.8&u%5Bt%5D=0.03&quality=80&w=560&h=315",
+      "sha256": "8d97c7a6bc1d5c3e971397077306f5c44a7ef3aeb3af0fa27080713154dc7dff"
+    },
+    {
+      "kind": "video",
+      "title": "A healthy economy should be designed to thrive, not grow",
+      "credit": "Kate Raworth · TED2018",
+      "source": "https://www.ted.com/talks/kate_raworth_a_healthy_economy_should_be_designed_to_thrive_not_grow",
+      "image": "/capas-materiais/video-b081a6f4bd5b.webp",
+      "origin": "https://pi.tedcdn.com/r/talkstar-photos.s3.amazonaws.com/uploads/ba7d2b7a-20a1-401d-8d8b-bc0b5b8c8f59/KateRaworth_2018-embed.jpg?op=%5E&c=560%2C315&gravity=t&u%5Br%5D=2&u%5Bs%5D=0.5&u%5Ba%5D=0.8&u%5Bt%5D=0.03&quality=80&w=560&h=315",
+      "sha256": "f6c21b836dca7c1abd18f3040fbbbc59e1e270a2938d52a9d28e637385142d31"
+    },
+    {
+      "kind": "video",
+      "title": "What makes us feel good about our work?",
+      "credit": "Dan Ariely · TEDxRiodelaPlata",
+      "source": "https://www.ted.com/talks/dan_ariely_what_makes_us_feel_good_about_our_work",
+      "image": "/capas-materiais/video-7bfefb00ef06.webp",
+      "origin": "https://pi.tedcdn.com/r/pe.tedcdn.com/images/ted/e15921c40cf97c7ced77eedd51eb9eaa75d29980_1600x1200.jpg?op=%5E&c=560%2C315&gravity=t&u%5Br%5D=2&u%5Bs%5D=0.5&u%5Ba%5D=0.8&u%5Bt%5D=0.03&quality=80&w=560&h=315",
+      "sha256": "33cab367a173847c3384137db4d0acf3c94ff92eff290ecd8df46dd927963575"
+    }
+  ],
+  "07": [
+    {
+      "kind": "pdf",
+      "title": "Inteligência artificial e pensamento crítico",
+      "credit": "Alexandre Le Voci Sayad",
+      "source": "https://www.palavraaberta.org.br/noticias/livro-discute-a-relacao-entre-inteligencia-artificial-e-pensamento-critico",
+      "image": "/capas-materiais/pdf-2158937fd0d7.webp",
+      "origin": "https://www.palavraaberta.org.br/docs/01-Palavra-Aberta-A-inteligencia-artificial-DIGITAL.pdf",
+      "sha256": "22d06bdad41339d3a1e1fa799528da5c64531a451cac9975a572fd443a4b9df9"
+    },
+    {
+      "kind": "pdf",
+      "title": "Letramento em inteligência artificial",
+      "credit": "Escola Atemporal · Guia pedagógico",
+      "image": "/capas-materiais/guia-07.webp",
+      "origin": "Acervo pedagógico da Escola Atemporal. Cabeçalho da página 1 do guia Letramento em inteligência artificial.",
+      "source": "Guia pedagógico da Escola Atemporal · Letramento em inteligência artificial",
+      "sha256": "792693ff6ceb75035bea9dbcf6d08814100f5a931868c52246bcfda3e568084f"
+    },
+    {
+      "kind": "pdf",
+      "title": "Marco referencial de competências em IA para professores",
+      "credit": "Fengchun Miao e Mutlu Cukurova",
+      "source": "https://www.unesco.org/pt/articles/marco-referencial-de-competencias-em-ia-para-professores",
+      "image": "/capas-materiais/pdf-21c782a51eb5.webp",
+      "origin": "https://portalarcha.com.br/wp-content/uploads/2025/07/1751648203961.pdf",
+      "sha256": "d2f8b0e1b022e6f48a027c591660b271f727cc64e25653c26657e73a878ccf89"
+    },
+    {
+      "kind": "video",
+      "title": "Introdução à inteligência artificial",
+      "credit": "ACT Unicamp · Aula 1",
+      "source": "https://www.youtube.com/watch?v=Ev54yqLy-tY",
+      "image": "/capas-materiais/video-16f395bde713.webp",
+      "origin": "https://img.youtube.com/vi/Ev54yqLy-tY/hqdefault.jpg",
+      "sha256": "29c76a236666e8aaf6dc4653412dac266df8609b464e0b8af694862fdcd0475e"
+    },
+    {
+      "kind": "video",
+      "title": "Revisão de resumos",
+      "credit": "ACT Unicamp · Aula 4",
+      "source": "https://www.youtube.com/watch?v=TA9Ade_oLVg",
+      "image": "/capas-materiais/video-6465cf01b8c9.webp",
+      "origin": "https://img.youtube.com/vi/TA9Ade_oLVg/hqdefault.jpg",
+      "sha256": "7766c683c98647c09e9e4d9fa625c90846ae8143e8d11afbf62eb36c6a686269"
+    },
+    {
+      "kind": "video",
+      "title": "IA no RH com Fernando Sollak",
+      "credit": "Liderança Atemporal · Escola Atemporal",
+      "source": "https://www.youtube.com/watch?v=0pEQEYZbe_U",
+      "image": "/capas-materiais/video-5114609abd09.webp",
+      "origin": "https://img.youtube.com/vi/0pEQEYZbe_U/hqdefault.jpg",
+      "sha256": "aac648dada984533916b1ceb89def43d760bd0646c9a398b66bc17ae779f747f"
+    },
+    {
+      "kind": "video",
+      "title": "How I’m fighting bias in algorithms",
+      "credit": "Joy Buolamwini · TED",
+      "source": "https://www.ted.com/talks/joy_buolamwini_how_i_m_fighting_bias_in_algorithms?view=transcript",
+      "image": "/capas-materiais/video-335b1a482047.webp",
+      "origin": "https://img.youtube.com/vi/UG_X_7g63rY/hqdefault.jpg",
+      "sha256": "ab2eb927a2a296ae059be92e695f410da5a1959dd24afb15a5a94b5c18de7c1a"
+    }
+  ],
+  "08": [
+    {
+      "kind": "pdf",
+      "title": "Guia prático de gestão de processos",
+      "credit": "Ministério da Gestão e da Inovação em Serviços Públicos",
+      "source": "https://www.gov.br/gestao/pt-br/acesso-a-informacao/estrategia-e-governanca/gestaodeprocessos/arquivos_pdf/guia-pratico-de-gestao-de-processos-1-1.pdf",
+      "image": "/capas-materiais/pdf-4eace84225c8.webp",
+      "origin": "https://www.gov.br/gestao/pt-br/acesso-a-informacao/estrategia-e-governanca/gestaodeprocessos/arquivos_pdf/guia-pratico-de-gestao-de-processos-1-1.pdf",
+      "sha256": "f6536ffc43f4fcbc2d6c396a5a9aac9f5eb34470550f096a5eb48897c46ca266"
+    },
+    {
+      "kind": "pdf",
+      "title": "IA, automação e dados aplicados",
+      "credit": "Escola Atemporal · Guia pedagógico",
+      "image": "/capas-materiais/guia-08.webp",
+      "origin": "Acervo pedagógico da Escola Atemporal. Cabeçalho da página 1 do guia IA, automação e dados aplicados.",
+      "source": "Guia pedagógico da Escola Atemporal · IA, automação e dados aplicados",
+      "sha256": "be1197d0306ab6b3c4cb69be1687f0e21582b52ab8af2e5081c11b888dc0d9d0"
+    },
+    {
+      "kind": "pdf",
+      "title": "TIC Empresas 2025 · Resumo executivo",
+      "credit": "Cetic.br · NIC.br",
+      "source": "https://cetic.br/media/docs/publicacoes/2/pt-br/20260831091252/TIC_EMPRESAS_2025_PT_RE.pdf#page=7",
+      "image": "/capas-materiais/pdf-dba9a0e3d5eb.webp",
+      "origin": "https://cetic.br/media/docs/publicacoes/2/pt-br/20260831091252/TIC_EMPRESAS_2025_PT_RE.pdf#page=7",
+      "sha256": "6e660e054e8741fa55946a49d7e0ecf6bbae894973942d6a86a0b7d8a1ae135b"
+    },
+    {
+      "kind": "video",
+      "title": "Mapeamento e modelagem de processos com BPMN",
+      "credit": "Rubens Guimarães · Português",
+      "source": "https://www.youtube.com/watch?v=wwOupaNGYKs",
+      "image": "/capas-materiais/video-fbf30cf464d8.webp",
+      "origin": "https://img.youtube.com/vi/wwOupaNGYKs/hqdefault.jpg",
+      "sha256": "ff3c246b3cfcab24f5cdc7bcfab784d27c9e4f96352d94f416ff56dce11bb24d"
+    },
+    {
+      "kind": "video",
+      "title": "Preparação e pré-processamento de dados",
+      "credit": "Univesp · Português",
+      "source": "https://www.youtube.com/watch?v=pbksL5cpeSk",
+      "image": "/capas-materiais/video-99d7560ae165.webp",
+      "origin": "https://img.youtube.com/vi/pbksL5cpeSk/hqdefault.jpg",
+      "sha256": "ab8b8ba623ad1a6c18563da46086ebfe02c38ec59ae2e47bb463fec7977d4322"
+    },
+    {
+      "kind": "video",
+      "title": "How to record macros in Google Sheets",
+      "credit": "Google Workspace · Inglês",
+      "source": "https://www.youtube.com/watch?v=0zytQPHPbzI",
+      "image": "/capas-materiais/video-2151eacf9084.webp",
+      "origin": "https://img.youtube.com/vi/0zytQPHPbzI/hqdefault.jpg",
+      "sha256": "0b887448fb3a84bb649558d8f8e4ed68161c07d94a2c0fffa344450bbf3533b0"
+    },
+    {
+      "kind": "video",
+      "title": "Machine Learning Fundamentals: The Confusion Matrix",
+      "credit": "StatQuest · Inglês",
+      "source": "https://www.youtube.com/watch?v=Kdsp6soqA7o",
+      "image": "/capas-materiais/video-28657149f5d1.webp",
+      "origin": "https://img.youtube.com/vi/Kdsp6soqA7o/hqdefault.jpg",
+      "sha256": "f30e490bb817430b72265bebad4fa6ed61ab910a61f659b427b90a3db75a25b1"
+    },
+    {
+      "kind": "video",
+      "title": "Conheça a ALICE",
+      "credit": "Unacon · Português",
+      "source": "https://www.youtube.com/watch?v=cQRfiM4tECI",
+      "image": "/capas-materiais/video-d14af00260c1.webp",
+      "origin": "https://img.youtube.com/vi/cQRfiM4tECI/hqdefault.jpg",
+      "sha256": "744063965ec1f4ceb895b49dbe08222e48a3c7379b2a1356dba8d9265d8da657"
+    },
+    {
+      "kind": "video",
+      "title": "IA no RH com Fernando Sollak",
+      "credit": "Liderança Atemporal · Escola Atemporal",
+      "source": "https://www.youtube.com/watch?v=0pEQEYZbe_U",
+      "image": "/capas-materiais/video-5114609abd09.webp",
+      "origin": "https://img.youtube.com/vi/0pEQEYZbe_U/hqdefault.jpg",
+      "sha256": "aac648dada984533916b1ceb89def43d760bd0646c9a398b66bc17ae779f747f"
+    }
+  ]
+}
