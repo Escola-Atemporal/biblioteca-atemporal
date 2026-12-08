@@ -58,6 +58,13 @@ for (const { capaCatalogo } of manifest.imagens) {
     violations.push("Capa diferente do arquivo registrado: " + capaCatalogo.arquivo);
   }
 }
+// Cartazes publicados pelos responsáveis pelas gravações fora do YouTube e do TED.
+const officialPosters = new Map([
+  ["https://eaulas.usp.br/portal/skins/default/video?idItem=32523",
+    "https://eaulas.usp.br/portal/VMSResources/videos/images/1636943541388.JPG"],
+  ["https://pt.linkedin.com/posts/escolaatemporal_valores-n%C3%A3o-se-revelam-apenas-quando-tudo-activity-7483883280547864576-26HZ",
+    "https://media.licdn.com/dms/image/v2/D4D05AQGWhAByFMtw4A/videocover-high/B4DZ3aH2p7JsBM-/0/1777480987197"],
+]);
 const galleries = JSON.parse(readFileSync(join(root, "data/capas-materiais.json"), "utf8"));
 const catalog = JSON.parse(readFileSync(join(root, "data/catalogo-publico.json"), "utf8"));
 for (const { track } of catalog.items) {
@@ -80,6 +87,7 @@ for (const { track } of catalog.items) {
     if (slide.kind === "video") {
       const source = new URL(slide.source);
       const image = new URL(slide.origin);
+      if (officialPosters.get(source.href) === image.href && allText.includes(source.href)) continue;
       const id = image.pathname.match(/^\/vi\/([\w-]{11})\/hqdefault\.jpg$/)?.[1];
       if (image.protocol === "https:" && image.hostname === "img.youtube.com" && id && youtubeIds.has(id)) {
         if (source.hostname === "www.youtube.com" && source.searchParams.get("v") === id) continue;

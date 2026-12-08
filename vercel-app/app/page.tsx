@@ -68,6 +68,12 @@ const tracks: Record<string, { name: string; kicker: string; inquiry: string; im
     inquiry: "O que precisa continuar possível quando o plano muda?",
     images: ["/capas-trilhas/escolhas.webp", "/capas-trilhas/roda.webp"],
   },
+  "10": {
+    name: "Pensamento analítico e sistêmico",
+    kicker: "Ler o indicador, investigar o processo",
+    inquiry: "Se a primeira resposta chegou mais cedo, por que a fila continuou crescendo?",
+    images: ["/capas-trilhas/leitura.webp", "/capas-trilhas/roda.webp"],
+  },
 };
 
 function gallery(number: string, photos: [string, string], title: string): TrailSlide[] {
@@ -131,7 +137,7 @@ export default function HomePage() {
             <div className="atemporal-overline"><span className="square-dot" aria-hidden="true" /> BIBLIOTECA ATEMPORAL <span className="overline-divider">/</span> ACERVO EXPERIENCIALISTA</div>
             <h1 id="home-title">O QUE NÃO MUDA <span>QUANDO TUDO MUDA?</span></h1>
             <p className="atemporal-masthead-question">O essencial permanece. O aprendizado continua.</p>
-            <p className="atemporal-masthead-description">Uma biblioteca viva da Escola Atemporal. Nove jornadas para ampliar repertórios, investigar escolhas e transformar conhecimento em prática.</p>
+            <p className="atemporal-masthead-description">Uma biblioteca viva da Escola Atemporal. Dez jornadas para ampliar repertórios, investigar escolhas e transformar conhecimento em prática.</p>
             <div className="atemporal-hero-actions">
               <a href="#trilhas" className="primary">Explorar as trilhas <span aria-hidden="true">↗</span></a>
               <Link href="/entrar" className="outline">Acessar minha biblioteca <span aria-hidden="true">↗</span></Link>
@@ -163,7 +169,7 @@ export default function HomePage() {
       <section className="atemporal-journeys" id="trilhas" aria-labelledby="catalogo-titulo">
         <div className="atemporal-container">
           <div className="atemporal-section-heading">
-            <div><span className="eyebrow dark">PERCURSOS DE INVESTIGAÇÃO · 01 — {TRAIL_COUNT}</span><h2 id="catalogo-titulo">Nove trilhas.<br/><span>Múltiplas perspectivas.</span></h2></div>
+            <div><span className="eyebrow dark">PERCURSOS DE INVESTIGAÇÃO · 01 — {TRAIL_COUNT}</span><h2 id="catalogo-titulo">Dez trilhas.<br/><span>Múltiplas perspectivas.</span></h2></div>
             <p>Temas que se conectam e se desdobram em textos, vídeos, referências e perguntas para a vida real. Conheça os temas de cada trilha. O acesso ao conteúdo integral é individual e depende das permissões de cada participante.</p>
           </div>
           <div className={shelf.grid}>
@@ -189,11 +195,11 @@ export default function HomePage() {
           </div>
           <div className="atemporal-new-track legacy-launch">
             <div>
-              <span className="atemporal-new-track-label">RECÉM-PUBLICADA · TRILHA 09</span>
-              <h3>AGILIDADE, FLEXIBILIDADE E <em>RESILIÊNCIA.</em></h3>
-              <p>Uma oficina perde o vídeo vinte minutos antes de começar. Escolha como preservar a aprendizagem, acompanhar os acessos e retomar as pendências.</p>
+              <span className="atemporal-new-track-label">RECÉM-PUBLICADA · TRILHA 10</span>
+              <h3>PENSAMENTO ANALÍTICO E <em>SISTÊMICO.</em></h3>
+              <p>Investigue uma fila de atendimento, compare explicações e desenhe um teste que leve em conta quem espera pela solução.</p>
             </div>
-            <Link href="/trilhas/agilidade-flexibilidade-e-resiliencia" className="primary">Explorar a Trilha 09 <span aria-hidden="true">↗</span></Link>
+            <Link href="/trilhas/pensamento-analitico-e-sistemico" className="primary">Explorar a Trilha 10 <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
       </section>
