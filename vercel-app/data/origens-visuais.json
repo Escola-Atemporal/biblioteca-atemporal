@@ -66,13 +66,21 @@
       "url": "https://escolaatemporal.com.br/wp-content/uploads/2026/08/2150040143.jpg",
       "tipo": "fotografia publicada pela Escola",
       "fonte": "https://escolaatemporal.com.br/hub-de-desenvolvimento-humano/principios-norteadores/",
-      "observacao": "Imagem exibida na página Princípios Norteadores."
+      "observacao": "Imagem exibida na página Princípios Norteadores.",
+      "capaCatalogo": {
+        "arquivo": "/capas-trilhas/leitura.webp",
+        "sha256": "f34de71022c490c4978418e0b7f04b40cf7add2280beb385019c55d9b839e1fb"
+      }
     },
     {
       "url": "https://escolaatemporal.com.br/wp-content/uploads/2026/08/2150526023.jpg",
       "tipo": "fotografia publicada pela Escola",
       "fonte": "https://escolaatemporal.com.br/hub-de-desenvolvimento-humano/principios-norteadores/",
-      "observacao": "Imagem exibida na página Princípios Norteadores."
+      "observacao": "Imagem exibida na página Princípios Norteadores.",
+      "capaCatalogo": {
+        "arquivo": "/capas-trilhas/equilibrio.webp",
+        "sha256": "d4a4176bab382dde467a751b2021e4cd2328573278b3cec1e13ed04ea7ef86bc"
+      }
     },
     {
       "url": "https://escolaatemporal.com.br/wp-content/uploads/2026/09/ciclo-virtuoso.png",
@@ -84,7 +92,11 @@
       "url": "https://escolaatemporal.com.br/wp-content/uploads/2026/10/Principios-na-lideranca-etica-confianca-e-coerencia-nas-decisoes.png",
       "tipo": "capa editorial institucional",
       "fonte": "https://escolaatemporal.com.br/blog/principios-lideranca-preco-coerencia/",
-      "observacao": "Arte da publicação O preço da coerência."
+      "observacao": "Arte da publicação O preço da coerência.",
+      "capaCatalogo": {
+        "arquivo": "/capas-trilhas/coerencia.webp",
+        "sha256": "69a223b0d9e07712703dcc3d361a7c45894fbeceb4f637fd11d4d75fac8adaef"
+      }
     },
     {
       "url": "https://escolaatemporal.com.br/wp-content/uploads/2026/07/hero.png",
@@ -114,19 +126,31 @@
       "url": "https://escolaatemporal.com.br/wp-content/uploads/2026/08/DSC9619-1024x681.jpg",
       "tipo": "fotografia institucional",
       "fonte": "https://escolaatemporal.com.br/hub-de-desenvolvimento-humano/emocoes-em-jogo-lp/",
-      "observacao": "Imagem fotográfica publicada na página Emoções em Jogo."
+      "observacao": "Imagem fotográfica publicada na página Emoções em Jogo.",
+      "capaCatalogo": {
+        "arquivo": "/capas-trilhas/roda.webp",
+        "sha256": "9c946bcc5ed59a547d5002e16132f268b5723a80bc685efea2117a0c5421bf3a"
+      }
     },
     {
       "url": "https://escolaatemporal.com.br/wp-content/uploads/2026/08/DSC9502-1024x681.jpg",
       "tipo": "fotografia institucional",
       "fonte": "https://escolaatemporal.com.br/hub-de-desenvolvimento-humano/emocoes-em-jogo-lp/",
-      "observacao": "Imagem fotográfica publicada na página Emoções em Jogo."
+      "observacao": "Imagem fotográfica publicada na página Emoções em Jogo.",
+      "capaCatalogo": {
+        "arquivo": "/capas-trilhas/encontro.webp",
+        "sha256": "1c9de368dec1ff69bd456a70893e63f174899dcda344cc4d33dd19c365ae8d17"
+      }
     },
     {
       "url": "https://escolaatemporal.com.br/wp-content/uploads/2026/11/Consciencia-emocional-na-lideranca.png",
       "tipo": "capa editorial institucional",
       "fonte": "https://escolaatemporal.com.br/blog/consciencia-emocional-lideranca-gatilhos-decisoes/",
-      "observacao": "Arte da publicação sobre consciência emocional."
+      "observacao": "Arte da publicação sobre consciência emocional.",
+      "capaCatalogo": {
+        "arquivo": "/capas-trilhas/emocoes.webp",
+        "sha256": "dc8a8aad9b9fecdeff503ec9f066b959ff2e1523c24f7f58253666d3bc25ced2"
+      }
     },
     {
       "url": "https://escolaatemporal.com.br/wp-content/uploads/2023/03/bgl.png",
@@ -138,7 +162,11 @@
       "url": "https://escolaatemporal.com.br/wp-content/uploads/2026/08/onda.png",
       "tipo": "textura de identidade visual",
       "fonte": "https://escolaatemporal.com.br/",
-      "observacao": "Textura hospedada na biblioteca de mídia da Escola, utilizada nos fundos editoriais da Biblioteca."
+      "observacao": "Textura hospedada na biblioteca de mídia da Escola, utilizada nos fundos editoriais da Biblioteca.",
+      "capaCatalogo": {
+        "arquivo": "/capas-trilhas/onda.webp",
+        "sha256": "84a9938fc18bec9b49817591d9f043e4b333d27310eee0a579056192c89c74ac"
+      }
     },
     {
       "url": "https://escolaatemporal.com.br/wp-content/uploads/2026/08/bg-escola-2.png",
@@ -150,25 +178,41 @@
       "url": "https://escolaatemporal.com.br/wp-content/uploads/2025/11/capa_23.png",
       "tipo": "capa editorial institucional",
       "fonte": "https://escolaatemporal.com.br/blog/autoconhecimento/",
-      "observacao": "Imagem de capa oficial de O Poder de Voltar para Si, da Escola Atemporal."
+      "observacao": "Imagem de capa oficial de O Poder de Voltar para Si, da Escola Atemporal.",
+      "capaCatalogo": {
+        "arquivo": "/capas-trilhas/autoconhecimento.webp",
+        "sha256": "45b636d0ee78efb2ba9b7770da76af06e8465ec397e4be92cda892746db77003"
+      }
     },
     {
       "url": "https://escolaatemporal.com.br/wp-content/uploads/2026/10/Escolhas-dificeis-na-lideranca-decisoes-consequencias-e-transformacao.png",
       "tipo": "capa editorial institucional",
       "fonte": "https://escolaatemporal.com.br/blog/escolhas-dificeis-lideranca-habitos/",
-      "observacao": "Arte original publicada no artigo As escolhas que nos tornam quem somos."
+      "observacao": "Arte original publicada no artigo As escolhas que nos tornam quem somos.",
+      "capaCatalogo": {
+        "arquivo": "/capas-trilhas/escolhas.webp",
+        "sha256": "f502f45ef31424ad89088ff3fa8da9237c1b7c8b91e9e4ffe650d1d0913cac18"
+      }
     },
     {
       "url": "https://escolaatemporal.com.br/wp-content/uploads/2025/11/formula-do-sucesso.jpeg",
       "tipo": "capa editorial institucional",
       "fonte": "https://escolaatemporal.com.br/blog/formula-de-sucesso/",
-      "observacao": "Arquivo publicado no artigo Será que a sua fórmula de sucesso ainda te serve?"
+      "observacao": "Arquivo publicado no artigo Será que a sua fórmula de sucesso ainda te serve?",
+      "capaCatalogo": {
+        "arquivo": "/capas-trilhas/legado.webp",
+        "sha256": "bed93dd8b85b7e30b04f8ca636b82152ff748a7a29c8d047f3cefabd81e4a0ab"
+      }
     },
     {
       "url": "https://escolaatemporal.com.br/wp-content/uploads/2025/06/produtividade.png",
       "tipo": "capa editorial institucional",
       "fonte": "https://escolaatemporal.com.br/blog/produtividade-com-presenca/",
-      "observacao": "Imagem publicada no artigo sobre produtividade com presença."
+      "observacao": "Imagem publicada no artigo sobre produtividade com presença.",
+      "capaCatalogo": {
+        "arquivo": "/capas-trilhas/presenca.webp",
+        "sha256": "088e260c4c6b361c88d3335d3cb8897c3db465b6ed625ffe20e218fc2a9cc981"
+      }
     },
     {
       "url": "https://escolaatemporal.com.br/wp-content/uploads/2026/10/Logo-Circulo-Atemporal-Transparente.png",

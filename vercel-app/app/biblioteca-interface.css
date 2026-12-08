@@ -91,47 +91,25 @@
   background: var(--ea-ink); color: var(--ea-paper); border: 1px solid var(--ea-gray);
 }
 .biblioteca-interface .biblioteca-home .atemporal-masthead-bottom { padding-block: 12px; background: var(--ea-ink); }
-.biblioteca-interface .biblioteca-home .atemporal-journeys { background: var(--ea-light); }
-.biblioteca-interface .biblioteca-home.referencia-trilha01 .atemporal-journeys .atemporal-section-heading :is(h2,h2 span) { color: var(--ea-ink); }
-.biblioteca-interface .biblioteca-home.referencia-trilha01 .atemporal-journeys .atemporal-section-heading p { color: var(--ea-secondary); max-width: 54ch; }
+@font-face {
+  font-family: "Montserrat Catálogo";
+  src: url("/fonts/montserrat-latin-variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+.biblioteca-interface .biblioteca-home .atemporal-journeys {
+  --ea-type: "Direções", "Montserrat Catálogo", Montserrat, Arial, sans-serif;
+  background: var(--ea-light);
+}
+.biblioteca-interface .biblioteca-home.referencia-trilha01 .atemporal-journeys .atemporal-section-heading h2 { color: var(--ea-ink); font-family: var(--ea-type); }
+.biblioteca-interface .biblioteca-home.referencia-trilha01 .atemporal-journeys .atemporal-section-heading h2 span { color: var(--ea-violet); }
+.biblioteca-interface .biblioteca-home.referencia-trilha01 .atemporal-journeys .atemporal-section-heading p { color: var(--ea-secondary); max-width: 54ch; font-family: var(--ea-type); }
 .biblioteca-interface .biblioteca-home .atemporal-journeys .eyebrow.dark { color: var(--ea-violet); }
 .biblioteca-interface .biblioteca-home .atemporal-journeys .atemporal-section-heading {
   align-items: end; margin-bottom: clamp(24px,3.5vw,48px);
 }
-.biblioteca-interface .biblioteca-home.referencia-trilha01 .atemporal-track.track-is-live {
-  min-height: 0; gap: 0; background: var(--ea-paper); border: 1px solid var(--ea-edge);
-  border-radius: 5px; padding: clamp(19px,2vw,30px); box-shadow: none;
-  transition: box-shadow .16s ease, border-color .16s ease; transform: none;
-}
-.biblioteca-interface .biblioteca-home .atemporal-track.track-is-live .atemporal-track-top {
-  padding: 0; border: 0; font: 700 .74rem/1.5 var(--ea-type); letter-spacing: .085em; color: var(--ea-violet);
-}
-.biblioteca-interface .biblioteca-home .atemporal-track.track-is-live .atemporal-track-content {
-  min-height: 0; padding: 18px 0 10px; display: flex; flex-direction: column;
-}
-.biblioteca-interface .biblioteca-home .atemporal-track.track-is-live h3 {
-  margin: 0 0 12px; font: 800 clamp(1.19rem,1.8vw,1.7rem)/1.18 var(--ea-type);
-  order: -1; letter-spacing: -.035em; text-transform: none;
-}
-.biblioteca-interface .biblioteca-home .atemporal-track.track-is-live .atemporal-track-kicker {
-  color: var(--ea-secondary); font: 500 .82rem/1.45 var(--ea-type); letter-spacing: normal; text-transform: none;
-}
-.biblioteca-interface .biblioteca-home .atemporal-track.track-is-live .atemporal-track-content p {
-  margin: 10px 0; font: 400 .96rem/1.55 var(--ea-type); color: var(--ea-ink);
-}
-.biblioteca-interface .biblioteca-home .atemporal-track.track-is-live .atemporal-track-foot { border: 0; padding: 0; margin-top: auto; }
-.biblioteca-interface .biblioteca-home .atemporal-track.track-is-live .atemporal-track-foot a {
-  display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0;
-  color: var(--ea-violet); font: 700 .88rem/1.4 var(--ea-type);
-  text-decoration: underline; text-underline-offset: .28em;
-}
-.biblioteca-interface .biblioteca-home .atemporal-track.track-is-live:focus-within {
-  box-shadow: var(--ea-shadow); border-color: var(--ea-violet);
-}
 @media (hover: hover) {
-  .biblioteca-interface .biblioteca-home .atemporal-track.track-is-live:hover {
-    box-shadow: var(--ea-shadow); border-color: var(--ea-violet); transform: none;
-  }
   .biblioteca-interface .biblioteca-home.referencia-trilha01 .atemporal-hero-actions .primary:hover,
   .biblioteca-interface .learning-page:is(.referencia-trilha01,.circulo-inspired) .learning-hero .primary:hover,
   .biblioteca-interface .dashboard-atm .dashboard-study-link:hover { background: var(--ea-paper); color: var(--ea-ink); }

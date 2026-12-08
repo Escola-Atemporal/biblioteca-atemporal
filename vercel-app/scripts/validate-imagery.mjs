@@ -48,10 +48,23 @@ const signatureBytes = readFileSync(join(root, "public", signature.arquivo));
 if (createHash("sha256").update(signatureBytes).digest("hex") !== signature.sha256) {
   violations.push("A assinatura cromática difere da arte registrada no manual institucional.");
 }
+// As capas são versões WebP de imagens institucionais registradas no catálogo.
+const covers = new Set();
+for (const { capaCatalogo } of manifest.imagens) {
+  if (!capaCatalogo) continue;
+  covers.add(capaCatalogo.arquivo);
+  const bytes = readFileSync(join(root, "public", capaCatalogo.arquivo));
+  if (createHash("sha256").update(bytes).digest("hex") !== capaCatalogo.sha256) {
+    violations.push("Capa diferente do arquivo registrado: " + capaCatalogo.arquivo);
+  }
+}
 let approvedCount = 0;
 let previews = 0;
 
 for (const document of documents) {
+  for (const [, path] of document.text.matchAll(/["'](\/capas-trilhas\/[^"']+)["']/g)) {
+    if (!covers.has(path)) violations.push(document.path + ": capa sem origem registrada: " + path);
+  }
   const urls = [...document.text.matchAll(/https?:\/\/[^\s"'()<>\}\],;]+/g)].map((match) => match[0]);
   for (const raw of urls) {
     const url = raw.replace(/[.,;]+$/, "");
@@ -74,7 +87,7 @@ for (const document of documents) {
   // local sem documentação não pode contornar a política de proveniência.
   const relativeImages = [...document.text.matchAll(/\b(?:src|poster)\s*=\s*["'](\/[^"']+\.(?:png|jpe?g|webp|gif|svg|avif))(?:\?[^"']*)?["']/gi)];
   for (const match of relativeImages) {
-    if (match[1] === signature.arquivo) continue;
+    if (match[1] === signature.arquivo || covers.has(match[1])) continue;
     violations.push(document.path + ": arquivo de imagem local sem fonte oficial: " + match[1]);
   }
 }
