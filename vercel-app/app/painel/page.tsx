@@ -1,4 +1,3 @@
-import { getLetramentoIA } from "../../lib/letramento-ia";
 import { can } from "../../lib/permissions";
 import BrandLogo from "../components/BrandLogo";
 import PresenceHeartbeat from "../components/PresenceHeartbeat";
@@ -85,25 +84,16 @@ export default async function Painel({searchParams}:{searchParams:Promise<{progr
         <div className="dashboard-atm-heading" id="minhas-trilhas">
           <div>
             <span className="dashboard-atm-eyebrow dark">SUAS JORNADAS</span>
-            <h2>Seis trilhas para <em>seguir investigando.</em></h2>
+            <h2>Sete trilhas para <em>seguir investigando.</em></h2>
           </div>
           <p>Escolha um tema. Cada percurso reúne textos, referências e perguntas para experimentar na vida real.</p>
         </div>
         <ProgressCards progress={progress} unavailable={progressUnavailable} allowedTrails={allowedTrails}/>
-        {role === "administrador" && <section className="dashboard-atm-editorial" aria-labelledby="dashboard-institutional"><div><span className="dashboard-atm-eyebrow">FORMAÇÃO INSTITUCIONAL · TRILHA 07</span><h2 id="dashboard-institutional">Knowledge <em>Transfer.</em></h2><p>Da essência à prática. Formação reservada para continuidade do conhecimento institucional.</p></div><Link href="/trilhas/knowledge-transfer" className="dashboard-atm-editorial-link">Acessar formação ↗</Link></section>}
-        {can(role, "drafts:read") && canReviewDrafts && getLetramentoIA() && (
-          <section className="dashboard-atm-editorial" aria-labelledby="dashboard-letramento">
-            <div><span className="dashboard-atm-eyebrow">TRILHA EM REVISÃO</span>
-              <h2 id="dashboard-letramento">Letramento <em>em IA.</em></h2>
-              <p>Quatro encontros para conferir fontes, revisar uma recomendação e decidir o que delegar.</p>
-            </div>
-            <Link href="/trilhas/letramento-em-ia" className="dashboard-atm-editorial-link">Abrir trilha ↗</Link>
-          </section>
-        )}
+        {role === "administrador" && <section className="dashboard-atm-editorial" aria-labelledby="dashboard-institutional"><div><span className="dashboard-atm-eyebrow">FORMAÇÃO INSTITUCIONAL</span><h2 id="dashboard-institutional">Knowledge <em>Transfer.</em></h2><p>Da essência à prática. Formação reservada para continuidade do conhecimento institucional.</p></div><Link href="/trilhas/knowledge-transfer" className="dashboard-atm-editorial-link">Acessar formação ↗</Link></section>}
         <section className="dashboard-atm-editorial" aria-labelledby="dashboard-caderno">
           <div><span className="dashboard-atm-eyebrow">SEU ESPAÇO DE REFLEXÃO</span>
             <h2 id="dashboard-caderno">Um caderno para <em>revisitar suas ideias.</em></h2>
-            <p>Registre reflexões pessoais inspiradas nas seis trilhas. Suas anotações ficam vinculadas à sua conta e podem ser editadas ou excluídas por você.</p>
+            <p>Registre reflexões pessoais inspiradas nas sete trilhas. Suas anotações ficam vinculadas à sua conta e podem ser editadas ou excluídas por você.</p>
           </div>
           <Link href="/painel/caderno" className="dashboard-atm-editorial-link">Abrir meu caderno ↗</Link>
         </section>

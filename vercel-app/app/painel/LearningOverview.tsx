@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LEARNING_TRAILS, type ProgressRecord } from "../../lib/learning-progress";
+import { LEARNING_TRAILS, TRAIL_COUNT, type ProgressRecord } from "../../lib/learning-progress";
 
 export type RecentReflection = {
   id: string;
@@ -27,7 +27,7 @@ export default function LearningOverview({
  const started = progress.filter(p=>allowedTrails.includes(p.trail_slug)).length;
  const showProgress = !progressUnavailable;
  const next = current ?? (!started && showProgress ? LEARNING_TRAILS.find(t=>allowedTrails.includes(t.slug)) : null);
- const nextSection = current ? section?.[0] ?? "investigacao" : "investigacao";
+ const nextSection = section?.[0] ?? next?.sections[0][0];
  const noteDate = (iso: string) => new Date(iso).toLocaleDateString("pt-BR",{
    day:"2-digit",month:"short",year:"numeric",timeZone:"America/Sao_Paulo"
  });
@@ -49,9 +49,9 @@ export default function LearningOverview({
     <div className="personal-learning-continue">
      <span className="dashboard-atm-eyebrow dark">CONTINUAR JORNADA</span>
      {next ? <>
-      <span className="personal-learning-track-no">TRILHA {next.number} / 06</span>
+      <span className="personal-learning-track-no">TRILHA {next.number} / {TRAIL_COUNT}</span>
       <h3>{next.title}</h3>
-      <p>{current ? `Sua última etapa registrada: ${section?.[1]??"Investigação"}.` :
+      <p>{current ? `Sua última etapa registrada: ${section?.[1]??current.sections[0][1]}.` :
       "Você pode começar pela primeira trilha ou escolher qualquer tema abaixo."}</p>
       <Link href={`/trilhas/${next.slug}#${nextSection}`} className="personal-learning-cta">{current?"Retomar meus estudos":"Começar a investigar"} <span aria-hidden="true">↗</span></Link>
      </> : <><h3>{!allowedTrails.length?"Acesso às trilhas aguardando liberação.":progressUnavailable?"Suas trilhas continuam disponíveis.":"Um percurso para celebrar."}</h3>

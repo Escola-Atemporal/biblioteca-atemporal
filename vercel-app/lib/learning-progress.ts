@@ -4,8 +4,10 @@ export const LEARNING_TRAILS = [
   {number:"03",title:"Autoconhecimento e Hábitos",slug:"autoconhecimento-e-habitos",sections:[["investigacao","Investigação"],["movimentos","Movimentos"],["padroes","Padrões"],["biblioteca","Artigos e fontes"],["livros","Livros"],["videos","Vídeos"],["pratica","Aplicação"]]},
   {number:"04",title:"Confiança e Colaboração",slug:"confianca-e-colaboracao",sections:[["investigacao","Investigação"],["movimentos","Movimentos"],["lentes","Lentes"],["escola","Conteúdo da Escola"],["livros","Livros"],["videos","Vídeos"],["pratica","Aplicação"]]},
   {number:"05",title:"Paradoxos da Liderança",slug:"paradoxos-da-lideranca",sections:[["investigacao","Investigação"],["movimentos","Movimentos"],["tensoes","Tensões"],["escola","Conteúdo da Escola"],["leituras","Leituras"],["videos","Vídeos"],["pratica","Aplicação"]]},
-  {number:"06",title:"Resultados e Legado",slug:"resultados-e-legado",sections:[["investigacao","Investigação"],["dimensoes","Dimensões"],["ciclo","Ciclo"],["movimentos","Movimentos"],["escola","Conteúdo da Escola"],["bibliografia","Bibliografia"],["videos","Vídeos"],["pratica","Aplicação"]]}
+  {number:"06",title:"Resultados e Legado",slug:"resultados-e-legado",sections:[["investigacao","Investigação"],["dimensoes","Dimensões"],["ciclo","Ciclo"],["movimentos","Movimentos"],["escola","Conteúdo da Escola"],["bibliografia","Bibliografia"],["videos","Vídeos"],["pratica","Aplicação"]]},
+  {number:"07",title:"Letramento em IA",slug:"letramento-em-ia",sections:[["encontro-1","Encontro 1"],["encontro-2","Encontro 2"],["encontro-3","Encontro 3"],["encontro-4","Encontro 4"],["caderno","Caderno e materiais"],["referencias","Fontes, livros e vídeos"],["avaliacao","Avaliação"],["retorno","Aplicação no trabalho"]]}
 ] as const;
+export const TRAIL_COUNT = String(LEARNING_TRAILS.length).padStart(2, "0");
 export type TrailSlug = (typeof LEARNING_TRAILS)[number]["slug"];
 export type LearningStatus = "iniciada" | "em_andamento" | "concluida";
 export type ProgressRecord = {trail_slug:TrailSlug;status:LearningStatus;section_id:string;updated_at:string};

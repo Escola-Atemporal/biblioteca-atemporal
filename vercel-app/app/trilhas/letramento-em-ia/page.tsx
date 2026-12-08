@@ -2,16 +2,17 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { auth } from "../../../auth";
 import { roleForEmailAsync } from "../../../lib/access";
-import { permittedEmail } from "../../../lib/individual-access";
+import { permittedEmail, permittedTrail } from "../../../lib/individual-access";
 import { getLetramentoIA, type Reading } from "../../../lib/letramento-ia";
 import { can } from "../../../lib/permissions";
+import ReflectionQuestionLink from "../../components/ReflectionQuestionLink";
 import BrandLogo from "../../components/BrandLogo";
 import Worksheet from "./Worksheet";
 import styles from "./trilha.module.css";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
-  title: "Letramento em IA | Biblioteca Atemporal",
+  title: "Trilha 07 — Letramento em IA | Biblioteca Atemporal",
   robots: { index: false, follow: false, noarchive: true },
 };
 
@@ -23,24 +24,24 @@ function Sources({ items }: { items: Reading[] }) {
 }
 
 export default async function LetramentoIA() {
-  const email = (await auth())?.user?.email;
+  const session = await auth();
+  const email = session?.user?.email;
   if (!email) redirect("/entrar");
+  if (!await permittedTrail(session?.user?.email,"letramento-em-ia")) redirect("/painel?acesso=restrito");
   const role = await roleForEmailAsync(email);
-  if (!can(role, "drafts:read") || !(await permittedEmail(email, "drafts:read"))) {
-    redirect("/painel?acesso=restrito");
-  }
+  const editorial = can(role, "drafts:read") && await permittedEmail(email, "drafts:read");
   const course = getLetramentoIA();
   if (!course) notFound();
 
   return <main className={"learning-page referencia-trilha01 " + styles.page} id="topo">
     <a href="#encontros" className="skip-to-content">Ir para os encontros</a>
     <header className="topbar">
-      <BrandLogo /><nav aria-label="Navegação da Biblioteca"><Link href="/painel">Meu painel ↗</Link></nav>
+      <BrandLogo /><nav aria-label="Navegação da Biblioteca"><Link href="/#trilhas">Todas as trilhas</Link><Link href="/painel">Meu painel ↗</Link></nav>
     </header>
     <section className="learning-hero">
       <div className="learning-wrap">
         <div className="learning-hero-copy">
-          <span className="eyebrow">Trilha em revisão · 3h20</span>
+          <span className="eyebrow">Trilha 07 · 3h20</span>
           <h1>Letramento <em>em IA.</em></h1>
           <p className="learning-lead">Que evidência você precisa conferir antes de assumir uma decisão?</p>
           <div className="learning-hero-links"><a className="primary" href="#encontro-1">Começar a trilha ↓</a></div>
@@ -68,14 +69,15 @@ export default async function LetramentoIA() {
           <details><summary>Fazer a atividade</summary>
             <Worksheet id={id} title={lesson.title} questions={lesson.questions} />
           </details>
-          <details><summary>Consultar o roteiro de facilitação</summary>
+          <ReflectionQuestionLink trail="letramento-em-ia" question={lesson.questions[0]} />
+          {editorial && <details><summary>Consultar o roteiro de facilitação</summary>
             <ol>{lesson.plan.map(step => <li key={step}>{step}</li>)}</ol>
-          </details>
+          </details>}
         </article>;
       })}
     </section>
     <section className="learning-section learning-wrap" id="caderno">
-      <div className="learning-section-header"><h2>Caderno e materiais</h2></div><Sources items={course.materials} />
+      <div className="learning-section-header"><h2>Caderno e materiais</h2></div><Sources items={editorial ? course.materials : course.materials.filter(item => item.title.startsWith("Caderno "))} />
     </section>
     <section className="learning-section learning-wrap" id="referencias">
       <div className="learning-section-header"><h2>Fontes, livros e vídeos</h2></div><Sources items={course.references} />
@@ -92,7 +94,7 @@ export default async function LetramentoIA() {
         <details><summary>Registrar a aplicação no trabalho</summary>
           <Worksheet id="retorno" title="Aplicação no trabalho" questions={course.followQuestions} />
         </details>
-        <h3>Continuidade do percurso</h3><p>{course.continuation}</p><Sources items={course.nextResources} />
+        <h3>Continuidade do percurso</h3><p>{course.continuation}</p>{editorial && <Sources items={course.nextResources} />}
       </div>
     </section>
     <footer><Link href="/painel">Voltar ao painel</Link><a href="#topo">Topo ↑</a></footer>

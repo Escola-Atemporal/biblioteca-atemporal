@@ -39,7 +39,7 @@ export default async function Trilha05Page(){
    <div className="learning-wrap">
     <div className="learning-hero-copy">
      <div className="learning-crumb"><Link href="/">Biblioteca</Link><span>/</span>Trilha 05</div>
-     <span className="eyebrow">JORNADA DE INVESTIGAÇÃO · 05 / 06</span>
+     <span className="eyebrow">JORNADA DE INVESTIGAÇÃO · 05 / 07</span>
      <h1 id="paradox-title">Paradoxos <em>da Liderança.</em></h1>
      <p className="learning-lead">Como encontrar direção sem escolher sempre um extremo?</p>
      <p className="learning-intro">Autonomia e alinhamento. Resultado e cuidado. Mudança e identidade. Algumas tensões não são falhas a eliminar: são convites a discernir, agir e revisitar o que importa.</p>

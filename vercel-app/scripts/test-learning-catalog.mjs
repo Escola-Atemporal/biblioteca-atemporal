@@ -12,8 +12,9 @@ const expectedSlugs=[
  "confianca-e-colaboracao",
  "paradoxos-da-lideranca",
  "resultados-e-legado",
+ "letramento-em-ia",
 ];
-assert.deepEqual(LEARNING_TRAILS.map(t=>t.slug),expectedSlugs,"As seis trilhas devem continuar registradas na ordem oficial.");
+assert.deepEqual(LEARNING_TRAILS.map(t=>t.slug),expectedSlugs,"As sete trilhas devem continuar registradas na ordem oficial.");
 let count=1;
 for(const trail of LEARNING_TRAILS) {
  assert.equal(resolveTrail(trail.slug)?.slug,trail.slug,trail.slug+" precisa ser identificavel.");

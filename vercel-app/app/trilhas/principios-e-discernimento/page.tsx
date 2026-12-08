@@ -142,7 +142,7 @@ export default async function Trilha01Page(){
         <div className="learning-wrap">
           <div className="learning-hero-copy">
           <div className="learning-crumb"><Link href="/">Biblioteca</Link> <span>/</span> Trilha 01</div>
-          <span className="eyebrow">JORNADA DE INVESTIGAÇÃO · 01 / 06</span>
+          <span className="eyebrow">JORNADA DE INVESTIGAÇÃO · 01 / 07</span>
           <h1>Princípios e <em>Discernimento.</em></h1>
           <p className="learning-lead">O que orienta nossas escolhas quando não existe uma resposta simples?</p>
           <p className="learning-intro">A liderança é colocada à prova quando interesses, urgências e valores entram em tensão. Esta trilha convida a reconhecer o que permanece, questionar o custo das escolhas e agir com responsabilidade — inclusive quando ninguém está observando.</p>
@@ -263,7 +263,7 @@ export default async function Trilha01Page(){
         <div className="learning-practice"><div><span className="eyebrow">EXERCÍCIO · 15–20 MINUTOS</span><h3>O mapa de uma escolha real</h3><p>Escolha uma decisão que esteja próxima. Registre: <strong>o resultado desejado</strong>, <strong>as pessoas afetadas</strong>, <strong>o princípio em tensão</strong> e <strong>uma ação observável</strong> que demonstre coerência. Antes de decidir, converse com alguém capaz de oferecer outra perspectiva. Depois, revise o que aconteceu.</p><a className="workbook-cta-link" href="#caderno">Preencher o Caderno de Discernimento ↓</a></div><div className="learning-practice-mark" aria-hidden="true">↗</div></div>
         <CadernoDiscernimento />
       </section>
-      <section className="learning-end"><div className="learning-wrap"><span className="eyebrow">A INVESTIGAÇÃO CONTINUA</span><h2>O que você escolhe <em>sustentar?</em></h2><p>Explore as fontes, coloque um princípio à prova do cotidiano e retorne à trilha com novas perguntas.</p><Link href="/" className="primary light">Voltar às seis trilhas ↗</Link></div></section>
+      <section className="learning-end"><div className="learning-wrap"><span className="eyebrow">A INVESTIGAÇÃO CONTINUA</span><h2>O que você escolhe <em>sustentar?</em></h2><p>Explore as fontes, coloque um princípio à prova do cotidiano e retorne à trilha com novas perguntas.</p><Link href="/" className="primary light">Voltar às sete trilhas ↗</Link></div></section>
       <footer><span>© Escola Atemporal · Biblioteca Atemporal</span><a className="learning-top-link" href="#topo">↑ Voltar ao início</a><span>Trilha 01 · Curadoria pública de fontes verificadas</span></footer>
     </main>
   );

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LEARNING_TRAILS, type ProgressRecord } from "../../lib/learning-progress";
+import { LEARNING_TRAILS, TRAIL_COUNT, type ProgressRecord } from "../../lib/learning-progress";
 import { saveLearningProgress } from "./progresso/actions";
 
 export default function ProgressCards({progress,unavailable,allowedTrails}:{progress:ProgressRecord[];unavailable:boolean;allowedTrails:readonly string[]}){
@@ -15,9 +15,9 @@ export default function ProgressCards({progress,unavailable,allowedTrails}:{prog
     <div className="dashboard-atm-tracks">
       {LEARNING_TRAILS.filter(t=>allowedTrails.includes(t.slug)).map(trilha=>{
         const saved=progress.find(p=>p.trail_slug===trilha.slug);
-        const section=trilha.sections.find(([id])=>id===saved?.section_id)?.[0]??"investigacao";
+        const section=trilha.sections.find(([id])=>id===saved?.section_id)?.[0]??trilha.sections[0][0];
         return <article className="dashboard-atm-track learning-progress-track" key={trilha.number}>
-          <span>TRILHA {trilha.number} / 06</span>
+          <span>TRILHA {trilha.number} / {TRAIL_COUNT}</span>
           <h3>{trilha.title}</h3>
           <p className="learning-progress-status">{saved?.status==="concluida"?"Concluída":saved?.status==="em_andamento"?"Em andamento":saved?"Iniciada":"Ainda não iniciada"}</p>
           <Link href={`/trilhas/${trilha.slug}#${section}`}>{saved?"Retomar jornada":"Conhecer trilha"} <span aria-hidden="true">↗</span></Link>

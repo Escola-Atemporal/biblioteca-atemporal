@@ -14,6 +14,7 @@ const slugs = [
  "confianca-e-colaboracao",
  "paradoxos-da-lideranca",
  "resultados-e-legado",
+ "letramento-em-ia",
 ];
 let checked = 0;
 function assertGuard(condition, message) {

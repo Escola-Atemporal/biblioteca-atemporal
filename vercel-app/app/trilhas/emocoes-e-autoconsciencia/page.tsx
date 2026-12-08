@@ -61,7 +61,7 @@ export default async function Trilha02Page(){
         <div className="learning-wrap">
           <div className="learning-hero-copy">
             <div className="learning-crumb"><Link href="/">Biblioteca</Link><span>/</span> Trilha 02</div>
-            <span className="eyebrow">JORNADA DE INVESTIGAÇÃO · 02 / 06</span>
+            <span className="eyebrow">JORNADA DE INVESTIGAÇÃO · 02 / 07</span>
             <h1 id="titulo-trilha-02">Emoções e <em>Auto<wbr />consciência.</em></h1>
             <p className="learning-lead">O que acontece em você antes de decidir?</p>
             <p className="learning-intro">Uma pausa pode mudar uma conversa. Esta trilha convida a observar emoções, reconhecer gatilhos e ampliar o espaço entre a reação automática e as escolhas que construímos com outras pessoas.</p>
@@ -343,7 +343,7 @@ export default async function Trilha02Page(){
           <h2>O QUE VOCÊ SENTE NÃO PRECISA <em>DECIDIR POR VOCÊ.</em></h2>
           <p>Presença não é ausência de emoção. É a possibilidade de reconhecer o que se passa e escolher, com mais consciência, o que queremos levar adiante nas relações e no trabalho.</p>
           <div className="learning-end-actions">
-            <Link className="primary light" href="/">Voltar às seis trilhas ↗</Link>
+            <Link className="primary light" href="/">Voltar às sete trilhas ↗</Link>
             <Link className="outline" href="/trilhas/principios-e-discernimento">Revisitar a Trilha 01 →</Link>
           </div>
         </div>
