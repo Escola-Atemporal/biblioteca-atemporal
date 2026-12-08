@@ -250,3 +250,38 @@
   .biblioteca-interface .biblioteca-home .topbar .home-navigation { flex: 0 1 auto; }
   .biblioteca-interface .learning-page:is(.referencia-trilha01,.circulo-inspired) .learning-hero .learning-wrap { padding-block: 25px; }
 }
+
+.learning-page.circulo-inspired .learning-steps .trail-step-action {
+  display: inline-flex; align-items: center; min-height: 44px;
+  color: var(--ea-violet); font: 700 .875rem/1.4 var(--ea-type);
+  text-decoration: underline; text-underline-offset: .25em;
+}
+
+.learning-page.circulo-inspired .learning-hero-picture[data-photograph] {
+  align-self: center; width: 100%; height: auto; min-height: 0;
+}
+.learning-page.circulo-inspired .learning-hero-picture[data-photograph] img {
+  display: block; width: 100%; height: auto;
+}
+/* A luz vem do alto à esquerda. Apenas encontros com destino reagem ao foco. */
+.learning-page.circulo-inspired .trail-path .trail-linked-step {
+  --step-side: 3px;
+  box-shadow: var(--step-side) var(--step-side) 0 var(--ea-gray), 5px 8px 12px -7px var(--ea-black);
+}
+.learning-page.circulo-inspired .trail-linked-step:focus-within {
+  border-color: var(--ea-violet);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .learning-page.circulo-inspired .trail-linked-step { transition: transform 140ms ease-out; }
+  .learning-page.circulo-inspired .trail-linked-step:has(.trail-step-action:hover),
+  .learning-page.circulo-inspired .trail-linked-step:focus-within { transform: translateY(-2px); }
+}
+@media (max-width: 610px) {
+  .learning-page.circulo-inspired .trail-path .trail-linked-step { --step-side: 2px; }
+}
+/* O mesmo tom nas duas extremidades liga a investigação ao percurso e aos encontros. */
+.learning-page.circulo-inspired .learning-section.trail-path {
+  background-color: var(--cir-bg);
+  background-image: linear-gradient(to bottom, var(--cir-bg), transparent 18%, transparent 82%, var(--cir-bg)),
+    linear-gradient(115deg, rgb(0 0 0 / .94), rgb(30 24 37 / .93)), var(--school-wave);
+}

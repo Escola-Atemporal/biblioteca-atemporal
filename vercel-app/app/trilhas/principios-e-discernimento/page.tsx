@@ -1,4 +1,4 @@
-import TrailNavigation from "../../components/TrailNavigation";
+import LearningTrail, { TrailSteps } from "../../components/LearningTrail";
 import { auth } from "../../../auth";
 import { permittedTrail } from "../../../lib/individual-access";
 import { redirect } from "next/navigation";
@@ -8,8 +8,6 @@ import { livrosTrilha01, referenciasComplementaresTrilha01 } from "../../../data
 import BibliografiaTrilha01 from "../../components/BibliografiaTrilha01";
 import RoteiroVideos from "../../components/RoteiroVideos";
 import CadernoDiscernimento from "../../components/CadernoDiscernimento";
-import BrandLogo from "../../components/BrandLogo";
-import Link from "next/link";
 import type { Metadata } from "next";
 
 // Draft links depend on authenticated roles; do not statically cache this page.
@@ -114,10 +112,10 @@ const videos = [
 ];
 
 const etapas = [
-  {n:"01", title:"Reconhecer o que orienta", body:"Identifique os princípios que costuma defender. Diferencie convicções vividas, preferências e regras que você segue apenas por costume."},
-  {n:"02", title:"Observar a tensão", body:"Relembre uma decisão recente com pressões, perdas ou interesses concorrentes. Investigue o que ficou em jogo para você e para os outros."},
-  {n:"03", title:"Examinar o caminho", body:"Considere não apenas o resultado esperado, mas também os meios escolhidos, o tratamento dado às pessoas e as consequências de longo prazo."},
-  {n:"04", title:"Transformar em prática", body:"Defina um comportamento observável para sua próxima decisão difícil. Retorne a ele depois e perceba o que sua ação revelou."},
+  {title:"Reconhecer o que orienta", body:"Identifique os princípios que costuma defender. Diferencie convicções vividas, preferências e regras que você segue apenas por costume."},
+  {title:"Observar a tensão", body:"Relembre uma decisão recente com pressões, perdas ou interesses concorrentes. Investigue o que ficou em jogo para você e para os outros."},
+  {title:"Examinar o caminho", body:"Considere não apenas o resultado esperado, mas também os meios escolhidos, o tratamento dado às pessoas e as consequências de longo prazo."},
+  {title:"Transformar em prática", body:"Defina um comportamento observável para sua próxima decisão difícil. Retorne a ele depois e perceba o que sua ação revelou."},
 ];
 
 const perguntas = [
@@ -132,38 +130,30 @@ export default async function Trilha01Page(){
   const session=await auth();
   if(!await permittedTrail(session?.user?.email,"principios-e-discernimento")) redirect("/painel?acesso=restrito");
   return (
-    <main className="learning-page circulo-inspired" id="topo">
-      <a className="skip-to-content" href="#investigacao">Ir para o conteúdo da trilha</a>
-      <header className="topbar">
-        <BrandLogo />
-        <nav aria-label="Navegação principal da trilha"><Link href="/">Todas as trilhas</Link><Link href="/painel" className="nav-login">Meu painel ↗</Link></nav>
-      </header>
-
-      <section className="learning-hero">
-        <div className="learning-wrap">
-          <div className="learning-hero-copy">
-          <div className="learning-crumb"><Link href="/">Biblioteca</Link> <span>/</span> Trilha 01</div>
-          <span className="eyebrow">JORNADA DE INVESTIGAÇÃO · 01 / 07</span>
-          <h1>Princípios e <em>Discernimento.</em></h1>
-          <p className="learning-lead">O que orienta nossas escolhas quando não existe uma resposta simples?</p>
-          <p className="learning-intro">A liderança é colocada à prova quando interesses, urgências e valores entram em tensão. Esta trilha convida a reconhecer o que permanece, questionar o custo das escolhas e agir com responsabilidade — inclusive quando ninguém está observando.</p>
-          <div className="learning-hero-links"><a href="#investigacao" className="primary">Iniciar investigação <span>↗</span></a><a href="#biblioteca" className="outline">Explorar referências ↓</a></div>
-          </div>
-          <div className="learning-hero-picture"><img src="https://escolaatemporal.com.br/wp-content/uploads/2026/04/Conceitual-Homem-Atemporal-2.png" width="840" height="860" alt="Ilustração conceitual da Escola Atemporal para a página Princípios Norteadores" fetchPriority="high" loading="eager" decoding="async" /><span className="learning-hero-picture-label">O ESSENCIAL PERMANECE</span></div>
-          <div className="learning-facts"><span>{artigos.length} leituras da Escola</span><span>{livrosTrilha01.length} livros e materiais</span><span>{videos.length} vídeos e episódios</span><span>05 perguntas essenciais</span><span>01 caderno de reflexão</span></div>
-        </div>
-      </section>
-
-      <TrailNavigation className="learning-nav" label="Seções da trilha" sections={[
-        { id: "investigacao", label: "A investigação" },
-        { id: "percurso", label: "Percurso" },
-        { id: "biblioteca", label: "Artigos e fontes" },
-        { id: "livros", label: "Livros e e-books" },
-        { id: "videos", label: "Vídeos" },
-        { id: "pratica", label: "Aplicação" },
-        { id: "caderno", label: "Caderno" }
-      ]} />
-
+    <LearningTrail number="01"
+      title={<>Princípios e <em>Discernimento.</em></>}
+      question="O que orienta nossas escolhas quando não existe uma resposta simples?"
+      introduction="A liderança é colocada à prova quando interesses, urgências e valores entram em tensão. Esta trilha convida a reconhecer o que permanece, questionar o custo das escolhas e agir com responsabilidade — inclusive quando ninguém está observando."
+      picture={{
+        src: "https://escolaatemporal.com.br/wp-content/uploads/2026/04/Conceitual-Homem-Atemporal-2.png",
+        width: 840, height: 860,
+        alt: "Ilustração conceitual da Escola Atemporal para a página Princípios Norteadores",
+        caption: "O ESSENCIAL PERMANECE",
+      }}
+      facts={[`${artigos.length} leituras da Escola`, `${livrosTrilha01.length} livros e materiais`,
+        `${videos.length} vídeos e episódios`, "05 perguntas essenciais", "01 caderno de reflexão"]}
+      start={{ id: "investigacao", label: "Iniciar investigação" }}
+      resources={{ id: "biblioteca", label: "Explorar referências" }}
+      sections={[
+        { id: "investigacao", label: "A investigação" }, { id: "percurso", label: "Percurso" },
+        { id: "biblioteca", label: "Artigos e fontes" }, { id: "livros", label: "Livros e e-books" },
+        { id: "videos", label: "Vídeos" }, { id: "pratica", label: "Aplicação" },
+        { id: "caderno", label: "Caderno" },
+      ]}
+      closing={{ title: <>O que você escolhe <em>sustentar?</em></>,
+        text: "Explore as fontes, coloque um princípio à prova do cotidiano e retorne à trilha com novas perguntas." }}
+      credit="Curadoria pública de fontes verificadas"
+    >
       <section id="investigacao" className="learning-section learning-wrap">
         <div className="learning-two-col">
           <div><span className="eyebrow dark">O PONTO DE PARTIDA</span><h2>Discernir é mais do que <em>escolher.</em></h2></div>
@@ -178,12 +168,9 @@ export default async function Trilha01Page(){
         <div className="learning-quote"><span>PERGUNTA QUE ATRAVESSA A TRILHA</span><p>Quando uma escolha parece eficiente, como reconhecemos se ela também é coerente?</p></div>
       </section>
 
-      <section id="percurso" className="learning-section learning-muted">
-        <div className="learning-wrap">
-          <div className="learning-section-header"><div><span className="eyebrow dark">QUATRO MOVIMENTOS</span><h2>Um percurso da <em>consciência à ação.</em></h2></div><p>Um roteiro orientador, não uma sequência obrigatória. Comece por um dilema que esteja vivo no seu contexto.</p></div>
-          <div className="learning-steps">{etapas.map((etapa)=><article key={etapa.n}><span>{etapa.n}</span><h3>{etapa.title}</h3><p>{etapa.body}</p></article>)}</div>
-        </div>
-      </section>
+      <TrailSteps eyebrow="QUATRO MOVIMENTOS" title={<>Um percurso da <em>consciência à ação.</em></>}
+        description="Um roteiro orientador, não uma sequência obrigatória. Comece por um dilema que esteja vivo no seu contexto."
+        steps={etapas} />
 
       <section id="biblioteca" className="learning-section learning-wrap">
         <div className="learning-section-header"><div><span className="eyebrow dark">CURADORIA DA ESCOLA</span><h2>Para ler, relacionar e <em>questionar.</em></h2></div><p>Artigos e páginas publicados pela Escola Atemporal, organizados para conectar princípios, hábitos e decisões. Os textos completos permanecem no site original, com indicação de autoria.</p></div>
@@ -270,8 +257,6 @@ export default async function Trilha01Page(){
         <div className="learning-practice"><div><span className="eyebrow">EXERCÍCIO · 15–20 MINUTOS</span><h3>O mapa de uma escolha real</h3><p>Escolha uma decisão que esteja próxima. Registre: <strong>o resultado desejado</strong>, <strong>as pessoas afetadas</strong>, <strong>o princípio em tensão</strong> e <strong>uma ação observável</strong> que demonstre coerência. Antes de decidir, converse com alguém capaz de oferecer outra perspectiva. Depois, revise o que aconteceu.</p><a className="workbook-cta-link" href="#caderno">Preencher o Caderno de Discernimento ↓</a></div><div className="learning-practice-mark" aria-hidden="true">↗</div></div>
         <CadernoDiscernimento />
       </section>
-      <section className="learning-end"><div className="learning-wrap"><span className="eyebrow">A INVESTIGAÇÃO CONTINUA</span><h2>O que você escolhe <em>sustentar?</em></h2><p>Explore as fontes, coloque um princípio à prova do cotidiano e retorne à trilha com novas perguntas.</p><Link href="/" className="primary light">Voltar às sete trilhas ↗</Link></div></section>
-      <footer><span>© Escola Atemporal · Biblioteca Atemporal</span><a className="learning-top-link" href="#topo">↑ Voltar ao início</a><span>Trilha 01 · Curadoria pública de fontes verificadas</span></footer>
-    </main>
+    </LearningTrail>
   );
 }
