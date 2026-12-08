@@ -4,7 +4,7 @@
  */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { LEARNING_TRAILS, resolveTrail, validSection } from "../lib/learning-progress.ts";
+import { LEARNING_TRAILS, resolveTrail, validSection, studyHref, SOLO_SECTIONS } from "../lib/learning-progress.ts";
 
 const expectedSlugs=[
  "principios-e-discernimento",
@@ -43,6 +43,15 @@ for(const [index,trail] of LEARNING_TRAILS.entries()) {
    assert.equal(validSection(trail.slug,invalid),false,"Etapa nao reconhecida precisa ser recusada: "+trail.slug+"/"+invalid);
    count++;
  }
+}
+for (const trail of LEARNING_TRAILS) {
+  const individual = ["07", "08"].includes(trail.number);
+  for (const [id] of SOLO_SECTIONS) {
+    assert.equal(validSection(trail.slug,id),individual);
+    if (individual) assert.equal(studyHref(trail.slug,id),"/trilhas/"+trail.slug+"?modo=individual#"+id);
+  }
+  const section = trail.sections[0][0];
+  assert.equal(studyHref(trail.slug, section), "/trilhas/"+trail.slug+"#"+section);
 }
 assert.equal(resolveTrail("__invalid__"),undefined);
 assert.equal(validSection("__invalid__","investigacao"),false);

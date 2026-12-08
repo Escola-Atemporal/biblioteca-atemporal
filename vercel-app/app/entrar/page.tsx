@@ -1,3 +1,4 @@
+import { LEARNING_TRAILS } from "../../lib/learning-progress";
 import BrandLogo from "../components/BrandLogo";
 import Link from "next/link";
 import { AuthError } from "next-auth";
@@ -15,26 +16,30 @@ export const metadata = {
 export default async function Login({
   searchParams,
 }: {
-  searchParams: Promise<{ erro?: string; convite?: string; senha?: string }>;
+  searchParams: Promise<{ erro?: string; convite?: string; senha?: string; estudo?: string }>;
 }) {
   const params = await searchParams;
+  const individual = LEARNING_TRAILS.find(trail => (trail.number === "07" || trail.number === "08") && trail.number === params.estudo);
+  const destination = individual ? "/trilhas/" + individual.slug + "?modo=individual" : "/painel";
+  const failedLogin = individual ? "/entrar?erro=credenciais&estudo=" + individual.number : "/entrar?erro=credenciais";
   const session = authConfigured ? await auth() : null;
   const role = await roleForEmailAsync(session?.user?.email);
+  if (session?.user?.email && role && individual) redirect(destination);
   const invalidCredentials = params?.erro === "credenciais";
 
   async function entrarComSenha(formData: FormData) {
     "use server";
     const email = String(formData.get("email") || "").trim().toLowerCase();
     const password = String(formData.get("password") || "");
-    if (!email || !password) redirect("/entrar?erro=credenciais");
+    if (!email || !password) redirect(failedLogin);
     try {
       await signIn("credentials", {
         email,
         password,
-        redirectTo: "/painel",
+        redirectTo: destination,
       });
     } catch (error) {
-      if (error instanceof AuthError) redirect("/entrar?erro=credenciais");
+      if (error instanceof AuthError) redirect(failedLogin);
       throw error;
     }
   }
@@ -52,12 +57,12 @@ export default async function Login({
       <div className="login-atm-shell">
         <section className="login-atm-form-wrap" aria-label="Acesso à área reservada">
           <div className="login-atm-panel">
-            <span className="login-atm-form-eyebrow">ACESSO RESERVADO</span>
+            <span className="login-atm-form-eyebrow">{individual ? "ESTUDO INDIVIDUAL · TRILHA " + individual.number : "ACESSO RESERVADO"}</span>
             <h1>{session?.user?.email && role ? "Sua jornada continua." : "Entrar na Biblioteca"}</h1>
             <p className="login-atm-description">
               {session?.user?.email && role
                 ? "Sua identidade foi confirmada. Acesse o painel ou encerre a sessão."
-                : "Entre com seu e-mail e senha autorizados pela Escola Atemporal."}
+                : individual ? individual.title : "Entre com seu e-mail e senha autorizados pela Escola Atemporal."}
             </p>
 
             {params?.convite === "ativado" && <p className="login-atm-notice" role="status">Seu acesso foi ativado. Entre com o e-mail e a senha que você acabou de definir.</p>}
@@ -67,7 +72,7 @@ export default async function Login({
               <div className="login-atm-connected">
                 <p>Você está conectado como <strong>{session.user.email}</strong>.</p>
                 <span>Perfil: {role}</span>
-                <Link className="login-atm-submit" href="/painel">Acessar meu painel <span aria-hidden="true">↗</span></Link>
+                <Link className="login-atm-submit" href={destination}>{individual ? "Abrir estudo individual" : "Acessar meu painel"} <span aria-hidden="true">↗</span></Link>
                 <form action={async () => { "use server"; await signOut({ redirectTo: "/entrar" }); }}>
                   <button type="submit" className="login-atm-secondary">Encerrar sessão</button>
                 </form>
@@ -103,14 +108,14 @@ export default async function Login({
                         Não foi possível entrar. Confira e-mail e senha e tente novamente. Após várias tentativas, aguarde alguns minutos.
                       </p>
                     )}
-                    <button type="submit" className="login-atm-submit">Entrar no meu painel <span aria-hidden="true">↗</span></button>
+                    <button type="submit" className="login-atm-submit">{individual ? "Entrar para estudar" : "Entrar no meu painel"} <span aria-hidden="true">↗</span></button>
                     <Link href="/esqueci-senha" className="login-atm-back">Esqueci minha senha</Link>
                   </form>
                 )}
                 {googleReady && (
                   <form className="login-atm-google-form" action={async () => {
                     "use server";
-                    await signIn("google", { redirectTo: "/painel" });
+                    await signIn("google", { redirectTo: destination });
                   }}>
                     {passwordReady && <div className="login-atm-divider"><span>ou</span></div>}
                     <button type="submit" className="login-atm-secondary">Continuar com Google <span aria-hidden="true">↗</span></button>

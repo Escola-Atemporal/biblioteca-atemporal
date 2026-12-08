@@ -14,6 +14,7 @@ type Props = {
   introduction: string;
   picture: Picture;
   facts: string[];
+  formatLink?: { href: string; label: string };
   start: Action;
   resources: Action;
   sections: Action[];
@@ -26,7 +27,7 @@ type Props = {
 /** Shared editorial layout from Princípios e Discernimento. Authorization stays in the route. */
 export default function LearningTrail({
   number, title, question, introduction, picture, facts, start, resources, sections,
-  closing, credit, children, className = "",
+  closing, credit, children, className = "", formatLink,
 }: Props) {
   return <main className={`learning-page circulo-inspired ${className}`.trimEnd()} id="topo">
     <a className="skip-to-content" href={"#" + sections[0].id}>Ir para o conteúdo da trilha</a>
@@ -48,6 +49,7 @@ export default function LearningTrail({
           <div className="learning-hero-links">
             <a className="primary" href={"#" + start.id}>{start.label} <span aria-hidden="true">↗</span></a>
             <a className="outline" href={"#" + resources.id}>{resources.label} <span aria-hidden="true">↓</span></a>
+            {formatLink && <Link className="outline" href={formatLink.href}>{formatLink.label} <span aria-hidden="true">↗</span></Link>}
           </div>
         </div>
         <div className="learning-hero-picture" data-photograph={picture.photograph || undefined}>
