@@ -1,5 +1,6 @@
 import HomeNavigation from "./components/HomeNavigation";
-import TrailCover from "./components/TrailCover";
+import TrailCover, { type TrailSlide } from "./components/TrailCover";
+import materials from "../data/capas-materiais.json";
 import shelf from "./components/trail-shelf.module.css";
 import BrandLogo from "./components/BrandLogo";
 import Link from "next/link";
@@ -68,6 +69,25 @@ const tracks: Record<string, { name: string; kicker: string; inquiry: string; im
     images: ["/capas-trilhas/escolhas.webp", "/capas-trilhas/roda.webp"],
   },
 };
+
+function gallery(number: string, photos: [string, string], title: string): TrailSlide[] {
+  const entries = materials[number as keyof typeof materials];
+  const slides: TrailSlide[] = [{ kind: "photo", image: photos[0], title }];
+  if (entries) {
+    const pdfs = entries.filter(item => item.kind === "pdf");
+    const videos = entries.filter(item => item.kind === "video");
+    for (let i = 0; i < Math.max(pdfs.length, videos.length); i++) {
+      for (const item of [pdfs[i], videos[i]]) {
+        if (item) slides.push({
+          kind: item.kind === "pdf" ? "pdf" : "video",
+          image: item.image, title: item.title, credit: item.credit,
+        });
+      }
+    }
+  }
+  slides.push({ kind: "photo", image: photos[1], title });
+  return slides;
+}
 
 const schoolArticles = [
   {
@@ -151,8 +171,7 @@ export default function HomePage() {
               const track = tracks[item.track];
               const journey = LEARNING_TRAILS.find(trail => trail.number === item.track);
               return (
-                <article key={item.id} className={shelf.card} data-track={item.track}>
-                  <TrailCover number={item.track} images={track.images} />
+                <TrailCover key={item.id} number={item.track} slides={gallery(item.track, track.images, track.name)}>
                   <div className={shelf.copy}>
                     <h3>{track.name}</h3>
                     <span className={shelf.kicker}>{track.kicker}</span>
@@ -164,7 +183,7 @@ export default function HomePage() {
                       </Link>
                     ) : <span className={shelf.action}>Conteúdo em preparação</span>}
                   </div>
-                </article>
+                </TrailCover>
               );
             })}
           </div>
