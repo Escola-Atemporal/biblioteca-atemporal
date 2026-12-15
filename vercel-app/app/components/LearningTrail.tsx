@@ -18,6 +18,7 @@ type Props = {
   formatLink?: { href: string; label: string };
   start: Action;
   resources: Action;
+  media?: Action;
   sections: Action[];
   closing: { title: ReactNode; text: string };
   credit: string;
@@ -27,7 +28,7 @@ type Props = {
 
 /** Shared editorial layout from Princípios e Discernimento. Authorization stays in the route. */
 export default function LearningTrail({
-  number, title, question, introduction, picture, facts, start, resources, sections,
+  number, title, question, introduction, picture, facts, start, resources, media, sections,
   closing, credit, children, className = "", formatLink, collection,
 }: Props) {
   return <main className={`learning-page circulo-inspired ${className}`.trimEnd()} id="topo">
@@ -50,6 +51,7 @@ export default function LearningTrail({
           <div className="learning-hero-links">
             <a className="primary" href={"#" + start.id}>{start.label} <span aria-hidden="true">↗</span></a>
             <a className="outline" href={"#" + resources.id}>{resources.label} <span aria-hidden="true">↓</span></a>
+            {media && <a className="outline" href={"#" + media.id}>{media.label} <span aria-hidden="true">↓</span></a>}
             {formatLink && <Link className="outline" href={formatLink.href}>{formatLink.label} <span aria-hidden="true">↗</span></Link>}
           </div>
         </div>

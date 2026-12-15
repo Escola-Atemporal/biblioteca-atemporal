@@ -57,21 +57,26 @@ export default function Journey({reviewer,published,sample,questions,theme:t,src
         <span className={s.kicker}>Prática de 3 min · dentro da Clareira</span>
         <h3>Experimente com o caso</h3><p>{ed.exercise}</p>
       </aside>}
-      {reviewer && <section id="videos" className={s.media}><h3>Vídeo de referência para a curadoria</h3>
-        <p>O encontro pode ser conduzido sem exibição. {ed?.policy || "Confirme as permissões de uso antes de exibir ou compartilhar."}{" "}
-          {ed?.licenseUrl && <a href={ed.licenseUrl} target="_blank" rel="noreferrer">Consultar as condições ↗</a>}</p>
+      <section id="videos" className={s.media}><h3>Vídeo da trilha</h3>
         <TrailVideoGrid videos={[{title:video.title,creator:video.credit,image:video.image,href:video.source,
-          observation:ed?.cue?"Ponto de consulta provisório em "+ed.cue.marker+" ("+ed.cue.origin+"). Confira a marca na edição original.":"Minutagem pendente de conferência na gravação original.",
-          question:ed?.watch ?? t.probe}]}/>
-        {ed?.cue && <p><a href={ed.cue.url} target="_blank" rel="noreferrer">Conferir a origem da marca de {ed.cue.marker} ↗</a></p>}
-        {ed?.alternative && <aside className={s.exercise}>
-          <span className={s.kicker}>Outra edição · consulta restrita</span>
-          <p><a href={ed.alternative.url} target="_blank" rel="noreferrer">{ed.alternative.title} ↗</a></p>
-          <p>{ed.alternative.note}</p>
+          observation:"Assista na fonte original. Identifique uma ideia que ajude a explicar o caso desta trilha.",
+          question:t.probe}]}/>
+        {reviewer && <aside aria-label="Curadoria do vídeo">
+          <h4>Referência para a curadoria</h4>
+          <p>O encontro pode ser conduzido sem exibição. {ed?.policy || "Confirme as permissões de uso antes de exibir ou compartilhar."}{" "}
+            {ed?.licenseUrl && <a href={ed.licenseUrl} target="_blank" rel="noreferrer">Consultar as condições ↗</a>}</p>
+          {ed?.watch && <p>{ed.watch}</p>}
+          <p>{ed?.cue?"Ponto de consulta provisório em "+ed.cue.marker+" ("+ed.cue.origin+"). Confira a marca na edição original.":"Minutagem pendente de conferência na gravação original."}</p>
+          {ed?.cue && <p><a href={ed.cue.url} target="_blank" rel="noreferrer">Conferir a origem da marca de {ed.cue.marker} ↗</a></p>}
+          {ed?.alternative && <div className={s.exercise}>
+            <span className={s.kicker}>Outra edição · consulta restrita</span>
+            <p><a href={ed.alternative.url} target="_blank" rel="noreferrer">{ed.alternative.title} ↗</a></p>
+            <p>{ed.alternative.note}</p>
+          </div>}
+          <VideoCheck key={t.number} number={t.number} version={version}
+            original={{title:video.title,url:video.source}} alternative={ed?.alternative}/>
         </aside>}
-        <VideoCheck key={t.number} number={t.number} version={version}
-          original={{title:video.title,url:video.source}} alternative={ed?.alternative}/>
-      </section>}
+      </section>
       <section id="livros" className="learning-books">
         <TrailBookShelf title="Leitura complementar" trail={t.number} introduction="Para aprofundar depois do encontro. Consulte as condições de uso na fonte."
           books={[{titulo:book.title,autor:book.credit,tom:"violet",capa:t.tags[0],tipo:"Acervo da Biblioteca",
@@ -151,6 +156,7 @@ export default function Journey({reviewer,published,sample,questions,theme:t,src
     facts={[published?"Ritmo EA · 6 fases":"Onda "+t.wave+" · Em validação",individual?"Estudo individual":"Encontro de 60 min",t.audience,done.length+" de 6 fases concluídas"]}
     start={{id:start,label:target?"Retomar":done.length===6?"Revisitar":"Começar"}}
     resources={{id:"percurso",label:"Ver percurso"}}
+    media={{id:"videos",label:"Vídeo da trilha"}}
     formatLink={{href:THEMATIC_PATH+"/"+t.number+(individual?"":"?modo=individual"),label:individual?"Preparar encontro":"Estudar individualmente"}}
     sections={sections} closing={{title:t.impact,text:"Na próxima revisão, retome o registro da fase Ciclo e compare a intenção com o efeito observado."}}
     credit="Ritmo EA">

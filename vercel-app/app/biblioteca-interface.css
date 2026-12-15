@@ -139,6 +139,30 @@
 .biblioteca-interface .dashboard-atm .dashboard-atm-hero { padding-block: clamp(32px,4.5vw,68px); }
 .biblioteca-interface .dashboard-atm .dashboard-study-link { display: inline-flex; align-items: center; gap: 14px; margin: 12px 0; text-decoration: none; }
 .biblioteca-interface .dashboard-atm .dashboard-atm-user { margin-top: 14px; }
+.biblioteca-interface .dashboard-hero-actions {
+  display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0;
+}
+.biblioteca-interface .dashboard-atm .dashboard-hero-actions .dashboard-study-link { margin: 0; }
+.biblioteca-interface .dashboard-atm .dashboard-study-link + .dashboard-study-link {
+  border-color: var(--ea-gray); background: var(--ea-ink); color: var(--ea-paper);
+}
+.biblioteca-interface .hero-quick-links { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 8px; }
+.biblioteca-interface :is(.hero-quick-links,.dashboard-hero-actions) .hero-account-link {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  font: 600 .88rem/1.4 var(--ea-type); text-decoration: underline; text-underline-offset: .28em;
+  color: var(--ea-paper);
+}
+.biblioteca-interface .dashboard-hero-actions .hero-account-link { margin-inline-start: 8px; }
+.biblioteca-interface :is(.hero-quick-links,.dashboard-hero-actions) .hero-account-link:hover,
+.biblioteca-interface .dashboard-atm .dashboard-study-link + .dashboard-study-link:hover {
+  background: transparent; color: var(--ea-yellow); border-color: currentColor;
+}
+@media (max-width: 540px) {
+  .biblioteca-interface .dashboard-hero-actions .hero-account-link { margin-inline-start: 0; }
+  .biblioteca-interface .dashboard-atm .dashboard-hero-actions .dashboard-study-link {
+    width: 100%; justify-content: space-between;
+  }
+}
 .biblioteca-interface .dashboard-atm .personal-learning-continue,
 .biblioteca-interface .dashboard-atm .learning-progress-track[data-progress="em_andamento"] {
   border: 1px solid var(--ea-edge); border-inline-start: 4px solid var(--ea-violet);
@@ -174,6 +198,8 @@
   .biblioteca-interface main .topbar { padding: 8px 16px; gap: 6px 12px; min-height: 60px; }
   .biblioteca-interface .topbar .brand-library,.biblioteca-interface .topbar .brand-divider { display: none; }
   .biblioteca-interface main .topbar nav { gap: 4px 12px; }
+}
+@media (max-width: 960px) {
   .biblioteca-interface .biblioteca-home .topbar .home-navigation { position: static; margin-left: auto; }
   .biblioteca-interface .home-navigation .nav-login { padding-inline: 14px; }
   .biblioteca-interface .topbar .home-navigation[data-enhanced="true"] .home-menu-trigger {
@@ -187,6 +213,10 @@
   .biblioteca-interface .topbar .home-navigation[data-enhanced="true"] #home-navigation-links[data-open="true"] { display: grid; grid-template-columns: 1fr 1fr; }
   .biblioteca-interface #home-navigation-links { flex-wrap: wrap; gap: 4px 14px; }
   .biblioteca-interface .biblioteca-home .topbar #home-navigation-links a { display: inline-flex; }
+}
+@media(max-width:760px) {
+  .biblioteca-interface .biblioteca-home.referencia-trilha01 .atemporal-hero-actions { align-self:stretch; width:100%; max-width:430px; }
+  .biblioteca-interface .biblioteca-home.referencia-trilha01 .atemporal-hero-actions :is(.primary,.outline) { justify-content:space-between; width:100%; }
   .biblioteca-interface .biblioteca-home .atemporal-masthead::before { background: linear-gradient(90deg,rgb(0 0 0 / .90) 0%,rgb(0 0 0 / .85) 58%,rgb(0 0 0 / .72) 100%); }
   .biblioteca-interface .biblioteca-home .atemporal-masthead-content { padding: 38px 22px 32px; }
   .biblioteca-interface .biblioteca-home.referencia-trilha01 .atemporal-masthead h1 { font-size: clamp(44px,11.5vw,68px); max-width: 100%; }

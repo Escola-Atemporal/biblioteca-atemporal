@@ -39,6 +39,15 @@ export function hasIndividualStudy(trail: (typeof LEARNING_TRAILS)[number]) {
 // They must never be resolved as existing member tracks.
 export const THEMATIC_COLLECTION = "ritmo-v1";
 export const THEMATIC_PATH = "/trilhas/tematicas";
+export const THEMATIC_VIDEOS = THEMATIC_PATH + "?recurso=videos";
+// The public shortcuts go through sign-in. Signed-in members continue immediately.
+export const THEMATIC_LOGIN="/entrar?estudo=tematicas";
+export const THEMATIC_VIDEO_LOGIN=THEMATIC_LOGIN+"&recurso=videos";
+export function thematicEntry(study?:string, resource?:string) {
+  if (study!=="tematicas") return null;
+  return resource==="videos" ? {path:THEMATIC_VIDEOS,login:THEMATIC_VIDEO_LOGIN}
+    : {path:THEMATIC_PATH,login:THEMATIC_LOGIN};
+}
 export const THEMATIC_SECTIONS = [
   ["presenca", "Presença", "Chegar inteiro", 4],
   ["clareira", "Clareira", "Ampliar a perspectiva", 10],

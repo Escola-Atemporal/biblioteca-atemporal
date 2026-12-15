@@ -5,7 +5,7 @@ import shelf from "./components/trail-shelf.module.css";
 import BrandLogo from "./components/BrandLogo";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { LEARNING_TRAILS, TRAIL_COUNT } from "../lib/learning-progress";
+import { LEARNING_TRAILS, THEMATIC_LOGIN, THEMATIC_VIDEO_LOGIN, TRAIL_COUNT } from "../lib/learning-progress";
 import catalog from "../data/catalogo-publico.json";
 
 export const metadata: Metadata = {
@@ -155,10 +155,14 @@ export default function HomePage() {
             <div className="atemporal-overline"><span className="square-dot" aria-hidden="true" /> BIBLIOTECA ATEMPORAL <span className="overline-divider">/</span> ACERVO EXPERIENCIALISTA</div>
             <h1 id="home-title">O QUE NÃO MUDA <span>QUANDO TUDO MUDA?</span></h1>
             <p className="atemporal-masthead-question">O essencial permanece. O aprendizado continua.</p>
-            <p className="atemporal-masthead-description">Uma biblioteca viva da Escola Atemporal. Treze jornadas para ampliar repertórios, investigar escolhas e transformar conhecimento em prática.</p>
+            <p className="atemporal-masthead-description">Explore as 13 jornadas da Escola ou escolha uma das 19 trilhas temáticas para estudar individualmente ou em grupo.</p>
             <div className="atemporal-hero-actions">
-              <a href="#trilhas" className="primary">Explorar as trilhas <span aria-hidden="true">↗</span></a>
-              <Link href="/entrar" className="outline">Acessar minha biblioteca <span aria-hidden="true">↗</span></Link>
+              <Link href={THEMATIC_LOGIN} prefetch={false} className="primary">Trilhas temáticas <span aria-hidden="true">↗</span></Link>
+              <Link href={THEMATIC_VIDEO_LOGIN} prefetch={false} className="outline">Vídeos das trilhas <span aria-hidden="true">↗</span></Link>
+            </div>
+            <div className="hero-quick-links">
+              <a className="hero-account-link" href="#trilhas">Explorar jornadas <span aria-hidden="true">↓</span></a>
+              <Link href="/entrar" className="hero-account-link">Acessar minha biblioteca <span aria-hidden="true">↗</span></Link>
             </div>
           </div>
           <figure className="atemporal-masthead-visual school-real-hero">
