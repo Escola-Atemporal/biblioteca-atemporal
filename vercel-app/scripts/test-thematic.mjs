@@ -34,3 +34,21 @@ const action=read("app/trilhas/tematicas/actions.ts");
 assert.match(action,/await thematicAccess\(number\)[\s\S]+access.email[\s\S]+AND email=\$2[\s\S]+AND revision=\$7/);
 assert.match(read("app/trilhas/tematicas/[numero]/page.tsx"),/thematicAccess\(numero\)[\s\S]+access.email[\s\S]+role!=="administrador"/);
 console.log("OK: coleção temática, registros de fase, regras de acesso e retomada.");
+
+const editorial={exercise:"A",watch:"B",policy:"C",bookNote:"D",
+  guide:Array(6).fill({script:"P",evidence:"Q"}),
+  cue:{marker:"03:25",origin:"Índice",url:"https://example.org/source"}};
+function withGuidance(info){
+  return readCollection({...fixture,items:[{...fixture.items[0],editorial:info},...fixture.items.slice(1)]});
+}
+assert.deepEqual(withGuidance(editorial).items[0].editorial,editorial);
+for(const invalid of [{guide:[]},{watch:""},{cue:{...editorial.cue,marker:"03:89"}},
+    {cue:{...editorial.cue,url:"data:text/html,hello"}},{licenseUrl:"javascript:test"}]) {
+  const collection=withGuidance({...editorial,...invalid});
+  assert.equal(collection.items.length,19);
+  assert.equal(collection.items[0].editorial,undefined);
+}
+const pilot=read("app/trilhas/tematicas/[numero]/validacao/page.tsx");
+assert.match(pilot,/numero!=="01"[\s\S]+thematicAccess\(numero\)[\s\S]+if\(!access\) redirect/);
+assert.doesNotMatch(read("app/trilhas/tematicas/[numero]/validacao/Review.tsx"),/localStorage|sessionStorage|fetch\(|savePhase/);
+console.log("OK: revisão restrita, roteiro opcional e referências de curadoria.");
