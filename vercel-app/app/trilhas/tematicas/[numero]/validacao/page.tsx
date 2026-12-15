@@ -13,7 +13,7 @@ export default async function Pilot({params}:{params:Promise<{numero:string}>}) 
   const {numero}=await params;
   if(numero!=="01") notFound();
   const access=await thematicAccess(numero);
-  if(!access) redirect("/painel?acesso=restrito");
+  if(!access?.reviewer) redirect("/painel?acesso=restrito");
   const {theme:t,sources}=access.items[0];
   const ed=t.editorial;
   if(!ed?.guide) notFound();

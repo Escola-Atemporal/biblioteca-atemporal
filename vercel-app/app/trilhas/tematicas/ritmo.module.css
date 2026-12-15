@@ -97,7 +97,7 @@
 .journey .phase .matrix p { margin-bottom:0; }
 .journey :global(.learning-hero) :global(.learning-crumb) { margin-bottom:clamp(20px,3vw,46px); }
 .journey .phase .guide { font-size:.95rem; color:#4e425f; font-weight:550; }
-.exercise { margin:2rem 0; border-left:4px solid var(--ea-violet); padding:1.3rem clamp(1rem,3vw,2rem); background:#ede8f5; }
+.exercise { scroll-margin-top:5rem; margin:2rem 0; border-left:4px solid var(--ea-violet); padding:1.3rem clamp(1rem,3vw,2rem); background:#ede8f5; }
 .exercise p:last-child { margin:0; }
 .head .reviewLink { display:block; margin-top:1.3rem; color:white; font-weight:650; text-decoration:underline; text-underline-offset:4px; }
 .reviewBar { background:#efe8f9; color:#161616; padding:1.3rem 0; }

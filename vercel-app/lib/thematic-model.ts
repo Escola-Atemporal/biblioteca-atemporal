@@ -74,3 +74,8 @@ export function matches(search:string, words:string) {
   const haystack=normalize(words);
   return normalize(search).split(/\s+/).every(term=>haystack.includes(term));
 }
+
+// The back office and member edition are separate grants.
+export function canOpenEdition(published:boolean,reviewer:boolean) {
+  return published===true || reviewer===true;
+}

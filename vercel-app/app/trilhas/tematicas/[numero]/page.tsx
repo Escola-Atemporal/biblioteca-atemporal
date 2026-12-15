@@ -22,6 +22,6 @@ export default async function ThemePage({params,searchParams}:{
     `SELECT module_no::text||'-'||lesson_no::text AS key, title FROM biblioteca_institutional_lessons
      WHERE published AND module_no::text||'-'||lesson_no::text=ANY($1::text[]) ORDER BY module_no,lesson_no`,
     [data.theme.lessons]);
-  return <Journey {...data} questions={access.questions} sample={access.sample} individual={(await searchParams).modo==="individual"} records={records}
+  return <Journey {...data} reviewer={access.reviewer} published={access.published} questions={access.questions} sample={access.sample} individual={(await searchParams).modo==="individual"} records={records}
     lessons={lessons} version={access.version} date={access.reviewDate} atlasUrl={access.atlasUrl}/>;
 }

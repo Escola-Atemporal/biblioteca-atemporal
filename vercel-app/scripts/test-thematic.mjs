@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { THEMATIC_SECTIONS as phases, validTheme, validPhase, resumePhase, resolveTrail } from "../lib/learning-progress.ts";
-import { matches,readCollection } from "../lib/thematic-model.ts";
+import { matches,readCollection,canOpenEdition } from "../lib/thematic-model.ts";
 
 assert.equal(phases.reduce((n,step)=>n+step[3],0),60);
 assert.equal(new Set(phases.map(([id])=>id)).size,6);
@@ -49,6 +49,21 @@ for(const invalid of [{guide:[]},{watch:""},{cue:{...editorial.cue,marker:"03:89
   assert.equal(collection.items[0].editorial,undefined);
 }
 const pilot=read("app/trilhas/tematicas/[numero]/validacao/page.tsx");
-assert.match(pilot,/numero!=="01"[\s\S]+thematicAccess\(numero\)[\s\S]+if\(!access\) redirect/);
+assert.match(pilot,/numero!=="01"[\s\S]+thematicAccess\(numero\)[\s\S]+if\(!access\?\.reviewer\) redirect/);
 assert.doesNotMatch(read("app/trilhas/tematicas/[numero]/validacao/Review.tsx"),/localStorage|sessionStorage|fetch\(|savePhase/);
 console.log("OK: revisão restrita, roteiro opcional e referências de curadoria.");
+
+for (const [published,reviewer,expected] of [
+  [false,false,false],[false,true,true],[true,false,true],[true,true,true],
+  [null,false,false],["true",false,false],[false,undefined,false]
+]) assert.equal(canOpenEdition(published,reviewer),expected);
+assert.ok(access.includes('can(role,"tracks:read")'));
+assert.ok(access.includes("document - 'publication'"));
+assert.ok(access.includes("publication,revision"));
+assert.ok(access.includes("publication,audience"));
+assert.equal(access.split("!canOpenEdition(edition.published,reviewer)").length-1,2);
+const journey=read("app/trilhas/tematicas/Journey.tsx");
+assert.ok(journey.includes('{reviewer && <section id="videos"'));
+assert.ok(journey.includes('{reviewer && pilot && ed?.guide'));
+assert.ok(read("app/trilhas/tematicas/page.tsx").includes("access.reviewer?[video.title,video.credit]:[]"));
+console.log("OK: edição de membros, catálogo, atividades, revisão e materiais reservados.");

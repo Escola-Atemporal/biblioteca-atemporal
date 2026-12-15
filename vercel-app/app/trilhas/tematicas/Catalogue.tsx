@@ -9,8 +9,8 @@ import s from "./ritmo.module.css";
 
 type Card = {number:string; title:string; wave:number; audience:string; caseTitle:string;
   src:string; search:string; opening:string; done:string[]};
-const resources=[
-  ["presenca","Abertura · 4 min"],["clareira","Clareira · 10 min"],["videos","Vídeo · curadoria"],["livros","Leitura"],
+const allResources=[
+  ["presenca","Abertura · 4 min"],["clareira","Clareira · 10 min"],["pratica","Prática · 3 min"],["videos","Vídeo · curadoria"],["livros","Leitura"],
   ["espectro","Dilemas · 10 min"],["campo","Dinâmicas · 18 min"],["ciclo","Projeto · 12 min"],["horizonte","Impacto · 6 min"]
 ];
 const options=[
@@ -19,7 +19,10 @@ const options=[
   ["progress","Progresso",["A iniciar","Em andamento","Concluída"]]
 ] as const;
 
-export default function Catalogue({cards,review}:{cards:Card[];review:boolean}) {
+export default function Catalogue({cards,review,reviewer,published}:{
+  cards:Card[];review:boolean;reviewer:boolean;published:boolean;
+}) {
+  const resources=allResources.filter(([id])=>reviewer || id!=="videos");
   const [query,setQuery]=useState("");
   const [filters,setFilters]=useState<Record<string,string>>({});
   const [anchor,setAnchor]=useState("");
@@ -35,16 +38,18 @@ export default function Catalogue({cards,review}:{cards:Card[];review:boolean}) 
     <div className={s.head}>
       <div className={s.wrap}>
         <div>
-          <span className={s.kicker}>RITMO EA · CURADORIA</span>
+          <span className={s.kicker}>RITMO EA · {reviewer?"CURADORIA":"BIBLIOTECA ATEMPORAL"}</span>
           <h1>Trilhas <em>temáticas.</em></h1>
           <p>Encontre uma situação de trabalho e prepare um encontro de uma hora. Você também pode percorrer as seis fases individualmente.</p>
-          <span className={s.stamp}>Em validação pedagógica</span>
+          <span className={s.stamp}>{published
+            ? (reviewer?"Disponível aos membros · Área de curadoria":"Estudo individual e em grupo")
+            : "Em validação pedagógica"}</span>
           {pilot && review && <Link className={s.reviewLink} href={THEMATIC_PATH+"/01/validacao"}>Avaliar o piloto ↗</Link>}
         </div>
         {pilot && <Link className={s.pilot} href={THEMATIC_PATH+"/01"}>
           <img src={pilot.src} alt="" width="600" height="380" />
-          <div><span>01 &nbsp; / &nbsp; PILOTO DE COLABORAÇÃO</span><strong>{pilot.caseTitle}</strong>
-            <span>Abrir piloto ↗</span></div>
+          <div><span>01 &nbsp; / &nbsp; {reviewer?"PILOTO DE COLABORAÇÃO":"COMECE POR AQUI"}</span><strong>{pilot.caseTitle}</strong>
+            <span>{reviewer?"Abrir piloto":"Abrir trilha"} ↗</span></div>
         </Link>}
       </div>
     </div>

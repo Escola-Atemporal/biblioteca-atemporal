@@ -5,7 +5,7 @@ import { roleForEmailAsync } from "./access";
 import { permittedEmail, permittedTrail } from "./individual-access";
 import { databaseConfigured, dbQuery } from "./database";
 import { LEARNING_TRAILS, THEMATIC_COLLECTION } from "./learning-progress";
-import { readCollection } from "./thematic-model";
+import { readCollection, canOpenEdition } from "./thematic-model";
 import materials from "../data/capas-materiais.json";
 import manifest from "../data/origens-visuais.json";
 
@@ -26,27 +26,43 @@ const descriptions:Record<string,string>={
 const covers = new Map(manifest.imagens.flatMap(x => x.capaCatalogo
   ? [[x.capaCatalogo.arquivo, x.observacao] as const] : []));
 
-// Intentionally omit the entire callout if this release has not been provisioned yet.
-export async function hasThematicCollection() {
-  if (!databaseConfigured) return false;
-  try {
-    const rows=await dbQuery("SELECT 1 FROM biblioteca_thematic_collections WHERE code=$1",[THEMATIC_COLLECTION]);
-    return rows.length>0;
-  } catch { return false; }
+// A release applies only to the specific collection reviewed for member access.
+// Unmarked documents and subsequent edits are private by default. The editorial
+// status and the release are independent. Neither changes the caller's role.
+async function loadCollection() {
+  const [row]=await dbQuery<{document:unknown;published:boolean}>(`
+    SELECT document, COALESCE(
+      document #>> '{publication,audience}' = 'members' AND
+      document #>> '{publication,revision}' = md5((document - 'publication')::text),
+      false) AS published
+    FROM biblioteca_thematic_collections WHERE code=$1`,[THEMATIC_COLLECTION]);
+  const doc=readCollection(row?.document);
+  return doc ? {doc,published:row.published===true} : null;
 }
 
-// Enforce the same role, draft and linked track checks for index, detail and writes.
-// Never pass the raw collection to a client component.
+// Reuse the dashboard's existing trail decisions. Never pass the document to the client.
+export async function thematicSummary(allowedSlugs:readonly string[],reviewer:boolean) {
+  if (!databaseConfigured || !allowedSlugs.length) return null;
+  try {
+    const edition=await loadCollection();
+    if (!edition || !canOpenEdition(edition.published,reviewer)) return null;
+    const allowed=new Set<string>(LEARNING_TRAILS.filter(t=>allowedSlugs.includes(t.slug)).map(t=>t.number));
+    const count=edition.doc.items.filter(t=>allowed.has(t.parent)).length;
+    return count ? {count,published:edition.published} : null;
+  } catch { return null; }
+}
+
+// Catalogue, direct URLs and writes all enforce the same access decisions.
 export async function thematicAccess(number?:string) {
   if (!authConfigured || !databaseConfigured) return null;
   const email=(await auth())?.user?.email?.trim().toLowerCase();
   if (!email) return null;
   const role=await roleForEmailAsync(email);
-  if (!can(role,"drafts:read") || !await permittedEmail(email,"drafts:read")) return null;
-  const [row]=await dbQuery<{document:unknown}>(
-    "SELECT document FROM biblioteca_thematic_collections WHERE code=$1",[THEMATIC_COLLECTION]);
-  const doc=readCollection(row?.document);
-  if (!doc) return null;
+  if (!role || !can(role,"tracks:read")) return null;
+  const reviewer=can(role,"drafts:read") && await permittedEmail(email,"drafts:read");
+  const edition=await loadCollection();
+  if (!edition || !canOpenEdition(edition.published,reviewer)) return null;
+  const {doc,published}=edition;
   const selected=doc.items.filter(t=>number===undefined || t.number===number);
   const links=LEARNING_TRAILS.filter(t=>selected.some(s=>s.parent===t.number));
   const flags=await Promise.all(links.map(t=>permittedTrail(email,t.slug)));
@@ -61,5 +77,5 @@ export async function thematicAccess(number?:string) {
     return [{theme,parent,src,alt,video,book,sources:theme.sources.map(key=>doc.sources[key])}];
   });
   if (!items.length) return null;
-  return {email,role,items,questions:doc.questions,sample:doc.pilot,version:doc.version,reviewDate:doc.reviewDate,status:doc.status,atlasUrl:doc.atlasUrl};
+  return {email,role,reviewer,published,items,questions:doc.questions,sample:doc.pilot,version:doc.version,reviewDate:doc.reviewDate,status:doc.status,atlasUrl:doc.atlasUrl};
 }
