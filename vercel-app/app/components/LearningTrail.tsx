@@ -9,6 +9,7 @@ type Picture = { src: string; alt: string; width: number; height: number; captio
 
 type Props = {
   number: string;
+  collection?: { href: string; name: string; count: number };
   title: ReactNode;
   question: string;
   introduction: string;
@@ -27,22 +28,22 @@ type Props = {
 /** Shared editorial layout from Princípios e Discernimento. Authorization stays in the route. */
 export default function LearningTrail({
   number, title, question, introduction, picture, facts, start, resources, sections,
-  closing, credit, children, className = "", formatLink,
+  closing, credit, children, className = "", formatLink, collection,
 }: Props) {
   return <main className={`learning-page circulo-inspired ${className}`.trimEnd()} id="topo">
     <a className="skip-to-content" href={"#" + sections[0].id}>Ir para o conteúdo da trilha</a>
     <header className="topbar">
       <BrandLogo />
       <nav aria-label="Navegação principal da trilha">
-        <Link href="/#trilhas">Todas as trilhas</Link>
+        <Link href={collection?.href ?? "/#trilhas"}>{collection?.name ?? "Todas as trilhas"}</Link>
         <Link href="/painel" className="nav-login">Meu painel ↗</Link>
       </nav>
     </header>
     <section className="learning-hero" aria-labelledby="titulo-trilha">
       <div className="learning-wrap">
         <div className="learning-hero-copy">
-          <div className="learning-crumb"><Link href="/">Biblioteca</Link> <span>/</span> Trilha {number}</div>
-          <span className="eyebrow">JORNADA DE INVESTIGAÇÃO · {number} / {TRAIL_COUNT}</span>
+          <div className="learning-crumb"><Link href={collection?.href ?? "/"}>{collection?.name ?? "Biblioteca"}</Link> <span>/</span> Trilha {number}</div>
+          <span className="eyebrow">{collection ? "RITMO EA" : "JORNADA DE INVESTIGAÇÃO"} · {number} / {collection?.count ?? TRAIL_COUNT}</span>
           <h1 id="titulo-trilha">{title}</h1>
           <p className="learning-lead">{question}</p>
           <p className="learning-intro">{introduction}</p>
@@ -67,7 +68,7 @@ export default function LearningTrail({
     <section className="learning-end"><div className="learning-wrap">
       <span className="eyebrow">A INVESTIGAÇÃO CONTINUA</span>
       <h2>{closing.title}</h2><p>{closing.text}</p>
-      <Link href="/#trilhas" className="primary light">Voltar ao catálogo de trilhas ↗</Link>
+      <Link href={collection?.href ?? "/#trilhas"} className="primary light">Voltar ao catálogo de trilhas ↗</Link>
     </div></section>
     <footer><span>© Escola Atemporal · Biblioteca Atemporal</span>
       <a className="learning-top-link" href="#topo">↑ Voltar ao início</a><span>Trilha {number} · {credit}</span>

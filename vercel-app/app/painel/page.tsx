@@ -1,3 +1,4 @@
+import { hasThematicCollection } from "../../lib/thematic-access";
 import { can } from "../../lib/permissions";
 import BrandLogo from "../components/BrandLogo";
 import PresenceHeartbeat from "../components/PresenceHeartbeat";
@@ -29,6 +30,7 @@ export default async function Painel({searchParams}:{searchParams:Promise<{progr
 
   const params=await searchParams;
   const canReviewDrafts = await permittedEmail(session.user.email, "drafts:read");
+  const showThematic = canReviewDrafts && can(role,"drafts:read") && await hasThematicCollection();
   const allowedFlags=await Promise.all(LEARNING_TRAILS.map(t=>permittedTrail(currentEmail,t.slug)));
   const allowedTrails=LEARNING_TRAILS.filter((_,i)=>allowedFlags[i]).map(t=>t.slug);
   let progress:ProgressRecord[]=[];
@@ -81,6 +83,13 @@ export default async function Painel({searchParams}:{searchParams:Promise<{progr
       <div className="dashboard-atm-body dashboard-atm-container">
         {params.progresso==="salvo"&&<p role="status" className="learning-save-confirmation">Progresso atualizado com sucesso. Você poderá retomar esta trilha de onde parou.</p>}
         {params.acesso==="restrito"&&<p role="alert" className="learning-save-confirmation">Esta trilha não está liberada para sua conta. Consulte a administração da Escola.</p>}
+        {showThematic && <section className="dashboard-atm-editorial" aria-labelledby="temas-heading">
+          <div><span className="dashboard-atm-eyebrow">CURADORIA · EM VALIDAÇÃO</span>
+            <h2 id="temas-heading">Trilhas <em>temáticas.</em></h2>
+            <p>Prepare uma experiência em seis fases, teste as atividades e registre o que precisa de revisão.</p>
+          </div>
+          <Link className="dashboard-atm-editorial-link" href="/trilhas/tematicas">Abrir trilhas temáticas ↗</Link>
+        </section>}
         <LearningOverview progress={progress} progressUnavailable={progressUnavailable} reflections={reflections} reflectionsUnavailable={reflectionsUnavailable} reflectionCount={reflectionCount} allowedTrails={allowedTrails}/>
         <div className="dashboard-atm-heading" id="minhas-trilhas">
           <div>
