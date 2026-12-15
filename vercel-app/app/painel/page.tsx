@@ -9,7 +9,7 @@ import { roleForEmailAsync } from "../../lib/access";
 import { databaseConfigured,dbQuery } from "../../lib/database";
 import type { ProgressRecord } from "../../lib/learning-progress";
 import ProgressCards from "./ProgressCards";
-import {LEARNING_TRAILS} from "../../lib/learning-progress";
+import {LEARNING_TRAILS, THEMATIC_PATH, THEMATIC_VIDEOS} from "../../lib/learning-progress";
 import {permittedTrail,permittedEmail} from "../../lib/individual-access";
 import LearningOverview, { type RecentReflection } from "./LearningOverview";
 
@@ -71,7 +71,13 @@ export default async function Painel({searchParams}:{searchParams:Promise<{progr
           <span className="dashboard-atm-eyebrow">ESPAÇO DE APRENDIZAGEM / ACESSO AUTORIZADO</span>
           <h1>Seu repertório <em>continua aqui.</em></h1>
           <p>Um convite para conhecer, refletir e transformar conhecimento em experiências que permanecem.</p>
-          <a className="dashboard-study-link" href="#personal-learning-heading">Ir para meus estudos <span aria-hidden="true">↓</span></a>
+          <div className="dashboard-hero-actions">
+            {thematic && <Link className="dashboard-study-link" href={THEMATIC_PATH} prefetch={false}>
+              {thematic.published ? "Trilhas temáticas" : "Revisar trilhas temáticas"} <span aria-hidden="true">↗</span>
+            </Link>}
+            {thematic && <Link className="dashboard-study-link" href={THEMATIC_VIDEOS} prefetch={false}>Vídeos das trilhas <span aria-hidden="true">↗</span></Link>}
+            <a className={thematic?"hero-account-link":"dashboard-study-link"} href="#personal-learning-heading">Ir para meus estudos <span aria-hidden="true">↓</span></a>
+          </div>
           <div className="dashboard-atm-user">
             <span><strong>CONTA</strong> {session.user.email}</span>
             <span><strong>PERFIL</strong> {role}</span>
@@ -92,7 +98,7 @@ export default async function Painel({searchParams}:{searchParams:Promise<{progr
               ? "Escolha um tema para estudar no seu ritmo ou preparar um encontro de uma hora. Salve suas reflexões e retome de onde parou."
               : "Prepare uma experiência em seis fases, teste as atividades e registre o que precisa de revisão."}</p>
           </div>
-          <Link className="dashboard-atm-editorial-link" href="/trilhas/tematicas">Abrir trilhas temáticas ↗</Link>
+          <Link className="dashboard-atm-editorial-link" href={THEMATIC_PATH}>Abrir trilhas temáticas ↗</Link>
         </section>}
         <LearningOverview progress={progress} progressUnavailable={progressUnavailable} reflections={reflections} reflectionsUnavailable={reflectionsUnavailable} reflectionCount={reflectionCount} allowedTrails={allowedTrails}/>
         <div className="dashboard-atm-heading" id="minhas-trilhas">

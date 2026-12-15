@@ -1,4 +1,4 @@
-import { hasIndividualStudy, LEARNING_TRAILS } from "../../lib/learning-progress";
+import { hasIndividualStudy, LEARNING_TRAILS, thematicEntry } from "../../lib/learning-progress";
 import BrandLogo from "../components/BrandLogo";
 import Link from "next/link";
 import { AuthError } from "next-auth";
@@ -16,15 +16,17 @@ export const metadata = {
 export default async function Login({
   searchParams,
 }: {
-  searchParams: Promise<{ erro?: string; convite?: string; senha?: string; estudo?: string }>;
+  searchParams: Promise<{ erro?: string; convite?: string; senha?: string; estudo?: string; recurso?:string }>;
 }) {
   const params = await searchParams;
   const individual = LEARNING_TRAILS.find(trail => hasIndividualStudy(trail) && trail.number === params.estudo);
-  const destination = individual ? "/trilhas/" + individual.slug + "?modo=individual" : "/painel";
-  const failedLogin = individual ? "/entrar?erro=credenciais&estudo=" + individual.number : "/entrar?erro=credenciais";
+  const thematic = thematicEntry(params.estudo,params.recurso);
+  const destination = thematic?.path ?? (individual ? "/trilhas/" + individual.slug + "?modo=individual" : "/painel");
+  const failedLogin = thematic ? thematic.login+"&erro=credenciais" :
+    individual ? "/entrar?erro=credenciais&estudo=" + individual.number : "/entrar?erro=credenciais";
   const session = authConfigured ? await auth() : null;
   const role = await roleForEmailAsync(session?.user?.email);
-  if (session?.user?.email && role && individual) redirect(destination);
+  if (session?.user?.email && role && (individual || thematic)) redirect(destination);
   const invalidCredentials = params?.erro === "credenciais";
 
   async function entrarComSenha(formData: FormData) {
@@ -57,11 +59,12 @@ export default async function Login({
       <div className="login-atm-shell">
         <section className="login-atm-form-wrap" aria-label="Acesso à área reservada">
           <div className="login-atm-panel">
-            <span className="login-atm-form-eyebrow">{individual ? "ESTUDO INDIVIDUAL · TRILHA " + individual.number : "ACESSO RESERVADO"}</span>
+            <span className="login-atm-form-eyebrow">{thematic ? "RITMO EA · TRILHAS TEMÁTICAS" : individual ? "ESTUDO INDIVIDUAL · TRILHA " + individual.number : "ACESSO RESERVADO"}</span>
             <h1>{session?.user?.email && role ? "Sua jornada continua." : "Entrar na Biblioteca"}</h1>
             <p className="login-atm-description">
               {session?.user?.email && role
                 ? "Sua identidade foi confirmada. Acesse o painel ou encerre a sessão."
+                : thematic ? (params.recurso==="videos" ? "Entre para acessar os vídeos das suas trilhas." : "Entre para acessar suas trilhas temáticas.")
                 : individual ? individual.title : "Entre com seu e-mail e senha autorizados pela Escola Atemporal."}
             </p>
 
@@ -108,7 +111,7 @@ export default async function Login({
                         Não foi possível entrar. Confira e-mail e senha e tente novamente. Após várias tentativas, aguarde alguns minutos.
                       </p>
                     )}
-                    <button type="submit" className="login-atm-submit">{individual ? "Entrar para estudar" : "Entrar no meu painel"} <span aria-hidden="true">↗</span></button>
+                    <button type="submit" className="login-atm-submit">{thematic || individual ? "Entrar para estudar" : "Entrar no meu painel"} <span aria-hidden="true">↗</span></button>
                     <Link href="/esqueci-senha" className="login-atm-back">Esqueci minha senha</Link>
                   </form>
                 )}

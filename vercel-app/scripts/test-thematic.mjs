@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { THEMATIC_SECTIONS as phases, validTheme, validPhase, resumePhase, resolveTrail } from "../lib/learning-progress.ts";
+import { THEMATIC_SECTIONS as phases, validTheme, validPhase, resumePhase, resolveTrail, thematicEntry, THEMATIC_PATH, THEMATIC_VIDEOS } from "../lib/learning-progress.ts";
 import { matches,readCollection,canOpenEdition } from "../lib/thematic-model.ts";
 
 assert.equal(phases.reduce((n,step)=>n+step[3],0),60);
@@ -63,9 +63,23 @@ assert.ok(access.includes("publication,revision"));
 assert.ok(access.includes("publication,audience"));
 assert.equal(access.split("!canOpenEdition(edition.published,reviewer)").length-1,2);
 const journey=read("app/trilhas/tematicas/Journey.tsx");
-assert.ok(journey.includes('{reviewer && <section id="videos"'));
+assert.match(journey,/<section id="videos"[\s\S]*<TrailVideoGrid[\s\S]*href:video.source[\s\S]*reviewer && <aside/);
+assert.ok(journey.includes('media={{id:"videos"'));
 assert.ok(journey.includes('{reviewer && pilot && ed?.guide'));
-assert.ok(read("app/trilhas/tematicas/page.tsx").includes("access.reviewer?[video.title,video.credit]:[]"));
+const catalogue=read("app/trilhas/tematicas/page.tsx");
+assert.match(catalogue,/thematicAccess\(\)[\s\S]+if \(!access\)[\s\S]+access.items.map[\s\S]+video:\{title:video.title,credit:video.credit,image:video.image,source:video.source\}/);
+assert.doesNotMatch(catalogue,/editorial\?*\.(alternative|watch|cue|policy|bookNote)/);
+assert.match(read("app/trilhas/tematicas/Catalogue.tsx"),/href=\{c.video.source\} target="_blank" rel="noopener noreferrer"/);
+for (const page of ["app/page.tsx","app/components/HomeNavigation.tsx"]) {
+  assert.ok(read(page).includes("href={THEMATIC_LOGIN}"));
+}
+assert.ok(read("app/page.tsx").includes("href={THEMATIC_VIDEO_LOGIN}"));
+assert.match(read("app/painel/page.tsx"),/thematic && <Link[^>]*href=\{THEMATIC_PATH\}[\s\S]*thematic && <Link[^>]*href=\{THEMATIC_VIDEOS\}/);
+assert.deepEqual(thematicEntry("tematicas","videos"),{path:THEMATIC_VIDEOS,login:"/entrar?estudo=tematicas&recurso=videos"});
+for (const unsafe of ["//example.org","09#campo","20","01/validacao","../",["videos"]]) {
+  assert.deepEqual(thematicEntry("tematicas",unsafe),{path:THEMATIC_PATH,login:"/entrar?estudo=tematicas"});
+  assert.equal(thematicEntry(unsafe,"videos"),null);
+}
 console.log("OK: edição de membros, catálogo, atividades, revisão e materiais reservados.");
 
 import { resumeTheme } from "../lib/learning-progress.ts";
@@ -117,5 +131,5 @@ console.log("OK: fichas específicas, respostas anteriores e campos inválidos."
 const extra={title:"Edição de teste",url:"https://example.org/demo",note:"Apenas para conferência."};
 assert.deepEqual(withGuidance({...editorial,alternative:extra}).items[0].editorial.alternative,extra);
 assert.deepEqual(withGuidance({...editorial,alternative:{...extra,url:"javascript:test"}}).items[0].editorial,editorial);
-assert.match(journey,/reviewer && <section id="videos"[\s\S]*<VideoCheck[\s\S]*<\/section>}/);
+assert.match(journey,/reviewer && <aside aria-label="Curadoria do vídeo">[\s\S]*ed\?\.alternative[\s\S]*<VideoCheck[\s\S]*<\/aside>}/);
 assert.doesNotMatch(read("app/trilhas/tematicas/VideoCheck.tsx"),/localStorage|sessionStorage|fetch\(|savePhase/);

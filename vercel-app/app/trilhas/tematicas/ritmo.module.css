@@ -141,3 +141,25 @@
 .videoForm :is(input,select,textarea) { width:100%; min-width:0; box-sizing:border-box; font:400 1rem/1.5 var(--ea-type); color:#161616; background:white; border:1px solid #89828e; border-radius:5px; padding:.7rem; }
 .videoForm [role=status]:empty { display:none; }
 .videoForm .actions { margin:0; }
+
+.tabs { display:flex; width:fit-content; gap:4px; padding:4px; margin:1.3rem 0 .8rem; border:1px solid #928b9c; border-radius:7px; }
+.tabs a { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 clamp(1rem,3vw,2rem); font-weight:700; color:white; border-radius:4px; }
+.tabs a[aria-current],.tabs a:hover { background:var(--ea-yellow); color:var(--ea-ink); }
+.videoHead .wrap { display:block; padding-block:clamp(1.75rem,3vw,3rem); }
+.videoHead h1 { font-size:clamp(2.3rem,5vw,4.8rem); }
+.videoHead h1 em { display:inline; }
+.videoHead .tabs { margin-bottom:0; }
+@media(min-width:981px){.videoSearch { grid-template-columns:2fr .8fr 1fr 1fr 1.3fr; }}
+.film { display:flex; flex-direction:column; border:1px solid var(--ea-edge); border-radius:9px; overflow:hidden; background:#fff; box-shadow:var(--ea-shadow); }
+.watch,.caption { display:flex; flex-direction:column; flex:1; color:var(--ea-ink); }
+.poster { position:relative; background:#17151c; }
+.poster img { width:100%; height:auto; display:block; aspect-ratio:16/9; object-fit:cover; }
+.poster span { position:absolute; inset:auto auto 15px 15px; display:grid; place-items:center; width:46px; height:46px; background:var(--ea-yellow); border-radius:50%; box-shadow:0 2px 12px #0004; }
+.poster span::before { content:""; margin-left:4px; border:solid transparent; border-width:9px 0 9px 14px; border-left-color:var(--ea-ink); }
+.caption { padding:1.2rem 1.3rem; }
+.caption h2 { margin:.6rem 0 0; letter-spacing:-.03em; font-size:1.3rem; line-height:1.24; }
+.caption p { margin:.7rem 0 1.25rem; flex:1; color:#534e59; font-size:.92rem; line-height:1.55; }
+.caption strong,.film>a:last-child { color:var(--ea-violet); font-weight:700; font-size:.92rem; }
+.film>a:last-child { display:block; padding:1rem 1.3rem; border-top:1px solid var(--ea-edge); line-height:1.5; background:#f6f3fa; }
+.watch:hover strong,.film>a:last-child:hover { text-decoration:underline; text-underline-offset:4px; }
+.film a:focus-visible { outline-offset:-4px; outline:4px solid var(--ea-violet); }
