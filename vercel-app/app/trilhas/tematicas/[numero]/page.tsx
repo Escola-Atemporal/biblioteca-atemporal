@@ -15,8 +15,8 @@ export default async function ThemePage({params,searchParams}:{
   const access=await thematicAccess(numero);
   if (!access) redirect("/painel?acesso=restrito");
   const data=access.items[0];
-  const records=await dbQuery<PhaseRecord>(`SELECT phase, note, completed, revision
-    FROM biblioteca_thematic_progress WHERE collection=$1 AND email=$2 AND theme=$3`,
+  const records=await dbQuery<PhaseRecord>(`SELECT phase, note, completed, revision, individual, answers
+    FROM biblioteca_thematic_progress WHERE collection=$1 AND email=$2 AND theme=$3 ORDER BY updated_at DESC,phase`,
     [THEMATIC_COLLECTION,access.email,numero]);
   const lessons=access.role!=="administrador"?[]:await dbQuery<{key:string;title:string}>(
     `SELECT module_no::text||'-'||lesson_no::text AS key, title FROM biblioteca_institutional_lessons
