@@ -67,3 +67,31 @@ assert.ok(journey.includes('{reviewer && <section id="videos"'));
 assert.ok(journey.includes('{reviewer && pilot && ed?.guide'));
 assert.ok(read("app/trilhas/tematicas/page.tsx").includes("access.reviewer?[video.title,video.credit]:[]"));
 console.log("OK: edição de membros, catálogo, atividades, revisão e materiais reservados.");
+
+import { resumeTheme } from "../lib/learning-progress.ts";
+import { worksheet, validAnswers, FIELD_LIMIT } from "../lib/thematic-worksheets.ts";
+const lab={scene:"A",solo1:"B",solo2:"C",turn:"D",focus:"E",outcome:"F",product:"G",impact:"H",
+  atlas:[{row:2,name:"Teste",chapter:"I",near:false,also:[]}],fields:["A","B","C","D"]};
+const withLab={...fixture,sources:{...fixture.sources,c:{...source,url:"https://example.org/3"}},
+  items:[{...fixture.items[0],lab,sources:["a","b","c"]},...fixture.items.slice(1)]};
+const first=readCollection(withLab).items[0];
+assert.deepEqual(first.lab,lab);
+for(const change of [{atlas:[]},{atlas:[{...lab.atlas[0],row:"2"}]},{turn:""},{fields:["A"]}]){
+  const invalid={...withLab,items:[{...first,lab:{...lab,...change}},...fixture.items.slice(1)]};
+  assert.equal(readCollection(invalid).items[0].lab,undefined);
+}
+assert.deepEqual(phases.map(([id])=>worksheet(first,id)?.fields.length??0),[0,0,5,3,8,5]);
+const sheet=worksheet(first,"campo");
+assert.ok(validAnswers(sheet,{first:"A",second:"B",result:""}));
+for(const answers of [null,[],{first:11},{first:"a".repeat(FIELD_LIMIT+1)},{first:"\0"},{revision:"1"},{constructor:"x"}]){
+  assert.equal(validAnswers(sheet,answers),false);
+}
+assert.equal(validAnswers(undefined,{first:"x"}),false);
+assert.equal(validAnswers(undefined,{}),true);
+const began={phase:"presenca",completed:true,individual:true};
+assert.deepEqual(resumeTheme([]),{done:[],target:"",individual:false});
+assert.deepEqual(resumeTheme([began]),{done:["presenca"],target:"clareira",individual:true});
+assert.deepEqual(resumeTheme([{phase:"campo",completed:false,individual:false},began]),
+  {done:["presenca"],target:"campo",individual:false});
+assert.equal(resumeTheme(phases.map(([phase])=>({...began,phase}))).target,"");
+console.log("OK: atividades, validação das fichas, retomada de rascunhos e modalidade.");

@@ -49,7 +49,16 @@ export const THEMATIC_SECTIONS = [
 ] as const;
 export const validTheme = (id: string) => /^(0[1-9]|1[0-9])$/.test(id);
 export const validPhase = (id: string) => THEMATIC_SECTIONS.some(([key]) => key === id);
-export type PhaseRecord = {phase:string; completed:boolean; note:string; revision:number};
+export type PhaseRecord = {phase:string; completed:boolean; note:string; revision:number; individual:boolean; answers:Record<string,string>};
 export function resumePhase(done: readonly string[]) {
   return THEMATIC_SECTIONS.find(([id]) => !done.includes(id))?.[0] ?? "horizonte";
+}
+
+type SavedPhase=Pick<PhaseRecord,"phase"|"completed"|"individual">;
+// Records are newest first. Preserve incomplete drafts even when no phase is complete.
+export function resumeTheme(records:readonly SavedPhase[]) {
+  const last=records[0];
+  const done=records.filter(r=>r.completed).map(r=>r.phase);
+  const target=last && !last.completed ? last.phase : done.length && done.length<6 ? resumePhase(done) : "";
+  return {done,target,individual:last?.individual??false};
 }

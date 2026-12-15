@@ -4,11 +4,12 @@ import Link from "next/link";
 import { useState } from "react";
 import BrandLogo from "../../components/BrandLogo";
 import { matches } from "../../../lib/thematic-model";
-import { THEMATIC_SECTIONS, THEMATIC_PATH, resumePhase } from "../../../lib/learning-progress";
+import { THEMATIC_SECTIONS, THEMATIC_PATH } from "../../../lib/learning-progress";
 import s from "./ritmo.module.css";
 
+type Resource = {title:string; kind:string; anchor:string; time?:number; author?:string; language?:string; url?:string};
 type Card = {number:string; title:string; wave:number; audience:string; caseTitle:string;
-  src:string; search:string; opening:string; done:string[]};
+  src:string; search:string; levels:string[]; index:Resource[]; opening:string; done:string[]; target:string; individual:boolean};
 const allResources=[
   ["presenca","Abertura · 4 min"],["clareira","Clareira · 10 min"],["pratica","Prática · 3 min"],["videos","Vídeo · curadoria"],["livros","Leitura"],
   ["espectro","Dilemas · 10 min"],["campo","Dinâmicas · 18 min"],["ciclo","Projeto · 12 min"],["horizonte","Impacto · 6 min"]
@@ -26,12 +27,27 @@ export default function Catalogue({cards,review,reviewer,published}:{
   const [query,setQuery]=useState("");
   const [filters,setFilters]=useState<Record<string,string>>({});
   const [anchor,setAnchor]=useState("");
+  function path(c:Card) {
+    const solo=filters.mode ? filters.mode==="individual" : c.individual;
+    return THEMATIC_PATH+"/"+c.number+(solo?"?modo=individual":"");
+  }
   const items=cards.filter(c=>{
-    const progress=c.done.length===6?"Concluída":c.done.length?"Em andamento":"A iniciar";
+    const progress=c.done.length===6?"Concluída":c.target?"Em andamento":"A iniciar";
     return (!filters.wave || filters.wave===String(c.wave)) && (!filters.audience || filters.audience===c.audience)
       && (!filters.progress || filters.progress===progress)
       && matches(query,[c.number,c.title,c.caseTitle,c.search,c.opening].join(" "));
   });
+  const [indexOpen,setIndexOpen]=useState(false);
+  const entries=items.filter(c=>!filters.level || c.levels.includes(filters.level)).flatMap(c=>c.index.map(entry=>({c,entry})))
+    .filter(({entry})=>(!filters.type || filters.type===entry.kind)
+      && (!filters.duration || filters.duration===String(entry.time))
+      && (!filters.language || filters.language===(entry.url?entry.language:"Português")));
+  const indexFilters=[
+    ["level","Atuação sugerida",Array.from(new Set(cards.flatMap(c=>c.levels)))],
+    ["type","Tipo de recurso",Array.from(new Set(cards.flatMap(c=>c.index.map(x=>x.kind))))],
+    ["duration","Tempo de prática",["3","6","10","12","18"]],
+    ["language","Idioma",["Português","Inglês"]]
+  ] as const;
   const pilot=cards.find(c=>c.number==="01");
   return <main className={s.index}>
     <header className="topbar"><BrandLogo/><nav aria-label="Biblioteca"><Link href="/painel">Meu painel ↗</Link></nav></header>
@@ -46,10 +62,10 @@ export default function Catalogue({cards,review,reviewer,published}:{
             : "Em validação pedagógica"}</span>
           {pilot && review && <Link className={s.reviewLink} href={THEMATIC_PATH+"/01/validacao"}>Avaliar o piloto ↗</Link>}
         </div>
-        {pilot && <Link className={s.pilot} href={THEMATIC_PATH+"/01"}>
+        {pilot && <Link className={s.pilot} href={path(pilot)+(pilot.target?"#"+pilot.target:"")}>
           <img src={pilot.src} alt="" width="600" height="380" />
           <div><span>01 &nbsp; / &nbsp; {reviewer?"PILOTO DE COLABORAÇÃO":"COMECE POR AQUI"}</span><strong>{pilot.caseTitle}</strong>
-            <span>{reviewer?"Abrir piloto":"Abrir trilha"} ↗</span></div>
+            <span>{pilot.target?"Retomar":reviewer?"Abrir piloto":"Abrir trilha"} ↗</span></div>
         </Link>}
       </div>
     </div>
@@ -62,6 +78,9 @@ export default function Catalogue({cards,review,reviewer,published}:{
             <option value="">Tudo</option>
             {values.map(value=><option key={value} value={value}>{key==="wave"?"Onda "+value:value}</option>)}
           </select></label>)}
+        <label>Modalidade<select value={filters.mode||""} onChange={e=>setFilters({...filters,mode:e.target.value})}>
+          <option value="">Última salva</option><option value="individual">Individual</option><option value="grupo">Em grupo</option>
+        </select></label>
         <label>Ir direto ao recurso<select value={anchor} onChange={e=>setAnchor(e.target.value)}>
           <option value="">Trilha completa</option>
           {resources.map(([key,name])=><option key={key} value={key}>{name}</option>)}
@@ -71,19 +90,48 @@ export default function Catalogue({cards,review,reviewer,published}:{
         <span role="status">{items.length} de {cards.length} trilhas</span>
         <button onClick={()=>{setQuery("");setFilters({});setAnchor("");}}>Limpar filtros</button>
       </div>
+      <details className={s.details} onToggle={e=>setIndexOpen(e.currentTarget.open)}>
+        <summary>Índice de atividades e fontes</summary>
+        {indexOpen && <>
+          <p>O índice acompanha a busca e as trilhas acima. Os filtros abaixo valem apenas para os recursos. Uma fonte pode aparecer em mais de uma trilha.</p>
+          <div className={s.search}>
+            {indexFilters.map(([key,label,values])=><label key={key}>{label}
+              <select value={filters[key]||""} onChange={e=>setFilters({...filters,[key]:e.target.value})}>
+                <option value="">Tudo</option>
+                {values.map(v=><option key={v} value={v}>{v}{key==="duration"?" min":""}</option>)}
+              </select>
+            </label>)}
+          </div>
+          <div className={s.result}>
+            <span role="status">{entries.length} resultados</span>
+            <button onClick={()=>setFilters({...filters,type:"",level:"",duration:"",language:""})}>Limpar índice</button>
+          </div>
+          {entries.length===0 && <p>Experimente combinar outros filtros. As fontes externas não têm duração estimada.</p>}
+          <ul className={s.directory}>
+            {entries.map(({c,entry:x})=><li key={c.number+(x.url??x.anchor)}>
+              <div><span className={s.kicker}>{x.kind} · {x.time?x.time+" min":x.language??"Leitura"}</span>
+                <strong>{x.title}</strong>{x.author && <span>{x.author}</span>}
+              </div>
+              <div>{x.url && <a href={x.url} target="_blank" rel="noreferrer">Consultar a fonte ↗</a>}
+                <Link prefetch={false} href={path(c)+"#"+x.anchor}>Trilha {c.number} · {c.title} ↗</Link></div>
+            </li>)}
+          </ul>
+        </>}
+      </details>
       {!items.length && <p>Nenhum tema encontrado. Tente outro termo ou limpe os filtros.</p>}
       <div className={s.grid}>
         {items.map(c=>{
-          const target=anchor || (c.done.length && c.done.length<6 ? resumePhase(c.done) : "");
+          const target=anchor || c.target;
           const label=anchor ? resources.find(([id])=>id===anchor)?.[1]
             : target ? "Retomar em "+THEMATIC_SECTIONS.find(([id])=>id===target)?.[1] : "Abrir trilha";
           return <Link key={c.number} className={s.tile} prefetch={false}
-            href={THEMATIC_PATH+"/"+c.number+(target?"#"+target:"")}>
+            href={path(c)+(target?"#"+target:"")}>
             <img width="520" height="200" src={c.src} alt="" loading="lazy" />
             <div>
               <span className={s.kicker}>{c.number} &nbsp; / &nbsp; ONDA {c.wave} · {c.audience}</span>
               <h2>{c.title}</h2>
               <p>{c.opening}</p>
+              <small>{path(c).includes("?")?"Estudo individual":"Encontro em grupo"}</small>
               <div className={s.result}><strong>{label} ↗</strong><span>{c.done.length}/6 fases</span></div>
             </div>
           </Link>;

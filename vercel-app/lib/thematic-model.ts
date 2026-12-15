@@ -12,10 +12,15 @@ type Editorial = {
   cue?:{marker:string; origin:string; url:string};
   guide?:FacilitationStep[];
 };
-export type Theme = Record<typeof fields[number], string> & {
-  editorial?:Editorial; wave:number; tags:string[]; atlas:string[]; lessons:string[]; sources:string[];
+type Practice = {
+  scene:string; solo1:string; solo2:string; turn:string; focus:string; outcome:string;
+  product:string; impact:string; levels?:string[]; fields:string[]; answer?:string;
+  atlas:{row:number; name:string; chapter:string; near:boolean; also:number[]}[];
 };
-export type Source = {title:string; author:string; guide:string; kind:string; url:string};
+export type Theme = Record<typeof fields[number], string> & {
+  lab?:Practice; editorial?:Editorial; wave:number; tags:string[]; atlas:string[]; lessons:string[]; sources:string[];
+};
+export type Source = {language?:string; title:string; author:string; guide:string; kind:string; url:string};
 export type Collection = {
   questions:string[]; pilot:{question:string;example:string;guide:string};
   version:string; reviewDate:string; status:string; atlasUrl:string;
@@ -33,7 +38,7 @@ function https(v:unknown) {
   return url.protocol==="https:" && !url.username && !url.password;
 }
 function source(v:unknown): v is Source {
-  return object(v) && [v.title,v.author,v.guide,v.kind].every(text) && https(v.url);
+  return object(v) && (v.language===undefined || text(v.language)) && [v.title,v.author,v.guide,v.kind].every(text) && https(v.url);
 }
 // Optional in the original collection. Never render partial or unsafe media metadata.
 function editorial(v:unknown): v is Editorial {
@@ -44,6 +49,15 @@ function editorial(v:unknown): v is Editorial {
       || !text(cue.origin) || !https(cue.url))) return false;
   return v.guide===undefined || (Array.isArray(v.guide) && v.guide.length===6 &&
     v.guide.every(step=>object(step) && text(step.script) && text(step.evidence)));
+}
+function practice(v:unknown,count:number): v is Practice {
+  const row=(n:unknown)=>typeof n==="number" && Number.isSafeInteger(n) && n>1;
+  return object(v) && [v.scene,v.solo1,v.solo2,v.turn,v.focus,v.outcome,v.product,v.impact].every(text)
+    && (v.levels===undefined || strings(v.levels))
+    && (v.answer===undefined || text(v.answer)) && strings(v.fields) && v.fields.length===4
+    && Array.isArray(v.atlas) && v.atlas.length===count && v.atlas.every(a=>object(a)
+      && row(a.row) && text(a.name) && text(a.chapter) && typeof a.near==="boolean"
+      && Array.isArray(a.also) && a.also.every(row));
 }
 export function readCollection(raw:unknown): Collection|null {
   if (!object(raw) || !text(raw.version) || !text(raw.reviewDate) || !text(raw.status)
@@ -57,14 +71,14 @@ export function readCollection(raw:unknown): Collection|null {
       || !LEARNING_TRAILS.some(t=>t.number===item.parent) || !text(item.cover) || !/^[a-z-]+$/.test(item.cover)
       || !https(item.video) || !https(item.book) || !strings(item.tags) || !strings(item.atlas)
       || !strings(item.lessons) || !item.lessons.every(key=>/^(?:[1-9]|1[0-5])-[1-5]$/.test(key))
-      || !strings(item.sources) || new Set(item.sources).size!==2 || item.sources.length!==2) return false;
+      || !strings(item.sources) || new Set(item.sources).size!==item.sources.length || ![2,3].includes(item.sources.length)) return false;
     return item.sources.every(id=>Object.hasOwn(sources,id) && source(sources[id]));
   })) return null;
   const collection=raw as Collection;
   return {...collection,items:collection.items.map(item=>{
-    if (item.editorial===undefined || editorial(item.editorial)) return item;
     const copy={...item};
-    delete copy.editorial;
+    if (!editorial(item.editorial)) delete copy.editorial;
+    if (!practice(item.lab,item.atlas.length)) delete copy.lab;
     return copy;
   })};
 }
