@@ -10,9 +10,12 @@ export type FacilitationStep = {script:string; evidence:string};
 type Editorial = {
   exercise:string; watch:string; policy:string; bookNote:string; licenseUrl?:string;
   cue?:{marker:string; origin:string; url:string};
+  alternative?:{title:string;url:string;note:string};
   guide?:FacilitationStep[];
 };
+export type PracticeSheet = {title:string; fields:{id:string;label:string}[]};
 type Practice = {
+  sheet?:PracticeSheet;
   scene:string; solo1:string; solo2:string; turn:string; focus:string; outcome:string;
   product:string; impact:string; levels?:string[]; fields:string[]; answer?:string;
   atlas:{row:number; name:string; chapter:string; near:boolean; also:number[]}[];
@@ -50,6 +53,19 @@ function editorial(v:unknown): v is Editorial {
   return v.guide===undefined || (Array.isArray(v.guide) && v.guide.length===6 &&
     v.guide.every(step=>object(step) && text(step.script) && text(step.evidence)));
 }
+// A new prompt may extend an existing worksheet without orphaning saved responses.
+function readSheet(v:unknown):PracticeSheet|undefined {
+  if(!object(v) || !text(v.title) || !Array.isArray(v.fields) || v.fields.length>8) return;
+  const ids=new Set<string>();
+  const fields:PracticeSheet["fields"]=[];
+  for(const f of v.fields) {
+    if(!object(f) || !text(f.id) || !/^(first|second|result|detail[1-5])$/.test(f.id) ||
+      ids.has(f.id) || !text(f.label)) return;
+    ids.add(f.id);
+    fields.push({id:f.id,label:f.label});
+  }
+  if(["first","second","result"].every(key=>ids.has(key))) return {title:v.title,fields};
+}
 function practice(v:unknown,count:number): v is Practice {
   const row=(n:unknown)=>typeof n==="number" && Number.isSafeInteger(n) && n>1;
   return object(v) && [v.scene,v.solo1,v.solo2,v.turn,v.focus,v.outcome,v.product,v.impact].every(text)
@@ -78,7 +94,13 @@ export function readCollection(raw:unknown): Collection|null {
   return {...collection,items:collection.items.map(item=>{
     const copy={...item};
     if (!editorial(item.editorial)) delete copy.editorial;
+    else if (item.editorial.alternative!==undefined) {
+      const alt=item.editorial.alternative;
+      copy.editorial={...item.editorial};
+      if(!object(alt) || !text(alt.title) || !https(alt.url) || !text(alt.note)) delete copy.editorial.alternative;
+    }
     if (!practice(item.lab,item.atlas.length)) delete copy.lab;
+    else if (item.lab.sheet!==undefined) copy.lab={...item.lab,sheet:readSheet(item.lab.sheet)};
     return copy;
   })};
 }
