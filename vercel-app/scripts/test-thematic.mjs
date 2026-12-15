@@ -1,0 +1,36 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { THEMATIC_SECTIONS as phases, validTheme, validPhase, resumePhase, resolveTrail } from "../lib/learning-progress.ts";
+import { matches,readCollection } from "../lib/thematic-model.ts";
+
+assert.equal(phases.reduce((n,step)=>n+step[3],0),60);
+assert.equal(new Set(phases.map(([id])=>id)).size,6);
+const completed=[];
+for (const [phase] of phases) {
+  assert.ok(validPhase(phase));
+  assert.equal(resumePhase(completed),phase);
+  completed.push(phase);
+}
+for(const invalid of ["","00","1","20","01/","01#campo","../01","01\n"]) assert.ok(!validTheme(invalid));
+for(const invalid of ["topo","percurso","videos","livros","constructor",""]) assert.ok(!validPhase(invalid));
+assert.ok(matches("EDUCACAO pratica","Prática de educação"));
+assert.ok(!matches("educacao risco","Educação"));
+const theme=Object.fromEntries(("title audience opening probe project habit impact caseTitle recall sentence situation low virtue high dilemma second metaphor firstName firstTask secondName secondTask measure risk tool debrief").split(" ").map(k=>[k,"Exemplo"]));
+const source={title:"Exemplo",author:"Autor",guide:"Leitura",kind:"Modelo",url:"https://example.org/1"};
+const fixture={questions:Array(6).fill("Teste"),pilot:{question:"A",example:"B",guide:"C"},version:"1",reviewDate:"2026-12-15",status:"Teste",atlasUrl:"https://example.org/",sources:{a:source,b:{...source,url:"https://example.org/2"}},
+ items:Array.from({length:19},(_,i)=>({...theme,number:String(i+1).padStart(2,"0"),wave:i<5?1:i<12?2:3,
+   cover:"foto",parent:"01",tags:["tag"],atlas:["a"],sources:["a","b"],lessons:["1-2"],
+   book:"https://example.org/read",video:"https://example.org/watch"}))};
+assert.ok(readCollection(fixture));
+for(const item of fixture.items){assert.ok(validTheme(item.number));assert.equal(resolveTrail(item.number),undefined);}
+for(const invalid of [{wave:3},{cover:"../x"},{parent:"00"},{firstTask:""},{sources:["a","a"]},
+  {video:"javascript:alert(1)"},{lessons:["1-6"]},{number:"02"}])
+  assert.equal(readCollection({...fixture,items:[{...fixture.items[0],...invalid},...fixture.items.slice(1)]}),null);
+assert.equal(readCollection({...fixture,atlasUrl:"data:text/html,hello"}),null);
+const read=path=>readFileSync(new URL("../"+path,import.meta.url),"utf8");
+const access=read("lib/thematic-access.ts");
+for(const check of ['can(role,"drafts:read")','permittedEmail(email,"drafts:read")','permittedTrail(email,t.slug)'])assert.ok(access.includes(check));
+const action=read("app/trilhas/tematicas/actions.ts");
+assert.match(action,/await thematicAccess\(number\)[\s\S]+access.email[\s\S]+AND email=\$2[\s\S]+AND revision=\$7/);
+assert.match(read("app/trilhas/tematicas/[numero]/page.tsx"),/thematicAccess\(numero\)[\s\S]+access.email[\s\S]+role!=="administrador"/);
+console.log("OK: coleção temática, registros de fase, regras de acesso e retomada.");

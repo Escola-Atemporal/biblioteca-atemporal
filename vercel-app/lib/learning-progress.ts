@@ -34,3 +34,22 @@ export function studyHref(slug: string, section: string) {
 export function hasIndividualStudy(trail: (typeof LEARNING_TRAILS)[number]) {
   return trail.sections.some(([section]) => section === SOLO_SECTIONS[0][0]);
 }
+
+// Editorial journeys have their own numbers, permissions and progress.
+// They must never be resolved as existing member tracks.
+export const THEMATIC_COLLECTION = "ritmo-v1";
+export const THEMATIC_PATH = "/trilhas/tematicas";
+export const THEMATIC_SECTIONS = [
+  ["presenca", "Presença", "Chegar inteiro", 4],
+  ["clareira", "Clareira", "Ampliar a perspectiva", 10],
+  ["espectro", "Espectro", "Discernir a virtude", 10],
+  ["campo", "Campo", "Sabedoria coletiva", 18],
+  ["ciclo", "Ciclo", "Integrar à prática", 12],
+  ["horizonte", "Horizonte", "Bem comum e futuro", 6],
+] as const;
+export const validTheme = (id: string) => /^(0[1-9]|1[0-9])$/.test(id);
+export const validPhase = (id: string) => THEMATIC_SECTIONS.some(([key]) => key === id);
+export type PhaseRecord = {phase:string; completed:boolean; note:string; revision:number};
+export function resumePhase(done: readonly string[]) {
+  return THEMATIC_SECTIONS.find(([id]) => !done.includes(id))?.[0] ?? "horizonte";
+}
