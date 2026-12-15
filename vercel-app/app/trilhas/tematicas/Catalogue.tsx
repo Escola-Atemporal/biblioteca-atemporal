@@ -10,7 +10,7 @@ import s from "./ritmo.module.css";
 type Card = {number:string; title:string; wave:number; audience:string; caseTitle:string;
   src:string; search:string; opening:string; done:string[]};
 const resources=[
-  ["presenca","Abertura · 4 min"],["clareira","Clareira · 10 min"],["videos","Vídeo"],["livros","Leitura"],
+  ["presenca","Abertura · 4 min"],["clareira","Clareira · 10 min"],["videos","Vídeo · curadoria"],["livros","Leitura"],
   ["espectro","Dilemas · 10 min"],["campo","Dinâmicas · 18 min"],["ciclo","Projeto · 12 min"],["horizonte","Impacto · 6 min"]
 ];
 const options=[
@@ -19,7 +19,7 @@ const options=[
   ["progress","Progresso",["A iniciar","Em andamento","Concluída"]]
 ] as const;
 
-export default function Catalogue({cards}:{cards:Card[]}) {
+export default function Catalogue({cards,review}:{cards:Card[];review:boolean}) {
   const [query,setQuery]=useState("");
   const [filters,setFilters]=useState<Record<string,string>>({});
   const [anchor,setAnchor]=useState("");
@@ -39,6 +39,7 @@ export default function Catalogue({cards}:{cards:Card[]}) {
           <h1>Trilhas <em>temáticas.</em></h1>
           <p>Encontre uma situação de trabalho e prepare um encontro de uma hora. Você também pode percorrer as seis fases individualmente.</p>
           <span className={s.stamp}>Em validação pedagógica</span>
+          {pilot && review && <Link className={s.reviewLink} href={THEMATIC_PATH+"/01/validacao"}>Avaliar o piloto ↗</Link>}
         </div>
         {pilot && <Link className={s.pilot} href={THEMATIC_PATH+"/01"}>
           <img src={pilot.src} alt="" width="600" height="380" />

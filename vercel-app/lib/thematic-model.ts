@@ -6,8 +6,14 @@ const fields = [
   "metaphor","firstName","firstTask","secondName","secondTask","measure","risk","tool",
   "debrief","video","book"
 ] as const;
+export type FacilitationStep = {script:string; evidence:string};
+type Editorial = {
+  exercise:string; watch:string; policy:string; bookNote:string; licenseUrl?:string;
+  cue?:{marker:string; origin:string; url:string};
+  guide?:FacilitationStep[];
+};
 export type Theme = Record<typeof fields[number], string> & {
-  wave:number; tags:string[]; atlas:string[]; lessons:string[]; sources:string[];
+  editorial?:Editorial; wave:number; tags:string[]; atlas:string[]; lessons:string[]; sources:string[];
 };
 export type Source = {title:string; author:string; guide:string; kind:string; url:string};
 export type Collection = {
@@ -29,6 +35,16 @@ function https(v:unknown) {
 function source(v:unknown): v is Source {
   return object(v) && [v.title,v.author,v.guide,v.kind].every(text) && https(v.url);
 }
+// Optional in the original collection. Never render partial or unsafe media metadata.
+function editorial(v:unknown): v is Editorial {
+  if (!object(v) || ![v.exercise,v.watch,v.policy,v.bookNote].every(text)) return false;
+  if (v.licenseUrl!==undefined && !https(v.licenseUrl)) return false;
+  const cue=v.cue;
+  if (cue!==undefined && (!object(cue) || !text(cue.marker) || !/^\d{2}:[0-5]\d$/.test(cue.marker)
+      || !text(cue.origin) || !https(cue.url))) return false;
+  return v.guide===undefined || (Array.isArray(v.guide) && v.guide.length===6 &&
+    v.guide.every(step=>object(step) && text(step.script) && text(step.evidence)));
+}
 export function readCollection(raw:unknown): Collection|null {
   if (!object(raw) || !text(raw.version) || !text(raw.reviewDate) || !text(raw.status)
     || !https(raw.atlasUrl) || !object(raw.sources) || !Array.isArray(raw.items) || raw.items.length!==19) return null;
@@ -44,7 +60,13 @@ export function readCollection(raw:unknown): Collection|null {
       || !strings(item.sources) || new Set(item.sources).size!==2 || item.sources.length!==2) return false;
     return item.sources.every(id=>Object.hasOwn(sources,id) && source(sources[id]));
   })) return null;
-  return raw as Collection;
+  const collection=raw as Collection;
+  return {...collection,items:collection.items.map(item=>{
+    if (item.editorial===undefined || editorial(item.editorial)) return item;
+    const copy={...item};
+    delete copy.editorial;
+    return copy;
+  })};
 }
 
 export const normalize = (word:string) => word.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();

@@ -23,6 +23,7 @@ export default function Journey({sample,questions,theme:t,src,alt,video,book,sou
     t.tool.startsWith("Carta")?"Escreva para quem vai receber essa mudança. O que espera que essa pessoa perceba daqui a 30 dias?":
     "Registre o efeito esperado em você, em outra pessoa e no sistema. Que consequência inesperada vai monitorar?"];
   const pilot=t.number==="01";
+  const ed=t.editorial;
   const sections=phases.map(([id,label])=>({id,label}));
   const activities=[
     <div key="p" className={s.pair}>
@@ -41,16 +42,22 @@ export default function Journey({sample,questions,theme:t,src,alt,video,book,sou
           <a href={x.url} target="_blank" rel="noreferrer">Consultar a fonte ↗</a></article>)}
       </div>
       <p>Que parte dessa leitura se aplica ao seu contexto e qual exigiria uma verificação local?</p>
-      <section id="videos" className={s.media}><h3>Vídeo para abrir a investigação</h3>
+      {ed && <aside className={s.exercise}>
+        <span className={s.kicker}>Prática de 3 min · dentro da Clareira</span>
+        <h3>Experimente com o caso</h3><p>{ed.exercise}</p>
+      </aside>}
+      <section id="videos" className={s.media}><h3>Vídeo de referência para a curadoria</h3>
+        <p>O encontro pode ser conduzido sem exibição. {ed?.policy || "Confirme as permissões de uso antes de exibir ou compartilhar."}{" "}
+          {ed?.licenseUrl && <a href={ed.licenseUrl} target="_blank" rel="noreferrer">Consultar as condições ↗</a>}</p>
         <TrailVideoGrid videos={[{title:video.title,creator:video.credit,image:video.image,href:video.source,
-          observation:"Assista à abertura, de 00:00 a 02:00. Anote uma ideia para confrontar com o caso. Recorte sugerido para teste.",
-          question:t.probe}]}/>
+          observation:ed?.cue?"Ponto de consulta provisório em "+ed.cue.marker+" ("+ed.cue.origin+"). Confira a marca na edição original.":"Minutagem pendente de conferência na gravação original.",
+          question:ed?.watch ?? t.probe}]}/>
       </section>
       <section id="livros" className="learning-books">
         <TrailBookShelf title="Leitura complementar" trail={t.number} introduction="Para aprofundar depois do encontro. Consulte as condições de uso na fonte."
           books={[{titulo:book.title,autor:book.credit,tom:"violet",capa:t.tags[0],tipo:"Acervo da Biblioteca",
             resumo:"Procure uma passagem que ajude a entender a decisão em “"+t.caseTitle+"”.",
-            pergunta:t.dilemma,urlFonte:book.source,acaoFonte:"Acessar na fonte"}]}/>
+            direitos:ed?.bookNote,pergunta:t.dilemma,urlFonte:book.source,acaoFonte:"Acessar na fonte"}]}/>
       </section>
       <details className={s.details}><summary>Conexões com o Atlas e a Biblioteca</summary>
         <p>Princípios sugeridos para conferência no Atlas original</p>
@@ -94,7 +101,7 @@ export default function Journey({sample,questions,theme:t,src,alt,video,book,sou
       <div className={s.matrix}><div><strong>Em mim</strong><p>Que escolha quero repetir?</p></div>
         <div><strong>No outro</strong><p>De quem preciso ouvir o efeito?</p></div>
         <div><strong>No sistema</strong><p>O que vou rever em 30 dias?</p></div></div>
-      {pilot && <details className={s.details}><summary>Como testar o piloto com outra pessoa</summary>
+      {pilot && !ed?.guide && <details className={s.details}><summary>Como testar o piloto com outra pessoa</summary>
         <p>Convide uma pessoa autorizada que não participou da curadoria para preparar o encontro com estas fichas. Peça que explique o dilema, ensaie o convite à discordância e defina uma evidência de acompanhamento.</p>
         <p>Registre o tempo de preparo, as instruções que geraram dúvidas e uma mudança necessária antes de levar o modelo às demais trilhas.</p>
       </details>}
@@ -110,12 +117,22 @@ export default function Journey({sample,questions,theme:t,src,alt,video,book,sou
     formatLink={{href:THEMATIC_PATH+"/"+t.number+(individual?"":"?modo=individual"),label:individual?"Preparar encontro":"Estudar individualmente"}}
     sections={sections} closing={{title:t.impact,text:"Na próxima revisão, retome o registro da fase Ciclo e compare a intenção com o efeito observado."}}
     credit="Ritmo EA">
+    {pilot && ed?.guide && <div className={s.reviewBar}>
+      <div className={s.wrap}>
+        <strong>Teste de facilitação · 60 min</strong>
+        <Link href={THEMATIC_PATH+"/01/validacao"}>Abrir roteiro e ficha de avaliação ↗</Link>
+      </div>
+    </div>}
     <TrailSteps eyebrow="RITMO EA" title="Seis fases" description={individual?"Avance no seu tempo. Salve cada registro antes de sair.":"Os tempos são sugestões para a facilitação. As leituras podem ser feitas antes do encontro."}
       steps={phases.map(([id,label,description,time])=>({title:label,body:description+" · "+time+" min",action:{id,label:done.includes(id)?"Rever fase ✓":"Abrir fase"}}))}/>
     {phases.map(([id,label,description,time],i)=><section id={id} key={id} className={s.phase}>
       <div className={s.wrap}>
         <span className={s.kicker}>0{i+1} / {label} · {description} · {time} min</span><h2>{steps[i]}</h2>
         <p className={s.guide}>Pergunta Atemporal · {questions[i]}</p>
+        {!individual && ed?.guide && <details className={s.details}>
+          <summary>Como conduzir esta fase em {time} minutos</summary>
+          <p>{ed.guide[i].script}</p><strong>O que observar</strong><p>{ed.guide[i].evidence}</p>
+        </details>}
         {activities[i]}
         <Journal key={t.number+id} number={t.number} phase={id} label={label} prompt={prompts[i]}
           initial={records.find(r=>r.phase===id)} next={sections[i+1]?.id}/>

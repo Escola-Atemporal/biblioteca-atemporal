@@ -12,7 +12,7 @@ export default async function Themes() {
   if (!access) redirect("/painel?acesso=restrito");
   const rows=await dbQuery<{theme:string;phase:string}>(`SELECT theme,phase FROM biblioteca_thematic_progress
     WHERE collection=$1 AND email=$2 AND completed ORDER BY updated_at DESC`,[THEMATIC_COLLECTION,access.email]);
-  return <Catalogue cards={access.items.map(({theme,src,video,book,sources})=>({
+  return <Catalogue review={access.items.some(i=>i.theme.number==="01" && !!i.theme.editorial?.guide)} cards={access.items.map(({theme,src,video,book,sources})=>({
     number:theme.number, title:theme.title, audience:theme.audience, wave:theme.wave, src,
     caseTitle:theme.caseTitle, opening:theme.opening,
     search:[...theme.tags,...theme.atlas,theme.project,theme.virtue,theme.firstName,theme.secondName,
