@@ -5,6 +5,7 @@ import {THEMATIC_SECTIONS as phases, THEMATIC_PATH, resumeTheme, type PhaseRecor
 import type {Theme,Source} from "../../../lib/thematic-model";
 import { worksheet } from "../../../lib/thematic-worksheets";
 import Journal from "./Journal";
+import VideoCheck from "./VideoCheck";
 import s from "./ritmo.module.css";
 
 type Asset={title:string;credit:string;source:string;image:string};
@@ -62,6 +63,14 @@ export default function Journey({reviewer,published,sample,questions,theme:t,src
         <TrailVideoGrid videos={[{title:video.title,creator:video.credit,image:video.image,href:video.source,
           observation:ed?.cue?"Ponto de consulta provisório em "+ed.cue.marker+" ("+ed.cue.origin+"). Confira a marca na edição original.":"Minutagem pendente de conferência na gravação original.",
           question:ed?.watch ?? t.probe}]}/>
+        {ed?.cue && <p><a href={ed.cue.url} target="_blank" rel="noreferrer">Conferir a origem da marca de {ed.cue.marker} ↗</a></p>}
+        {ed?.alternative && <aside className={s.exercise}>
+          <span className={s.kicker}>Outra edição · consulta restrita</span>
+          <p><a href={ed.alternative.url} target="_blank" rel="noreferrer">{ed.alternative.title} ↗</a></p>
+          <p>{ed.alternative.note}</p>
+        </aside>}
+        <VideoCheck key={t.number} number={t.number} version={version}
+          original={{title:video.title,url:video.source}} alternative={ed?.alternative}/>
       </section>}
       <section id="livros" className="learning-books">
         <TrailBookShelf title="Leitura complementar" trail={t.number} introduction="Para aprofundar depois do encontro. Consulte as condições de uso na fonte."

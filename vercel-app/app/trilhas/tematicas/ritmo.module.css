@@ -129,3 +129,15 @@
 .directory li>div { display:grid; gap:.3rem; align-content:start; }
 .directory a { color:var(--ea-violet); font-weight:620; text-decoration:underline; text-underline-offset:3px; }
 @media(max-width:680px){.directory li{grid-template-columns:minmax(0,1fr)}}
+
+.attempt { background:#f3eef9; margin:1.2rem 0; padding:1rem 1.3rem; border-radius:6px; }
+.attempt strong { margin:0; color:var(--ea-violet); }
+.phase .attempt p { margin:.4rem 0; font-size:.96rem; }
+.attempt label { cursor:pointer; display:flex; align-items:center; gap:.7rem; min-height:44px; font-weight:600; }
+.attempt input { width:20px; height:20px; flex-shrink:0; accent-color:var(--ea-violet); }
+.videoForm,.videoForm label { display:grid; min-width:0; gap:.5rem; }
+.videoForm { gap:1.1rem; }
+.videoForm label { font-weight:600; }
+.videoForm :is(input,select,textarea) { width:100%; min-width:0; box-sizing:border-box; font:400 1rem/1.5 var(--ea-type); color:#161616; background:white; border:1px solid #89828e; border-radius:5px; padding:.7rem; }
+.videoForm [role=status]:empty { display:none; }
+.videoForm .actions { margin:0; }

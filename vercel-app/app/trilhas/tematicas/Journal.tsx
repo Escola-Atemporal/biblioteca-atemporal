@@ -12,6 +12,8 @@ export default function Journal({number,phase,label,prompt,initial,next,individu
   const [note,setNote]=useState(initial?.note??"");
   const [answers,setAnswers]=useState<Record<string,string>>(initial?.answers??{});
   const [stored,setStored]=useState(initial);
+  const [onPaper,setOnPaper]=useState(false);
+  const written=!!note.trim() || Object.values(answers).some(value=>value.trim().length>0);
   const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState("");
   const changed=(stored?.note??"")!==note ||
@@ -59,7 +61,12 @@ export default function Journal({number,phase,label,prompt,initial,next,individu
         </label>)}
       </div>
     </fieldset>}
-    {answer && <details className={s.details}>
+    {answer && !written && <div className={s.attempt}>
+      <strong>Antes da resolução</strong>
+      <p>Registre sua tentativa na ficha ou confirme que fez o exercício fora da tela. Você pode conferir a resposta sem salvar.</p>
+      <label><input type="checkbox" checked={onPaper} onChange={e=>setOnPaper(e.target.checked)}/> Já fiz a tentativa no papel ou com o grupo</label>
+    </div>}
+    {answer && (written || onPaper) && <details className={s.details}>
       <summary>Conferir a resolução depois da tentativa</summary><p>{answer}</p>
     </details>}
     <label><span className={s.kicker}>MEU REGISTRO · {label}{stored?.completed?" ✓":""}</span>

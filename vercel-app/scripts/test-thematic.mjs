@@ -95,3 +95,27 @@ assert.deepEqual(resumeTheme([{phase:"campo",completed:false,individual:false},b
   {done:["presenca"],target:"campo",individual:false});
 assert.equal(resumeTheme(phases.map(([phase])=>({...began,phase}))).target,"");
 console.log("OK: atividades, validação das fichas, retomada de rascunhos e modalidade.");
+
+const customSheet={title:"Ficha",fields:["first","detail1","second","result"].map(id=>({id,label:"Etapa "+id}))};
+function getPracticeSheet(candidate) {
+  const next=readCollection({...withLab,items:[{...first,lab:{...lab,sheet:candidate}},...fixture.items.slice(1)]});
+  return worksheet(next.items[0],"campo");
+}
+const expanded=getPracticeSheet(customSheet);
+assert.deepEqual(expanded,customSheet);
+assert.ok(validAnswers(expanded,{first:"A",second:"B",result:"C",detail1:"D"}));
+assert.ok(validAnswers(expanded,{first:"A",second:"B",result:"C"}));
+assert.equal(validAnswers(expanded,{detail2:"X"}),false);
+assert.equal(validAnswers(worksheet(first,"ciclo"),{detail1:"X"}),false);
+for (const invalid of [null,{}, {...customSheet,fields:customSheet.fields.slice(1)},
+  {...customSheet,fields:[...customSheet.fields,customSheet.fields[0]]},
+  {...customSheet,fields:[...customSheet.fields,{id:"constructor",label:"X"}]},
+  {...customSheet,fields:[...customSheet.fields,{id:"detail2",label:""}]}]) {
+  assert.deepEqual(getPracticeSheet(invalid),sheet);
+}
+console.log("OK: fichas específicas, respostas anteriores e campos inválidos.");
+const extra={title:"Edição de teste",url:"https://example.org/demo",note:"Apenas para conferência."};
+assert.deepEqual(withGuidance({...editorial,alternative:extra}).items[0].editorial.alternative,extra);
+assert.deepEqual(withGuidance({...editorial,alternative:{...extra,url:"javascript:test"}}).items[0].editorial,editorial);
+assert.match(journey,/reviewer && <section id="videos"[\s\S]*<VideoCheck[\s\S]*<\/section>}/);
+assert.doesNotMatch(read("app/trilhas/tematicas/VideoCheck.tsx"),/localStorage|sessionStorage|fetch\(|savePhase/);

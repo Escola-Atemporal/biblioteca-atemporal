@@ -1,6 +1,6 @@
-import type { Theme } from "./thematic-model.ts";
+import type { Theme, PracticeSheet } from "./thematic-model.ts";
 
-export type Sheet = {title:string; fields:{id:string;label:string}[]};
+export type Sheet = PracticeSheet;
 export const FIELD_LIMIT=800;
 export function worksheet(t:Theme,phase:string):Sheet|undefined {
   const lab=t.lab;
@@ -14,7 +14,7 @@ export function worksheet(t:Theme,phase:string):Sheet|undefined {
       ["choice","Qual é o custo da primeira decisão?"],
       ["change","O que muda na segunda situação e quem arca com o custo?"]
     ]);
-    case "campo": return sheet("Meu ensaio",[
+    case "campo": return lab.sheet ?? sheet("Meu ensaio",[
       ["first",t.firstName+" · primeira tentativa"],["second",t.secondName+" · revisão"],
       ["result",lab.product]
     ]);
