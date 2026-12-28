@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import BrandLogo from "../../components/BrandLogo";
+import LibraryHeader from "../../components/LibraryHeader";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { databaseConfigured, dbQuery } from "../../../lib/database";
@@ -32,7 +32,7 @@ export default async function InvitationPage({ params }: { params: Promise<{ tok
   if (!invite) {
     return (
       <main className="login-atm">
-        <header className="topbar login-atm-topbar"><BrandLogo /></header>
+        <LibraryHeader publicPage account />
         <div className="admin-atm-activation">
           <div className="admin-atm-activation-panel">
             <span className="admin-atm-eyebrow">ESCOLA ATEMPORAL · CONVITE</span>
@@ -46,7 +46,7 @@ export default async function InvitationPage({ params }: { params: Promise<{ tok
   }
   return (
     <main className="login-atm">
-      <header className="topbar login-atm-topbar"><BrandLogo /></header>
+      <LibraryHeader publicPage account />
       <div className="admin-atm-activation">
         <div className="admin-atm-activation-panel">
           <span className="admin-atm-eyebrow">ESCOLA ATEMPORAL · ATIVAÇÃO DE ACESSO</span>

@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { auth } from "../../../auth";
 import { roleForEmailAsync } from "../../../lib/access";
 import { databaseConfigured, dbQuery } from "../../../lib/database";
-import BrandLogo from "../../components/BrandLogo";
+import LibraryHeader from "../../components/LibraryHeader";
 import { saveLesson, submitQuiz, submitFormative, savePractical } from "./actions";
 import styles from "./learning.module.css";
 import { resourcesFor, studyLinkParts } from "./study-links";
@@ -69,7 +69,7 @@ export default async function KnowledgeTransfer({searchParams}:{searchParams:Pro
   const previous=lessons[selectedIndex-1];
   const following=lessons[selectedIndex+1];
   return <main className={"learning-page referencia-trilha01 "+styles.brandPage}>
-    <header className="topbar"><BrandLogo/><nav aria-label="Navegação"><Link href="/painel">Meu painel ↗</Link></nav></header>
+    <LibraryHeader><nav aria-label="Navegação"><Link href="/painel">Meu painel ↗</Link></nav></LibraryHeader>
     <section className={"learning-hero "+styles.brandHero}><div className="learning-wrap">
       <div className="learning-hero-copy"><span className="eyebrow">FORMAÇÃO INSTITUCIONAL</span><h1>Knowledge <em>Transfer.</em></h1><p className="learning-lead">Da essência à prática.</p><p className={styles.heroDescription}>Conhecimento que permanece. Uma formação para compreender, aplicar e dar continuidade ao trabalho da Escola Atemporal.</p></div>
       <div className="learning-facts"><span>{modules.length} módulos</span><span>{lessons.length} aulas disponíveis</span><span>Acesso restrito</span>{!unavailable&&<span>{done}/{lessons.length} aulas concluídas · {passed}/{modules.length} módulos aprovados</span>}</div>

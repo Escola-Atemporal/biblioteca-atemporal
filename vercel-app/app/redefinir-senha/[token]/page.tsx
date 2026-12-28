@@ -1,5 +1,5 @@
 import {createHash} from "node:crypto";
-import BrandLogo from "../../components/BrandLogo";
+import LibraryHeader from "../../components/LibraryHeader";
 import Link from "next/link";
 import {dbQuery,databaseConfigured} from "../../../lib/database";
 import ResetPasswordForm from "./ResetPasswordForm";
@@ -25,7 +25,7 @@ export default async function ResetPasswordPage({params}:{params:Promise<{token:
  }
  return(
   <main className="login-atm">
-   <header className="topbar login-atm-topbar"><BrandLogo/><nav><Link href="/entrar">Voltar ao login</Link></nav></header>
+   <LibraryHeader publicPage account><nav><Link href="/entrar">Voltar ao login</Link></nav></LibraryHeader>
    <div className="admin-atm-activation">
     <section className="admin-atm-activation-panel" aria-labelledby="reset-title">
      <span className="admin-atm-eyebrow">ESCOLA ATEMPORAL · SEGURANÇA</span>

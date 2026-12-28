@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { TRAIL_COUNT } from "../../lib/learning-progress";
-import BrandLogo from "./BrandLogo";
+import { THEMATIC_PATH, TRAIL_COUNT } from "../../lib/learning-progress";
+import LibraryHeader from "./LibraryHeader";
 import TrailNavigation from "./TrailNavigation";
 
 type Action = { id: string; label: string };
@@ -33,13 +33,14 @@ export default function LearningTrail({
 }: Props) {
   return <main className={`learning-page circulo-inspired ${className}`.trimEnd()} id="topo">
     <a className="skip-to-content" href={"#" + sections[0].id}>Ir para o conteúdo da trilha</a>
-    <header className="topbar">
-      <BrandLogo />
+    <LibraryHeader>
       <nav aria-label="Navegação principal da trilha">
-        <Link href={collection?.href ?? "/#trilhas"}>{collection?.name ?? "Todas as trilhas"}</Link>
+        {collection?.href !== THEMATIC_PATH && (
+          <Link href={collection?.href ?? "/#trilhas"}>{collection?.name ?? "Todas as trilhas"}</Link>
+        )}
         <Link href="/painel" className="nav-login">Meu painel ↗</Link>
       </nav>
-    </header>
+    </LibraryHeader>
     <section className="learning-hero" aria-labelledby="titulo-trilha">
       <div className="learning-wrap">
         <div className="learning-hero-copy">

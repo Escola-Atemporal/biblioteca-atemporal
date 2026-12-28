@@ -1,5 +1,5 @@
 import { can } from "../../../lib/permissions";
-import BrandLogo from "../../components/BrandLogo";
+import LibraryHeader from "../../components/LibraryHeader";
 import Link from "next/link";
 import {redirect} from "next/navigation";
 import {auth,signOut} from "../../../auth";
@@ -42,14 +42,13 @@ export default async function EmailAdminPage(){
  }
  return(
   <main className="admin-atm-page">
-   <header className="topbar login-atm-topbar">
-    <BrandLogo/>
+   <LibraryHeader account>
     <nav><Link href="/painel/usuarios">Pessoas e convites</Link>
      <form action={async()=>{"use server";await signOut({redirectTo:"/entrar"});}}>
       <button className="dashboard-atm-logout" type="submit">Sair ↗</button>
      </form>
     </nav>
-   </header>
+   </LibraryHeader>
    <section className="admin-atm-hero">
     <div className="admin-atm-container">
      <span className="admin-atm-eyebrow">ESCOLA ATEMPORAL · COMUNICAÇÕES</span>

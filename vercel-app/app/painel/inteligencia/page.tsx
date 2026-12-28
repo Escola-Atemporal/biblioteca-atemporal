@@ -1,7 +1,7 @@
 import { can } from "../../../lib/permissions";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import BrandLogo from "../../components/BrandLogo";
+import LibraryHeader from "../../components/LibraryHeader";
 import PresenceHeartbeat from "../../components/PresenceHeartbeat";
 import { auth, authConfigured } from "../../../auth";
 import { roleForEmailAsync } from "../../../lib/access";
@@ -76,9 +76,8 @@ export default async function IntelligencePage(){
  };
  return <main className="admin-atm-page">
   <PresenceHeartbeat section="Indicadores administrativos"/>
-  <header className="topbar login-atm-topbar">
-   <BrandLogo/><nav aria-label="Navegação administrativa"><Link href="/painel/usuarios">Gestão de acessos</Link><Link href="/painel">Meu painel</Link></nav>
-  </header>
+  <LibraryHeader account><nav aria-label="Navegação administrativa"><Link href="/painel/usuarios">Gestão de acessos</Link><Link href="/painel">Meu painel</Link></nav>
+  </LibraryHeader>
   <section className="admin-atm-hero"><div className="admin-atm-container">
    <span className="admin-atm-eyebrow">ESCOLA ATEMPORAL · INDICADORES</span>
    <h1>Inteligência da <em>Biblioteca.</em></h1>

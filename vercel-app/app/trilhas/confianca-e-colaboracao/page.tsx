@@ -7,7 +7,7 @@ import ReflectionQuestionLink from "../../components/ReflectionQuestionLink";
 import ColecaoAutoral from "../../components/ColecaoAutoral";
 import Link from "next/link";
 import type { Metadata } from "next";
-import BrandLogo from "../../components/BrandLogo";
+import LibraryHeader from "../../components/LibraryHeader";
 import CadernoConfianca from "../../components/CadernoConfianca";
 import RoteiroVideos from "../../components/RoteiroVideos";
 import BibliografiaTrilha04 from "../../components/BibliografiaTrilha04";
@@ -38,7 +38,7 @@ export default async function Trilha04Page(){
   if(!await permittedTrail(session?.user?.email,"confianca-e-colaboracao")) redirect("/painel?acesso=restrito");
  return <main className="learning-page colab-page referencia-trilha01" id="topo">
   <a className="skip-to-content" href="#investigacao">Ir para a investigação</a>
-  <header className="topbar"><BrandLogo/><nav aria-label="Navegação principal"><Link href="/">Todas as trilhas</Link><Link href="/painel" className="nav-login">Meu painel ↗</Link></nav></header>
+  <LibraryHeader><nav aria-label="Navegação principal"><Link href="/">Todas as trilhas</Link><Link href="/painel" className="nav-login">Meu painel ↗</Link></nav></LibraryHeader>
   <section className="learning-hero colab-hero" aria-labelledby="titulo-trilha-04"><div className="learning-wrap">
    <div className="learning-hero-copy">
     <div className="learning-crumb"><Link href="/">Biblioteca</Link><span>/</span>Trilha 04</div>

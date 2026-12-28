@@ -7,7 +7,7 @@ import ReflectionQuestionLink from "../../components/ReflectionQuestionLink";
 import ColecaoAutoral from "../../components/ColecaoAutoral";
 import Link from "next/link";
 import type { Metadata } from "next";
-import BrandLogo from "../../components/BrandLogo";
+import LibraryHeader from "../../components/LibraryHeader";
 import BibliografiaTrilha02 from "../../components/BibliografiaTrilha02";
 import CadernoEmocoes from "../../components/CadernoEmocoes";
 import RoteiroVideos from "../../components/RoteiroVideos";
@@ -51,13 +51,12 @@ export default async function Trilha02Page(){
   return (
     <main className="learning-page emotion-page referencia-trilha01" id="topo">
       <a className="skip-to-content" href="#investigacao">Ir para a investigação</a>
-      <header className="topbar">
-        <BrandLogo />
+      <LibraryHeader>
         <nav aria-label="Navegação principal da trilha">
           <Link href="/">Todas as trilhas</Link>
           <Link href="/painel" className="nav-login">Meu painel ↗</Link>
         </nav>
-      </header>
+      </LibraryHeader>
 
       <section className="learning-hero emotion-hero" aria-labelledby="titulo-trilha-02">
         <div className="learning-wrap">

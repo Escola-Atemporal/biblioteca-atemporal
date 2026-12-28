@@ -1,5 +1,5 @@
 import { can } from "../../../lib/permissions";
-import BrandLogo from "../../components/BrandLogo";
+import LibraryHeader from "../../components/LibraryHeader";
 import PresenceHeartbeat from "../../components/PresenceHeartbeat";
 import PresenceMonitor from "./PresenceMonitor";
 import Link from "next/link";
@@ -41,7 +41,7 @@ export default async function UsersPanel() {
   if (!email) redirect("/entrar");
   if (!can(await roleForEmailAsync(email), "users:manage")) redirect("/painel");
   if (!databaseConfigured) {
-    return <main className="admin-atm-page"><header className="topbar login-atm-topbar"><BrandLogo/></header><section className="admin-atm-container"><h1>Gestão de usuários</h1><p>O banco de usuários ainda precisa ser conectado ao serviço de hospedagem.</p><Link href="/painel">← Voltar ao painel</Link></section></main>;
+    return <main className="admin-atm-page"><LibraryHeader account /><section className="admin-atm-container"><h1>Gestão de usuários</h1><p>O banco de usuários ainda precisa ser conectado ao serviço de hospedagem.</p><Link href="/painel">← Voltar ao painel</Link></section></main>;
   }
   let users: MemberRow[] = [];
   let pending = 0;
@@ -69,15 +69,14 @@ export default async function UsersPanel() {
   return (
     <main className="admin-atm-page">
       <PresenceHeartbeat section="Gestão de usuários" />
-      <header className="topbar login-atm-topbar">
-        <BrandLogo/>
+      <LibraryHeader account>
         <nav aria-label="Navegação administrativa">
           <Link href="/painel">Meu painel</Link>
           <form action={async () => { "use server"; await signOut({redirectTo:"/entrar"}); }}>
             <button className="dashboard-atm-logout" type="submit">Sair ↗</button>
           </form>
         </nav>
-      </header>
+      </LibraryHeader>
       <section className="admin-atm-hero">
         <div className="admin-atm-container">
           <span className="admin-atm-eyebrow">ESCOLA ATEMPORAL · ADMINISTRAÇÃO</span>

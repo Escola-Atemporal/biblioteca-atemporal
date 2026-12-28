@@ -2,7 +2,7 @@ import HomeNavigation from "./components/HomeNavigation";
 import TrailCover, { type TrailSlide } from "./components/TrailCover";
 import materials from "../data/capas-materiais.json";
 import shelf from "./components/trail-shelf.module.css";
-import BrandLogo from "./components/BrandLogo";
+import LibraryHeader from "./components/LibraryHeader";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { LEARNING_TRAILS, THEMATIC_LOGIN, THEMATIC_VIDEO_LOGIN, TRAIL_COUNT } from "../lib/learning-progress";
@@ -144,10 +144,9 @@ export default function HomePage() {
   return (
     <main className="biblioteca-home referencia-trilha01">
       <a className="skip-to-content" href="#trilhas">Ir para as trilhas</a>
-      <header className="topbar">
-        <BrandLogo />
+      <LibraryHeader publicPage>
         <HomeNavigation />
-      </header>
+      </LibraryHeader>
 
       <section className="atemporal-masthead" aria-labelledby="home-title">
         <div className="atemporal-masthead-main">

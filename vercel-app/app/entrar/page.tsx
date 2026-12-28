@@ -1,5 +1,5 @@
 import { hasIndividualStudy, LEARNING_TRAILS, thematicEntry } from "../../lib/learning-progress";
-import BrandLogo from "../components/BrandLogo";
+import LibraryHeader from "../components/LibraryHeader";
 import Link from "next/link";
 import { AuthError } from "next-auth";
 import { redirect } from "next/navigation";
@@ -48,13 +48,12 @@ export default async function Login({
 
   return (
     <main className="login-atm">
-      <header className="topbar login-atm-topbar">
-        <BrandLogo />
+      <LibraryHeader publicPage account>
         <nav aria-label="Navegação de acesso">
           <Link href="/">Explorar Biblioteca</Link>
           <Link className="nav-login" href="/#trilhas">Conhecer trilhas</Link>
         </nav>
-      </header>
+      </LibraryHeader>
 
       <div className="login-atm-shell">
         <section className="login-atm-form-wrap" aria-label="Acesso à área reservada">

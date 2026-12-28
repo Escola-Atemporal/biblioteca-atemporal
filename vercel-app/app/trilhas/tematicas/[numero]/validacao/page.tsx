@@ -1,6 +1,6 @@
 import Link from "next/link";
 import {notFound,redirect} from "next/navigation";
-import BrandLogo from "../../../../components/BrandLogo";
+import LibraryHeader from "../../../../components/LibraryHeader";
 import {thematicAccess} from "../../../../../lib/thematic-access";
 import {THEMATIC_PATH, THEMATIC_SECTIONS} from "../../../../../lib/learning-progress";
 import Review from "./Review";
@@ -22,7 +22,7 @@ export default async function Pilot({params}:{params:Promise<{numero:string}>}) 
   const minutes=THEMATIC_SECTIONS.reduce((total,phase)=>total+phase[3],0);
   const clock=(n:number)=>String(n).padStart(2,"0");
   return <main className={s.page}>
-    <header className="topbar"><BrandLogo/><nav aria-label="Biblioteca"><Link href={base} target="_blank" rel="noopener">Abrir trilha ↗</Link></nav></header>
+    <LibraryHeader><nav aria-label="Biblioteca"><Link href={base} target="_blank" rel="noopener">Abrir trilha ↗</Link></nav></LibraryHeader>
     <article className={s.sheet}>
       <div className={s.intro}>
         <span className={s.eyebrow}>Ritmo EA · Piloto {t.number} · v{access.version} · Uso restrito</span>

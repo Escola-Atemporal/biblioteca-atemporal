@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { auth, authConfigured } from "../../auth";
 import { roleForEmailAsync } from "../../lib/access";
 import { getDriveCatalog } from "../../lib/drive-catalog";
-import BrandLogo from "../components/BrandLogo";
+import LibraryHeader from "../components/LibraryHeader";
 import PresenceHeartbeat from "../components/PresenceHeartbeat";
 import ArquivosCatalogo from "./ArquivosCatalogo";
 import "./arquivos.css";
@@ -28,13 +28,12 @@ export default async function ArquivosPage() {
   return (
     <main className="dashboard-atm arquivos-atm">
       <PresenceHeartbeat section="Arquivos" />
-      <header className="topbar login-atm-topbar">
-        <BrandLogo />
+      <LibraryHeader account>
         <nav aria-label="Navegação dos arquivos">
           <Link href="/">Biblioteca</Link>
           <Link href="/painel" className="nav-login">Meu painel ↗</Link>
         </nav>
-      </header>
+      </LibraryHeader>
       <section className="dashboard-atm-hero arquivos-hero">
         <div className="dashboard-atm-container">
           <span className="dashboard-atm-eyebrow">BIBLIOTECA ATEMPORAL / ARQUIVOS</span>
