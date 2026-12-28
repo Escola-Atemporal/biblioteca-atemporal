@@ -1,4 +1,4 @@
-import BrandLogo from "../components/BrandLogo";
+import LibraryHeader from "../components/LibraryHeader";
 import Link from "next/link";
 import AccessRequestForm from "./AccessRequestForm";
 import {emailConfigured} from "../../lib/email";
@@ -13,13 +13,12 @@ export const metadata = {
 export default function AccessRequestPage() {
   return (
     <main className="login-atm request-atm-page">
-      <header className="topbar login-atm-topbar">
-        <BrandLogo />
+      <LibraryHeader publicPage account>
         <nav aria-label="Navegação">
           <Link href="/entrar">Já tenho acesso</Link>
           <Link href="/">Voltar à Biblioteca</Link>
         </nav>
-      </header>
+      </LibraryHeader>
       <div className="request-atm-layout">
         <section className="request-atm-form-panel" aria-labelledby="request-atm-form-heading">
           <div className="request-atm-form-inner">

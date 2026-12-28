@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { THEMATIC_SECTIONS as phases, validTheme, validPhase, resumePhase, resolveTrail, thematicEntry, THEMATIC_PATH, THEMATIC_VIDEOS } from "../lib/learning-progress.ts";
 import { matches,readCollection,canOpenEdition } from "../lib/thematic-model.ts";
 
@@ -70,9 +70,30 @@ const catalogue=read("app/trilhas/tematicas/page.tsx");
 assert.match(catalogue,/thematicAccess\(\)[\s\S]+if \(!access\)[\s\S]+access.items.map[\s\S]+video:\{title:video.title,credit:video.credit,image:video.image,source:video.source\}/);
 assert.doesNotMatch(catalogue,/editorial\?*\.(alternative|watch|cue|policy|bookNote)/);
 assert.match(read("app/trilhas/tematicas/Catalogue.tsx"),/href=\{c.video.source\} target="_blank" rel="noopener noreferrer"/);
-for (const page of ["app/page.tsx","app/components/HomeNavigation.tsx"]) {
-  assert.ok(read(page).includes("href={THEMATIC_LOGIN}"));
+// Every page uses the shared header, either directly or through a trail template.
+const header = read("app/components/LibraryHeader.tsx");
+assert.match(header, /<BrandLogo\s*\/>\s*<Link className="thematic-shortcut" href=\{publicPage \? THEMATIC_LOGIN : THEMATIC_PATH\}/);
+assert.match(header, /prefetch=\{false\}>[\s\S]+Trilhas temáticas\s*<\/Link>\s*\{children\}/);
+assert.doesNotMatch(read("app/components/HomeNavigation.tsx"), /THEMATIC_LOGIN|Trilhas temáticas/);
+assert.ok(read("app/page.tsx").includes("href={THEMATIC_LOGIN}"));
+const directHeader = file => assert.match(read(file), /<LibraryHeader[\s>]/,file);
+for (const file of readdirSync(new URL("../app/",import.meta.url),{recursive:true})) {
+  const path = file.replaceAll("\\", "/");
+  if (path !== "page.tsx" && !path.endsWith("/page.tsx")) continue;
+  const page = read("app/" + path);
+  if (/^((painel|arquivos|trilhas)\/)/.test(path)) {
+    assert.match(page, /<(LibraryHeader|LearningTrail|Journey|Catalogue)[\s>]/,path);
+    assert.doesNotMatch(page, /<LibraryHeader[^>]* publicPage/,path);
+  } else {
+    assert.match(page, /<LibraryHeader publicPage/,path);
+  }
 }
+directHeader("app/not-found.tsx");
+directHeader("app/components/LearningTrail.tsx");
+directHeader("app/trilhas/tematicas/Catalogue.tsx");
+assert.match(read("app/trilhas/tematicas/Catalogue.tsx"), /<LibraryHeader current=\{!videosOnly\}>/);
+assert.ok(read("app/trilhas/tematicas/Journey.tsx").includes("<LearningTrail "));
+assert.ok(read("app/components/IndividualTrail.tsx").includes("<LearningTrail "));
 assert.ok(read("app/page.tsx").includes("href={THEMATIC_VIDEO_LOGIN}"));
 assert.match(read("app/painel/page.tsx"),/thematic && <Link[^>]*href=\{THEMATIC_PATH\}[\s\S]*thematic && <Link[^>]*href=\{THEMATIC_VIDEOS\}/);
 assert.deepEqual(thematicEntry("tematicas","videos"),{path:THEMATIC_VIDEOS,login:"/entrar?estudo=tematicas&recurso=videos"});

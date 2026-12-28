@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import BrandLogo from "../../components/BrandLogo";
+import LibraryHeader from "../../components/LibraryHeader";
 import { matches } from "../../../lib/thematic-model";
 import { THEMATIC_SECTIONS, THEMATIC_PATH, THEMATIC_VIDEOS } from "../../../lib/learning-progress";
 import s from "./ritmo.module.css";
@@ -51,7 +51,7 @@ export default function Catalogue({cards,review,reviewer,published,videosOnly}:{
   ] as const;
   const pilot=cards.find(c=>c.number==="01");
   return <main className={s.index}>
-    <header className="topbar"><BrandLogo/><nav aria-label="Biblioteca"><Link href="/painel">Meu painel ↗</Link></nav></header>
+    <LibraryHeader current={!videosOnly}><nav aria-label="Biblioteca"><Link href="/painel">Meu painel ↗</Link></nav></LibraryHeader>
     <div className={s.head+" "+(videosOnly?s.videoHead:"")}>
       <div className={s.wrap}>
         <div>

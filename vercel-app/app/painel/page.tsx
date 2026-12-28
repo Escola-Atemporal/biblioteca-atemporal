@@ -1,6 +1,6 @@
 import { thematicSummary } from "../../lib/thematic-access";
 import { can } from "../../lib/permissions";
-import BrandLogo from "../components/BrandLogo";
+import LibraryHeader from "../components/LibraryHeader";
 import PresenceHeartbeat from "../components/PresenceHeartbeat";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -55,8 +55,7 @@ export default async function Painel({searchParams}:{searchParams:Promise<{progr
   return (
     <main className="dashboard-atm">
       <PresenceHeartbeat section="Meu painel" />
-      <header className="topbar login-atm-topbar">
-        <BrandLogo />
+      <LibraryHeader account>
         <nav aria-label="Navegação do painel">
           <Link href="/">Biblioteca</Link>
           <Link href="/arquivos">Arquivos</Link>
@@ -64,7 +63,7 @@ export default async function Painel({searchParams}:{searchParams:Promise<{progr
             <button type="submit" className="dashboard-atm-logout">Sair da conta ↗</button>
           </form>
         </nav>
-      </header>
+      </LibraryHeader>
 
       <section className="dashboard-atm-hero">
         <div className="dashboard-atm-container">

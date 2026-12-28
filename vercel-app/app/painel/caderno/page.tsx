@@ -1,6 +1,6 @@
 import Link from "next/link";
 import {redirect} from "next/navigation";
-import BrandLogo from "../../components/BrandLogo";
+import LibraryHeader from "../../components/LibraryHeader";
 import PresenceHeartbeat from "../../components/PresenceHeartbeat";
 import {auth,authConfigured} from "../../../auth";
 import {roleForEmailAsync} from "../../../lib/access";
@@ -37,7 +37,7 @@ export default async function ReflectionNotebook({searchParams}:{searchParams:Pr
  const date=(value:string)=>new Date(value).toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo",day:"2-digit",month:"long",year:"numeric"});
  return <main className="admin-atm-page reflection-page">
   <PresenceHeartbeat section="Caderno de reflexões"/>
-  <header className="topbar login-atm-topbar"><BrandLogo/><nav aria-label="Navegação do caderno"><Link href="/painel">Meu painel</Link><Link href="/arquivos">Arquivos</Link></nav></header>
+  <LibraryHeader account><nav aria-label="Navegação do caderno"><Link href="/painel">Meu painel</Link><Link href="/arquivos">Arquivos</Link></nav></LibraryHeader>
   <section className="admin-atm-hero"><div className="admin-atm-container">
    <span className="admin-atm-eyebrow">BIBLIOTECA ATEMPORAL · ESPAÇO PESSOAL</span>
    <h1>Meu caderno de <em>reflexões.</em></h1>

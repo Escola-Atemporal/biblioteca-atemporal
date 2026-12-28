@@ -7,7 +7,7 @@ import ReflectionQuestionLink from "../../components/ReflectionQuestionLink";
 import ColecaoAutoral from "../../components/ColecaoAutoral";
 import Link from "next/link";
 import type { Metadata } from "next";
-import BrandLogo from "../../components/BrandLogo";
+import LibraryHeader from "../../components/LibraryHeader";
 import CadernoParadoxos from "../../components/CadernoParadoxos";
 import RoteiroVideos from "../../components/RoteiroVideos";
 import BibliografiaEditorial from "../../components/BibliografiaEditorial";
@@ -36,7 +36,7 @@ export default async function Trilha05Page(){
   if(!await permittedTrail(session?.user?.email,"paradoxos-da-lideranca")) redirect("/painel?acesso=restrito");
  return <main className="learning-page paradox-page referencia-trilha01" id="topo">
   <a className="skip-to-content" href="#investigacao">Ir para a investigação</a>
-  <header className="topbar"><BrandLogo/><nav aria-label="Navegação principal"><Link href="/">Todas as trilhas</Link><Link href="/painel" className="nav-login">Meu painel ↗</Link></nav></header>
+  <LibraryHeader><nav aria-label="Navegação principal"><Link href="/">Todas as trilhas</Link><Link href="/painel" className="nav-login">Meu painel ↗</Link></nav></LibraryHeader>
   <section className="learning-hero paradox-hero" aria-labelledby="paradox-title">
    <div className="learning-wrap">
     <div className="learning-hero-copy">

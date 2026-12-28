@@ -293,3 +293,82 @@
   background-image: linear-gradient(to bottom, var(--cir-bg), transparent 18%, transparent 82%, var(--cir-bg)),
     linear-gradient(115deg, rgb(0 0 0 / .94), rgb(30 24 37 / .93)), var(--school-wave);
 }
+
+/* O atalho fica fora do menu recolhível, inclusive na tela de entrada. */
+html { scroll-padding-top: max(84px, var(--library-header-height, 0px)); }
+.biblioteca-interface .learning-page .learning-nav { top: var(--library-header-height, 0px); }
+.biblioteca-interface main.learning-page section[id] {
+  scroll-margin-top: calc(var(--library-index-height, 74px) + 12px);
+}
+.biblioteca-interface main .topbar.library-header {
+  display: flex;
+  position: relative;
+  z-index: 20;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px clamp(12px, 2vw, 30px);
+  padding-block: 10px;
+  min-height: 74px;
+  height: auto;
+}
+.biblioteca-interface main .topbar.library-header[data-pinned] { position: sticky; top: 0; }
+.biblioteca-interface .topbar.library-header .brand-lockup { margin-right: auto; }
+.biblioteca-interface main .topbar.library-header .thematic-shortcut {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
+  max-width: 100%;
+  border: 1px solid var(--ea-yellow);
+  border-radius: 4px;
+  background: var(--ea-yellow);
+  color: var(--ea-ink);
+  font: 700 .875rem/1.25 var(--ea-type);
+  letter-spacing: -.015em;
+  text-decoration: none;
+  text-align: center;
+  overflow-wrap: anywhere;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+.thematic-shortcut svg { flex: none; }
+.biblioteca-interface main .topbar.library-header .thematic-shortcut:hover {
+  background: white;
+  border-color: white;
+}
+.biblioteca-interface main .topbar.library-header .thematic-shortcut[aria-current] {
+  background: transparent;
+  color: var(--ea-yellow);
+}
+.biblioteca-interface main .topbar.library-header .thematic-shortcut:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+  box-shadow: none;
+}
+@media (max-width: 1120px) {
+  .biblioteca-interface main .topbar.library-header { padding-inline: clamp(14px, 3vw, 30px); }
+  .biblioteca-interface main .topbar.library-header :is(.brand-library,.brand-divider) { display: none; }
+}
+@media (max-width: 760px) {
+  .biblioteca-interface main .topbar.library-header {
+    padding: 7px 16px; gap: 4px 10px; min-height: 60px;
+  }
+  .biblioteca-interface main .topbar.library-header .thematic-shortcut {
+    font-size: .8125rem; padding-inline: 12px; gap: 6px;
+  }
+}
+@media (max-width: 640px) {
+  .biblioteca-interface main .topbar.library-header > nav {
+    flex: 1 0 100%; width: 100%; justify-content: space-between;
+    margin: 0; border-top: 1px solid #ffffff29; padding-top: 6px;
+  }
+  .biblioteca-interface main .topbar.library-header .brand-lockup .brand-logo { width: 108px; }
+}
+@media (max-width: 359px) {
+  .biblioteca-interface main .topbar.library-header { padding-inline: 12px; }
+  .biblioteca-interface main .topbar.library-header .thematic-shortcut { padding-inline: 8px; font-size: .75rem; }
+  /* Keep the closing title from widening the viewport and shifting the toolbar. */
+  .biblioteca-interface .legacy-page #legacy-end-title { font-size: 11.5vw; overflow-wrap: anywhere; }
+}

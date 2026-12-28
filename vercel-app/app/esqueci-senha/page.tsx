@@ -1,4 +1,4 @@
-import BrandLogo from "../components/BrandLogo";
+import LibraryHeader from "../components/LibraryHeader";
 import Link from "next/link";
 import RecoveryForm from "./RecoveryForm";
 import {emailConfigured} from "../../lib/email";
@@ -9,7 +9,7 @@ export const metadata={title:"Recuperar senha | Biblioteca Atemporal",robots:{in
 export default function RecoverPage(){
  return(
   <main className="login-atm">
-    <header className="topbar login-atm-topbar"><BrandLogo/><nav><Link href="/entrar">Voltar ao login</Link></nav></header>
+    <LibraryHeader publicPage account><nav><Link href="/entrar">Voltar ao login</Link></nav></LibraryHeader>
     <div className="admin-atm-activation">
       <section className="admin-atm-activation-panel" aria-labelledby="recover-title">
         <span className="admin-atm-eyebrow">ESCOLA ATEMPORAL · SEGURANÇA</span>
