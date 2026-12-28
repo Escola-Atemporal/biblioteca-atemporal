@@ -5,7 +5,7 @@ import {redirect} from "next/navigation";
 import {auth,signOut} from "../../../auth";
 import {roleForEmailAsync} from "../../../lib/access";
 import {dbQuery,databaseConfigured} from "../../../lib/database";
-import {emailConfigured,emailProviderConfigured} from "../../../lib/email";
+import {mailStateSql,emailConfigured,emailProviderConfigured} from "../../../lib/email";
 import RetryEmails from "./RetryEmails";
 
 export const dynamic="force-dynamic";
@@ -30,12 +30,12 @@ export default async function EmailAdminPage(){
   try{
    [mails,totals]=await Promise.all([
     dbQuery<MailRow>(
-      `SELECT id,kind,recipient,subject,status,attempts,last_error,
+      `SELECT id,kind,recipient,subject,${mailStateSql} AS status,attempts,last_error,
         created_at::text,sent_at::text
-       FROM biblioteca_email_outbox ORDER BY created_at DESC LIMIT 80`,
+       FROM biblioteca_email_outbox o ORDER BY created_at DESC LIMIT 80`,
     ),
     dbQuery<Counter>(
-      `SELECT status,count(*)::integer AS total FROM biblioteca_email_outbox GROUP BY status`,
+      `SELECT ${mailStateSql} AS status,count(*)::integer AS total FROM biblioteca_email_outbox o GROUP BY 1`,
     ),
    ]);
   }catch{failed=true;}
@@ -57,7 +57,9 @@ export default async function EmailAdminPage(){
      <div className="admin-atm-facts">
       <span><strong>{totals.reduce((n,row)=>n+Number(row.total),0)}</strong> mensagens registradas</span>
       <span><strong>{totals.find(r=>r.status==="sent")?.total??0}</strong> aceitas pelo provedor</span>
-      <span><strong>{totals.filter(r=>r.status!=="sent").reduce((n,r)=>n+Number(r.total),0)}</strong> aguardando ou com erro</span>
+      <span><strong>{totals.filter(r=>!["sent","expired","review"].includes(r.status)).reduce((n,r)=>n+Number(r.total),0)}</strong> aguardando ou com erro</span>
+      <span><strong>{totals.find(r=>r.status==="expired")?.total??0}</strong> fora do prazo</span>
+      <span><strong>{totals.find(r=>r.status==="review")?.total??0}</strong> para conferir</span>
      </div>
     </div>
    </section>
@@ -68,7 +70,7 @@ export default async function EmailAdminPage(){
      <p>{emailConfigured
        ?"O envio de mensagens de acesso está habilitado. Acompanhe a aceitação das mensagens e confirme entregas em caixas reais."
        :emailProviderConfigured
-        ?"A conta Gmail está conectada ao servidor. Antes de abrir as solicitações, envie um teste para seu e-mail, confirme o recebimento e somente depois autorize BIBLIOTECA_EMAIL_ENABLED=true no Render. Credenciais configuradas não liberam cadastros."
+        ?"Os dados do remetente estão cadastrados. Antes de abrir as solicitações, envie um teste para seu e-mail, confirme o recebimento e somente depois autorize BIBLIOTECA_EMAIL_ENABLED=true no Render. Credenciais configuradas não liberam cadastros."
         :"Configure uma conta Google autorizada para envio pela API do Gmail no Render: GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN e GMAIL_FROM_EMAIL. Habilite Gmail API e OAuth com escopo gmail.send. Até o teste de recebimento, convites e solicitações permanecem bloqueados."}</p>
      {!emailProviderConfigured?
        <div className="admin-atm-feedback" style={{marginTop:18}}>
@@ -87,12 +89,12 @@ export default async function EmailAdminPage(){
         </ul>
         <p>Após adicionar ou corrigir as variáveis, salve no Render e aguarde o novo deployment. Os valores secretos nunca são exibidos aqui.</p>
        </div>:null}
-     {emailProviderConfigured?<RetryEmails/>:null}
+     {emailProviderConfigured?<RetryEmails enabled={emailConfigured}/>:null}
     </section>
     <section className="admin-atm-people" aria-labelledby="outbox-title">
      <div className="admin-atm-section-head">
       <div><span className="admin-atm-eyebrow">ACOMPANHAMENTO</span><h2 id="outbox-title">Mensagens recentes.</h2></div>
-      <p>Os status indicam aceitação pelo serviço, não comprovam leitura ou chegada à caixa de entrada. Links únicos e senhas não aparecem neste painel.</p>
+      <p>O reenvio respeita os intervalos e o limite de oito tentativas. Mensagens com 24 horas ou mais, links inválidos e testes ficam fora do lote. Confira entregas incertas no Gmail. Os status indicam aceitação pelo serviço, não comprovam leitura ou chegada à caixa de entrada. Links únicos e senhas não aparecem neste painel.</p>
      </div>
      {failed?<p className="admin-atm-feedback admin-atm-failure">Não foi possível consultar a fila de mensagens.</p>
      :mails.length ? (
@@ -103,7 +105,7 @@ export default async function EmailAdminPage(){
          <tr key={m.id}>
           <td><strong>{names[m.kind]??m.kind}</strong><span>{m.subject}</span></td>
           <td>{m.recipient}</td>
-          <td><span className={`email-atm-status ${m.status==="sent"?"is-sent":""}`}>{m.status==="sent"?"Aceito":m.status==="failed"?"Falha":m.status==="sending"?"Em processamento":"Aguardando"}</span>
+          <td><span className={`email-atm-status ${m.status==="sent"?"is-sent":""}`}>{m.status==="expired"?"Fora do prazo":m.status==="review"?"Conferir no Gmail":m.status==="sent"?"Aceito":m.status==="failed"?"Falha":m.status==="sending"?"Em processamento":emailConfigured?"Aguardando":"Envio pausado"}</span>
            {m.last_error&&<small className="email-atm-error">{m.last_error}</small>}
           </td>
           <td>{m.attempts}</td>

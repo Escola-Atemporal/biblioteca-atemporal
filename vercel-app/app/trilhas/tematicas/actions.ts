@@ -27,5 +27,7 @@ export async function savePhase(number:string, phase:string, note:string, comple
         RETURNING revision`,[...params,revision,...values]);
   if (!rows.length) return null;
   revalidatePath("/trilhas/tematicas");
+  revalidatePath(`/trilhas/tematicas/${number}`);
+  revalidatePath("/painel");
   return rows[0].revision;
 }
