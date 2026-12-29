@@ -259,7 +259,7 @@ export const livrosTrilha01: LivroTrilha01[] = [
     recomendacao: "Comece pelos capítulos sobre liderança, cultura aberta e padrões de conduta.",
     acesso: "PDF completo gratuito no portal oficial da OCDE",
     direitos: "© OCDE 2022; aplicação dos termos de uso da OCDE. O link conduz ao arquivo original, sem hospedagem ou reprodução pela Escola.",
-    urlFonte: "https://www.oecd.org/pt/publications/manual-de-integridade-publica-da-ocde_db62f5a7-pt.html",
+    urlFonte: "https://www.oecd.org/content/dam/oecd/pt/publications/reports/2020/05/oecd-public-integrity-handbook_598692a5/db62f5a7-pt.pdf",
     urlDownload: "https://www.oecd.org/content/dam/oecd/pt/publications/reports/2020/05/oecd-public-integrity-handbook_598692a5/db62f5a7-pt.pdf",
     tom: "violet",
     capa: "CULTURA DE INTEGRIDADE",

@@ -5,6 +5,8 @@ import { matches,readCollection,canOpenEdition } from "../lib/thematic-model.ts"
 import { thematicLink } from "../lib/thematic-links.ts";
 import { livrosTrilha01 } from "../data/referencias-trilha-01.ts";
 import { livrosTrilha03 } from "../data/referencias-trilha-03.ts";
+import { livrosTrilha04 } from "../data/referencias-trilha-04.ts";
+import { obrasTrilha05 } from "../data/referencias-trilha-05.ts";
 
 assert.equal(phases.reduce((n,step)=>n+step[3],0),60);
 assert.equal(new Set(phases.map(([id])=>id)).size,6);
@@ -38,12 +40,34 @@ const enap=thematicLink("https://repositorio.enap.gov.br/jspui/bitstream/1/7659/
 const unesco=thematicLink("https://unesdoc.unesco.org/ark:/48223/pf0000381137_por");
 assert.equal(enap,"https://repositorio.enap.gov.br/handle/1/7659");
 assert.ok(unesco.endsWith("/sthem-ia-17-unesco-recomendacoes-sobre-a-etica-da-ia-2021.pdf"));
-for(const url of [enap,unesco]) assert.ok(books.some(book=>book.source===url && book.image));
+const groups=thematicLink("https://pressbooks.pub/smallgroup/");
+const leadership=thematicLink("https://link.springer.com/book/10.1007/978-3-031-03799-3");
+const integrity=thematicLink("https://www.oecd.org/pt/publications/manual-de-integridade-publica-da-ocde_db62f5a7-pt.html");
+for(const url of [enap,unesco,groups,leadership,integrity]){
+  assert.ok(books.some(book=>book.source===url && book.image));
+  assert.equal(thematicLink(url),url);
+}
+assert.equal(groups,"https://oerrepository.ntt.edu.vn/bitstreams/bbef271a-ccf4-4ead-92fd-3aff7c189b0c/download");
+assert.equal(leadership,"https://files.znu.edu.ua/files/Bibliobooks/Inshi68/0049708.pdf");
+assert.equal(integrity,"https://www.oecd.org/content/dam/oecd/pt/publications/reports/2020/05/oecd-public-integrity-handbook_598692a5/db62f5a7-pt.pdf");
+assert.equal(livrosTrilha04.find(x=>x.id==="small-group").urlArquivo,groups);
+assert.equal(obrasTrilha05.find(x=>x.id==="lideranca-estrategica").href,leadership);
+assert.ok(livrosTrilha01.some(x=>x.urlFonte===integrity && x.urlDownload===integrity));
 const pdf=books.find(book=>book.source===enap).download;
 assert.equal(pdf,"https://repositorio.enap.gov.br/bitstreams/635b766d-52f8-49bb-bd32-149bf9b802d4/download");
 assert.ok(livrosTrilha03.some(x=>x.urlFonte===enap && x.urlArquivo===pdf));
 assert.ok(livrosTrilha01.some(x=>x.urlDownload===unesco));
 for(const [original,host,part] of [
+  ["https://www.mckinsey.com/capabilities/people-and-organization/our-insights/psychological-safety-and-the-critical-role-of-leadership-development","cmcp.org","McKinsey-Psychological-safety-and-the-critical-role-of-leadership-development-2021.pdf"],
+  ["https://doi.org/10.1146/annurev-orgpsych-032516-113108","selfdeterminationtheory.org","2017_DeciOlafsenRyan_annurev-orgpsych.pdf"],
+  ["https://pubmed.ncbi.nlm.nih.gov/12916575/","onlineacademiccommunity.uvic.ca","gross-john-2003.pdf"],
+  ["https://pubmed.ncbi.nlm.nih.gov/30008542/","pmc-oa-opendata.s3.amazonaws.com","PMC6027782.1.pdf"],
+  ["https://pubmed.ncbi.nlm.nih.gov/19840381/","pmc-oa-opendata.s3.amazonaws.com","PMC2770024.1.pdf"],
+  ["https://pmc.ncbi.nlm.nih.gov/articles/PMC7799745/","journals.plos.org","article?id=10.1371%2Fjournal.pone.0245066"],
+  ["https://doi.org/10.1787/ec0624a6-en","www.oecd.org","ec0624a6-en.pdf"],
+  ["https://pubmed.ncbi.nlm.nih.gov/37158211/","www.sjweh.fi","4097"],
+  ["https://www.oecd.org/en/topics/sub-issues/ai-principles.html","oecd.ai","ai-principles"],
+  ["https://thecynefin.co/wp-content/uploads/2026/02/Sense-making-in-a-complex-and-complicated-world.pdf#page=7","vdc.edu.au","Sense-making-in-a-complex-and-complicated-world.pdf#page=7"],
   ["https://dash.harvard.edu/entities/publication/13a7b031-0fdd-45ec-a7e0-2b80e2bc679f","web.mit.edu","Edmondson_1999"],
   ["https://doi.org/10.1037/0033-2909.119.2.254","mrbartonmaths.com","feedback%20interventions.pdf"],
   ["https://pmc.ncbi.nlm.nih.gov/articles/PMC5234826/","journals.plos.org","journal.pone.0169604"],
@@ -57,7 +81,7 @@ for(const [original,host,part] of [
   assert.equal(thematicLink(original+"?other=1"),original+"?other=1");
 }
 assert.ok(access.includes("thematicLink(theme.book)") && access.includes("thematicLink(source.url)"));
-console.log("OK: duas leituras com capa e cinco fontes de pesquisa em endereços verificados.");
+console.log("OK: cinco leituras com capa e quinze fontes de pesquisa em endereços verificados.");
 for(const check of ['can(role,"drafts:read")','permittedEmail(email,"drafts:read")','permittedTrail(email,t.slug)'])assert.ok(access.includes(check));
 const action=read("app/trilhas/tematicas/actions.ts");
 assert.match(action,/await thematicAccess\(number\)[\s\S]+access.email[\s\S]+AND email=\$2[\s\S]+AND revision=\$7/);

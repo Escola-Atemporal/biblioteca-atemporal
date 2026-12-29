@@ -17,15 +17,15 @@ export const livrosTrilha04 = [
     "idioma": "Inglês",
     "categoria": "Trabalho em equipe",
     "tipo": "LIVRO ABERTO",
-    "formato": "PDF / EPUB NA FONTE",
+    "formato": "PDF",
     "capa": "GRUPOS QUE CONSTROEM",
     "cor": "violet",
     "resumo": "Formação de grupos, papéis, confiança, normas de convivência, conflitos e decisões compartilhadas.",
     "comoLer": "Comece pelos capítulos sobre clima de apoio e negociação de conflitos em grupo.",
     "pergunta": "Que acordos ajudam nosso grupo a participar de modo mais equilibrado?",
-    "licenca": "Livro CC BY-NC-SA 4.0, com exceções por capítulo. PDF e EPUB disponíveis no site editorial.",
-    "urlFonte": "https://pressbooks.pub/smallgroup/",
-    "urlArquivo": null
+    "licenca": "Livro CC BY-NC-SA 4.0, com exceções por capítulo. PDF disponível no repositório da Universidade Nguyễn Tất Thành.",
+    "urlFonte": "https://oerrepository.ntt.edu.vn/items/07fc53a8-ae32-4a95-b890-6c7d1e21c972",
+    "urlArquivo": "https://oerrepository.ntt.edu.vn/bitstreams/bbef271a-ccf4-4ead-92fd-3aff7c189b0c/download"
   },
   {
     "id": "communication-practice",
