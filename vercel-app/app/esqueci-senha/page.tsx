@@ -14,10 +14,13 @@ export default function RecoverPage(){
       <section className="admin-atm-activation-panel" aria-labelledby="recover-title">
         <span className="admin-atm-eyebrow">ESCOLA ATEMPORAL · SEGURANÇA</span>
         <h1 id="recover-title">Recuperar <em>seu acesso.</em></h1>
-        <p>Informe o e-mail cadastrado. Se houver uma conta ativa, você receberá um link pessoal para criar uma nova senha, sem precisar de WhatsApp.</p>
         {emailConfigured
-          ? <RecoveryForm/>
-          : <p className="login-atm-notice">A recuperação automática por e-mail ainda está sendo configurada pela Escola.</p>}
+          ? <><p>Informe seu e-mail cadastrado. Confira também a pasta de spam. Se a mensagem não chegar em 15 minutos, solicite ajuda à administração.</p><RecoveryForm/></>
+          : <div className="login-atm-notice" role="status">
+              <p>A recuperação automática está pausada. Peça à administração da Escola um link individual de recuperação pelo seu e-mail cadastrado.</p>
+              <p>O link vale por 60 minutos e só pode ser usado uma vez. Nunca envie sua senha.</p>
+              <a href="mailto:jen@escolaatemporal.com.br?subject=Biblioteca%20Atemporal%20-%20Recuperar%20acesso">Pedir ajuda por e-mail ↗</a>
+            </div>}
         <Link href="/entrar" className="admin-atm-back">← Voltar para entrar</Link>
       </section>
     </div>

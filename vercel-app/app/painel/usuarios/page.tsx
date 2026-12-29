@@ -102,7 +102,8 @@ export default async function UsersPanel() {
                 <strong>{emailConfigured ? "Comunicação por e-mail configurada" : "Envio automático aguardando configuração"}</strong>
                 <p>{emailConfigured
                   ? "Convites, decisões e confirmações serão enviados pelo provedor de e-mail."
-                  : "A gestão de perfis continua disponível, mas novos convites e solicitações aguardam a conclusão da verificação OAuth do Google e a liberação administrativa do envio."}</p>
+                  : "O envio automático está pausado. Para recuperação, confirme a identidade do titular e gere um link individual na conta. Compartilhe apenas com o endereço cadastrado."}
+                  {!emailConfigured && process.env.BIBLIOTECA_ADMIN_INVITES_ENABLED==="true" && " Convites manuais disponíveis para experiencialistas."}</p>
               </div>
               <Link href="/painel/emails">Acompanhar e-mails ↗</Link>
             </div>

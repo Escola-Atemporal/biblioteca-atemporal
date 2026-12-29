@@ -41,7 +41,36 @@ type MailRow = {
 };
 
 const isEmail = (s: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s) && s.length <= 254;
-export const emailOrigin = () => (process.env.AUTH_URL || "https://biblioteca-atemporal-web.onrender.com").replace(/\/$/, "");
+export function emailOrigin() {
+  const origin = (process.env.AUTH_URL || process.env.RENDER_EXTERNAL_URL || "").replace(/\/+$/, "");
+  return !origin || origin === "https://biblioteca-atemporal-web.onrender.com"
+    ? "https://biblioteca-atemporal-institucional.onrender.com" : origin;
+}
+
+// Fixed SQL only. The outbox must be aliased as o. Never replay an obsolete link.
+export const currentMailSql = `(
+  o.created_at > now() - interval '24 hours' AND
+  CASE o.kind
+    WHEN 'password_reset' THEN EXISTS (
+      SELECT 1 FROM biblioteca_password_resets r
+      WHERE 'reset:password:' || r.id::text = o.dedupe_key AND r.email=o.recipient
+        AND r.used_at IS NULL AND r.expires_at>now())
+    WHEN 'invitation' THEN EXISTS (
+      SELECT 1 FROM biblioteca_access_invites i
+      WHERE o.dedupe_key IN ('invitation:direct:' || i.id::text,'invitation:membership:' || i.id::text)
+        AND i.email=o.recipient AND i.used_at IS NULL AND i.expires_at>now())
+    ELSE true END
+)`;
+// An abandoned send may already have reached Gmail. Do not deliver it twice.
+export const retryMailSql = `o.status IN ('pending','failed') AND o.next_attempt_at<=now()
+  AND o.attempts<8 AND o.dedupe_key NOT LIKE 'test:%' AND ${currentMailSql}`;
+export const mailStateSql = `CASE
+  WHEN o.status='sent' THEN 'sent'
+  WHEN o.status='sending' THEN CASE WHEN o.next_attempt_at<=now() THEN 'review' ELSE 'sending' END
+  WHEN NOT ${currentMailSql} THEN 'expired'
+  WHEN o.attempts>=8 OR o.dedupe_key LIKE 'test:%' THEN 'review'
+  ELSE o.status END`;
+
 
 export function adminNotificationEmails(): string[] {
   const raw = process.env.BIBLIOTECA_ADMIN_NOTIFICATION_EMAILS
@@ -112,15 +141,17 @@ export async function deliverEmail(id: string, allowIsolatedTest = false): Promi
   if (!emailConfigured && !allowIsolatedTest) return "pending";
   if (!emailProviderConfigured) return "pending";
   const rows = await dbQuery<MailRow>(
-    `UPDATE biblioteca_email_outbox SET status='sending',
+    `UPDATE biblioteca_email_outbox AS o SET status='sending',
        attempts=attempts+1,next_attempt_at=now()+interval '2 minutes'
-     WHERE id=$1 AND status IN ('pending','failed','sending')
-       AND next_attempt_at<=now() AND attempts<8
+     WHERE o.id=$1 AND ${allowIsolatedTest
+         ? "o.kind='request_admin' AND o.dedupe_key LIKE 'test:%' AND o.status='pending' AND o.attempts=0 AND " + currentMailSql
+         : retryMailSql}
      RETURNING id,kind,recipient,subject,encrypted_payload,attempts`,
     [id],
   );
   const mail = rows[0];
   if (!mail) return "pending";
+  let submitting = false;
   try {
     const from = String(process.env.GMAIL_FROM_EMAIL).trim();
     if (!isEmail(from) || /[\r\n]/.test(from)) throw new Error("Remetente Gmail invalido");
@@ -167,6 +198,7 @@ export async function deliverEmail(id: string, allowIsolatedTest = false): Promi
       `--${boundary}--`,
       "",
     ].join("\r\n");
+    submitting = true;
     const response = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/messages/send", {
       method: "POST",
       headers: {
@@ -177,7 +209,10 @@ export async function deliverEmail(id: string, allowIsolatedTest = false): Promi
       signal: AbortSignal.timeout(15000),
       cache: "no-store",
     });
-    if (!response.ok) throw new Error(`Gmail API HTTP ${response.status}`);
+    if (!response.ok) {
+      submitting = response.status >= 500;
+      throw new Error(`Gmail API HTTP ${response.status}`);
+    }
     const data = await response.json() as {id?:string};
     await dbQuery(
       `UPDATE biblioteca_email_outbox
@@ -187,6 +222,11 @@ export async function deliverEmail(id: string, allowIsolatedTest = false): Promi
     );
     return "sent";
   } catch (err) {
+    if (submitting) {
+      // Delivery outcome unknown. Preserve the claim for manual reconciliation.
+      console.error("Biblioteca: entrega incerta. Confira o Gmail antes de repetir.", mail.id);
+      return "pending";
+    }
     const errorText = err instanceof Error ? err.message.slice(0,180) : "Unknown delivery error";
     await dbQuery(
       `UPDATE biblioteca_email_outbox

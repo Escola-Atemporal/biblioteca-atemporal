@@ -24,10 +24,12 @@ export default function AccessRequestPage() {
           <div className="request-atm-form-inner">
             <span className="login-atm-form-eyebrow">PARTICIPAÇÃO NA BIBLIOTECA</span>
             <h1 id="request-atm-form-heading">Solicitar acesso</h1>
-            <p>Conte-nos quem você é. Sua solicitação será encaminhada à administração para avaliação. Não é necessário criar senha nesta etapa.</p>
             {emailConfigured
-              ? <AccessRequestForm />
-              : <p className="login-atm-notice" role="status">O envio por e-mail já foi testado com sucesso. As solicitações públicas permanecem temporariamente suspensas enquanto a Escola conclui a verificação de autorização do Google. Pessoas convidadas devem utilizar o link individual enviado pela administração.</p>}
+              ? <><p>Seu pedido será avaliado pela administração. Você só precisará criar a senha após a aprovação.</p><AccessRequestForm /></>
+              : <div className="login-atm-notice" role="status">
+                  <p>O formulário está pausado. Se já recebeu um convite, use o link individual. Para solicitar um convite, informe seu nome e e-mail à Escola.</p>
+                  <a href="mailto:jen@escolaatemporal.com.br?subject=Biblioteca%20Atemporal%20-%20Solicitar%20convite">Pedir convite por e-mail ↗</a>
+                </div>}
             <Link href="/entrar" className="login-atm-back">← Já tenho convite ou conta ativa</Link>
           </div>
         </section>

@@ -16,7 +16,7 @@ export const metadata = {
 export default async function Login({
   searchParams,
 }: {
-  searchParams: Promise<{ erro?: string; convite?: string; senha?: string; estudo?: string; recurso?:string }>;
+  searchParams: Promise<{ error?: string; erro?: string; convite?: string; senha?: string; estudo?: string; recurso?:string }>;
 }) {
   const params = await searchParams;
   const individual = LEARNING_TRAILS.find(trail => hasIndividualStudy(trail) && trail.number === params.estudo);
@@ -27,7 +27,7 @@ export default async function Login({
   const session = authConfigured ? await auth() : null;
   const role = await roleForEmailAsync(session?.user?.email);
   if (session?.user?.email && role && (individual || thematic)) redirect(destination);
-  const invalidCredentials = params?.erro === "credenciais";
+  const invalidCredentials = params?.erro === "credenciais" || params.error === "CredentialsSignin";
 
   async function entrarComSenha(formData: FormData) {
     "use server";
@@ -41,7 +41,7 @@ export default async function Login({
         redirectTo: destination,
       });
     } catch (error) {
-      if (error instanceof AuthError) redirect(failedLogin);
+      if (error instanceof AuthError) redirect(error.type==="CredentialsSignin" ? failedLogin : failedLogin.replace("erro=credenciais","error=AccessDenied"));
       throw error;
     }
   }
@@ -67,6 +67,7 @@ export default async function Login({
                 : individual ? individual.title : "Entre com seu e-mail e senha autorizados pela Escola Atemporal."}
             </p>
 
+            {params.error && !invalidCredentials && <p role="alert" className="login-atm-error">Não foi possível confirmar seu acesso. Tente novamente ou consulte a administração da Escola.</p>}
             {params?.convite === "ativado" && <p className="login-atm-notice" role="status">Seu acesso foi ativado. Entre com o e-mail e a senha que você acabou de definir.</p>}
             {params?.senha === "alterada" && <p className="login-atm-notice" role="status">Sua senha foi atualizada. Entre com a nova senha.</p>}
 
@@ -107,7 +108,7 @@ export default async function Login({
                     />
                     {invalidCredentials && (
                       <p className="login-atm-error" role="alert">
-                        Não foi possível entrar. Confira e-mail e senha e tente novamente. Após várias tentativas, aguarde alguns minutos.
+                        Não foi possível entrar. Confira e-mail e senha e tente novamente. Após sete tentativas sem sucesso, aguarde 15 minutos.
                       </p>
                     )}
                     <button type="submit" className="login-atm-submit">{thematic || individual ? "Entrar para estudar" : "Entrar no meu painel"} <span aria-hidden="true">↗</span></button>

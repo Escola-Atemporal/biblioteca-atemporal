@@ -5,7 +5,7 @@ import {auth} from "../../../auth";
 import {randomUUID} from "node:crypto";
 import {roleForEmailAsync} from "../../../lib/access";
 import {dbQuery,databaseConfigured,transaction} from "../../../lib/database";
-import {createEmail,deliverEmail,emailConfigured,emailProviderConfigured,emailOrigin,enqueueEmail,sendEmailBatch} from "../../../lib/email";
+import {retryMailSql,createEmail,deliverEmail,emailConfigured,emailProviderConfigured,emailOrigin,enqueueEmail,sendEmailBatch} from "../../../lib/email";
 import {revalidatePath} from "next/cache";
 
 export type RetryState={ok:boolean;message:string};
@@ -18,21 +18,14 @@ export async function retryEmailOutbox(_previous:RetryState):Promise<RetryState>
     return{ok:false,message:"O reenvio de mensagens reais so sera liberado apos o teste Gmail e a ativacao administrativa."};
   try{
     const ready=await dbQuery<{id:string}>(
-      `UPDATE biblioteca_email_outbox SET
-         status='pending',next_attempt_at=now(),attempts=0
-       WHERE id IN (
-         SELECT id FROM biblioteca_email_outbox
-          WHERE status IN ('pending','failed')
-             OR (status='sending' AND next_attempt_at < now())
-          ORDER BY created_at ASC LIMIT 12
-       ) RETURNING id`,
+      `SELECT o.id FROM biblioteca_email_outbox o WHERE ${retryMailSql} ORDER BY o.created_at LIMIT 12`,
     );
-    if(!ready.length)return{ok:true,message:"Nenhuma mensagem pendente de reenvio."};
+    if(!ready.length)return{ok:true,message:"Nenhuma mensagem disponível para reenvio agora."};
     const results=await Promise.all(ready.map(({id})=>deliverEmail(id)));
     const sent=results.filter(s=>s==="sent").length;
     const pending=results.length-sent;
     revalidatePath("/painel/emails");
-    return{ok:true,message:`Reprocessadas ${results.length} mensagens: ${sent} aceitas pelo serviço de e-mail; ${pending} ainda pendentes ou com erro.`};
+    return{ok:pending===0,message:`Reprocessadas ${results.length} mensagens: ${sent} aceitas pelo serviço de e-mail; ${pending} ainda pendentes ou com erro.`};
   }catch{
     return{ok:false,message:"O reprocessamento falhou. Verifique a conexão com o serviço de e-mail."};
   }
