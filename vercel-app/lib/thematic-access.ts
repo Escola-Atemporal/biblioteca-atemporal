@@ -6,6 +6,7 @@ import { permittedEmail, permittedTrail } from "./individual-access";
 import { databaseConfigured, dbQuery } from "./database";
 import { LEARNING_TRAILS, THEMATIC_COLLECTION } from "./learning-progress";
 import { readCollection, canOpenEdition } from "./thematic-model";
+import { thematicLink } from "./thematic-links";
 import materials from "../data/capas-materiais.json";
 import manifest from "../data/origens-visuais.json";
 
@@ -72,9 +73,14 @@ export async function thematicAccess(number?:string) {
     const src="/capas-trilhas/"+theme.cover+".webp";
     const alt=covers.has(src) && descriptions[theme.cover];
     const video=assets.find(a=>a.kind==="video" && a.source===theme.video);
-    const book=assets.find(a=>a.kind==="pdf" && a.source===theme.book);
+    const reading=thematicLink(theme.book);
+    const book=assets.find(a=>a.kind==="pdf" && a.source===reading);
     if (!parent || !alt || !video || !book) return [];
-    return [{theme,parent,src,alt,video,book,sources:theme.sources.map(key=>doc.sources[key])}];
+    const sources=theme.sources.map(key=>{
+      const source=doc.sources[key];
+      return {...source,url:thematicLink(source.url)};
+    });
+    return [{theme,parent,src,alt,video,book,sources}];
   });
   if (!items.length) return null;
   return {email,role,reviewer,published,items,questions:doc.questions,sample:doc.pilot,version:doc.version,reviewDate:doc.reviewDate,status:doc.status,atlasUrl:doc.atlasUrl};

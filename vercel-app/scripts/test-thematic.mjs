@@ -2,6 +2,9 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { THEMATIC_SECTIONS as phases, validTheme, validPhase, resumePhase, resolveTrail, thematicEntry, THEMATIC_PATH, THEMATIC_VIDEOS } from "../lib/learning-progress.ts";
 import { matches,readCollection,canOpenEdition } from "../lib/thematic-model.ts";
+import { thematicLink } from "../lib/thematic-links.ts";
+import { livrosTrilha01 } from "../data/referencias-trilha-01.ts";
+import { livrosTrilha03 } from "../data/referencias-trilha-03.ts";
 
 assert.equal(phases.reduce((n,step)=>n+step[3],0),60);
 assert.equal(new Set(phases.map(([id])=>id)).size,6);
@@ -29,6 +32,32 @@ for(const invalid of [{wave:3},{cover:"../x"},{parent:"00"},{firstTask:""},{sour
 assert.equal(readCollection({...fixture,atlasUrl:"data:text/html,hello"}),null);
 const read=path=>readFileSync(new URL("../"+path,import.meta.url),"utf8");
 const access=read("lib/thematic-access.ts");
+// A changed reading URL must still resolve to a cover or the whole theme disappears.
+const books=Object.values(JSON.parse(read("data/capas-materiais.json"))).flat().filter(x=>x.kind==="pdf");
+const enap=thematicLink("https://repositorio.enap.gov.br/jspui/bitstream/1/7659/1/Apostila%20Autoconhecimento%20e%20Motiva%C3%A7%C3%A3o.pdf");
+const unesco=thematicLink("https://unesdoc.unesco.org/ark:/48223/pf0000381137_por");
+assert.equal(enap,"https://repositorio.enap.gov.br/handle/1/7659");
+assert.ok(unesco.endsWith("/sthem-ia-17-unesco-recomendacoes-sobre-a-etica-da-ia-2021.pdf"));
+for(const url of [enap,unesco]) assert.ok(books.some(book=>book.source===url && book.image));
+const pdf=books.find(book=>book.source===enap).download;
+assert.equal(pdf,"https://repositorio.enap.gov.br/bitstreams/635b766d-52f8-49bb-bd32-149bf9b802d4/download");
+assert.ok(livrosTrilha03.some(x=>x.urlFonte===enap && x.urlArquivo===pdf));
+assert.ok(livrosTrilha01.some(x=>x.urlDownload===unesco));
+for(const [original,host,part] of [
+  ["https://dash.harvard.edu/entities/publication/13a7b031-0fdd-45ec-a7e0-2b80e2bc679f","web.mit.edu","Edmondson_1999"],
+  ["https://doi.org/10.1037/0033-2909.119.2.254","mrbartonmaths.com","feedback%20interventions.pdf"],
+  ["https://pmc.ncbi.nlm.nih.gov/articles/PMC5234826/","journals.plos.org","journal.pone.0169604"],
+  ["https://www.nature.com/articles/s44159-022-00081-9","pmc-oa-opendata.s3.amazonaws.com","PMC9244574.1.pdf"],
+  ["https://pmc.ncbi.nlm.nih.gov/articles/PMC8397507/","www.frontiersin.org","10.3389/fpsyg.2021.629354"]
+]){
+  const target=thematicLink(original);
+  assert.equal(new URL(target).origin,"https://"+host);
+  assert.ok(target.includes(part));
+  assert.equal(thematicLink(target),target);
+  assert.equal(thematicLink(original+"?other=1"),original+"?other=1");
+}
+assert.ok(access.includes("thematicLink(theme.book)") && access.includes("thematicLink(source.url)"));
+console.log("OK: duas leituras com capa e cinco fontes de pesquisa em endereços verificados.");
 for(const check of ['can(role,"drafts:read")','permittedEmail(email,"drafts:read")','permittedTrail(email,t.slug)'])assert.ok(access.includes(check));
 const action=read("app/trilhas/tematicas/actions.ts");
 assert.match(action,/await thematicAccess\(number\)[\s\S]+access.email[\s\S]+AND email=\$2[\s\S]+AND revision=\$7/);

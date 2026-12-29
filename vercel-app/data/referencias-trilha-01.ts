@@ -79,9 +79,10 @@ export const livrosTrilha01: LivroTrilha01[] = [
     resumo: "Apresenta princípios para escolhas responsáveis no uso de IA: dignidade, direitos humanos, transparência, justiça, supervisão humana e avaliação de impactos.",
     pergunta: "Quando uma recomendação automatizada parece eficiente, quem assume a responsabilidade pelos impactos sobre as pessoas?",
     recomendacao: "Leia especialmente a seção III — Valores e Princípios.",
-    acesso: "Acesse a edição em português pelo registro oficial da UNESCO (download oferecido na própria página).",
+    acesso: "A edição em português da UNESCO está disponível em PDF no acervo do Consórcio STHEM Brasil.",
     direitos: "Licença CC BY-NC-SA 3.0 IGO; atribuição obrigatória e uso não comercial.",
-    urlFonte: "https://unesdoc.unesco.org/ark:/48223/pf0000381137_por",
+    urlFonte: "https://www.consorciosthem.com/wp-content/uploads/2025/02/sthem-ia-17-unesco-recomendacoes-sobre-a-etica-da-ia-2021.pdf",
+    urlDownload: "https://www.consorciosthem.com/wp-content/uploads/2025/02/sthem-ia-17-unesco-recomendacoes-sobre-a-etica-da-ia-2021.pdf",
     
     tom: "blue",
     capa: "ÉTICA E TECNOLOGIA",
