@@ -29,6 +29,58 @@ const destinations = new Map<string, string>([
     "https://unesdoc.unesco.org/ark:/48223/pf0000381137_por",
     "https://www.consorciosthem.com/wp-content/uploads/2025/02/sthem-ia-17-unesco-recomendacoes-sobre-a-etica-da-ia-2021.pdf",
   ],
+  [
+    "https://pressbooks.pub/smallgroup/",
+    "https://oerrepository.ntt.edu.vn/bitstreams/bbef271a-ccf4-4ead-92fd-3aff7c189b0c/download",
+  ],
+  [
+    "https://www.mckinsey.com/capabilities/people-and-organization/our-insights/psychological-safety-and-the-critical-role-of-leadership-development",
+    "https://cmcp.org/wp-content/uploads/2025/09/McKinsey-Psychological-safety-and-the-critical-role-of-leadership-development-2021.pdf",
+  ],
+  [
+    "https://doi.org/10.1146/annurev-orgpsych-032516-113108",
+    "https://selfdeterminationtheory.org/wp-content/uploads/2017/03/2017_DeciOlafsenRyan_annurev-orgpsych.pdf",
+  ],
+  [
+    "https://pubmed.ncbi.nlm.nih.gov/12916575/",
+    "https://onlineacademiccommunity.uvic.ca/implicitassociationtestsyessir/wp-content/uploads/sites/9812/2025/12/gross-john-2003.pdf",
+  ],
+  [
+    "https://pubmed.ncbi.nlm.nih.gov/30008542/",
+    "https://pmc-oa-opendata.s3.amazonaws.com/PMC6027782.1/PMC6027782.1.pdf",
+  ],
+  [
+    "https://link.springer.com/book/10.1007/978-3-031-03799-3",
+    "https://files.znu.edu.ua/files/Bibliobooks/Inshi68/0049708.pdf",
+  ],
+  [
+    "https://pubmed.ncbi.nlm.nih.gov/19840381/",
+    "https://pmc-oa-opendata.s3.amazonaws.com/PMC2770024.1/PMC2770024.1.pdf",
+  ],
+  [
+    "https://www.oecd.org/pt/publications/manual-de-integridade-publica-da-ocde_db62f5a7-pt.html",
+    "https://www.oecd.org/content/dam/oecd/pt/publications/reports/2020/05/oecd-public-integrity-handbook_598692a5/db62f5a7-pt.pdf",
+  ],
+  [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC7799745/",
+    "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0245066",
+  ],
+  [
+    "https://doi.org/10.1787/ec0624a6-en",
+    "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/06/trends-in-adult-learning_f0d8514f/ec0624a6-en.pdf",
+  ],
+  [
+    "https://pubmed.ncbi.nlm.nih.gov/37158211/",
+    "https://www.sjweh.fi/article/4097",
+  ],
+  [
+    "https://www.oecd.org/en/topics/sub-issues/ai-principles.html",
+    "https://oecd.ai/en/ai-principles",
+  ],
+  [
+    "https://thecynefin.co/wp-content/uploads/2026/02/Sense-making-in-a-complex-and-complicated-world.pdf#page=7",
+    "https://vdc.edu.au/wp-content/uploads/2018/02/Sense-making-in-a-complex-and-complicated-world.pdf#page=7",
+  ],
 ]);
 
 export function thematicLink(url: string): string {

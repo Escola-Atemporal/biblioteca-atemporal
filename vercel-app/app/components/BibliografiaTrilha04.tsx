@@ -25,7 +25,7 @@ function Ficha({livro,numero}:{livro:Livro;numero:number}){
      <p className="book-reference-question"><strong>Para refletir:</strong> {livro.pergunta}</p>
      <div className="book-reference-actions">
        {livro.urlArquivo
-         ? <a className="book-download" href={livro.urlArquivo} target="_blank" rel="noopener noreferrer" aria-label={"Abrir PDF oficial de "+livro.titulo}>Abrir / baixar PDF <span aria-hidden="true">↗</span></a>
+         ? <a className="book-download" href={livro.urlArquivo} target="_blank" rel="noopener noreferrer" aria-label={"Abrir PDF de "+livro.titulo}>Abrir / baixar PDF <span aria-hidden="true">↗</span></a>
          : <a className="book-download" href={livro.urlFonte} target="_blank" rel="noopener noreferrer" aria-label={"Ler na fonte original: "+livro.titulo}>Ler na fonte <span aria-hidden="true">↗</span></a>}
        <a className="book-source" href={livro.urlFonte} target="_blank" rel="noopener noreferrer" aria-label={"Ver fonte e direitos de "+livro.titulo}>Fonte e direitos <span aria-hidden="true">↗</span></a>
      </div>
@@ -54,7 +54,7 @@ export default function BibliografiaTrilha04(){
    <div className="learning-book-search" role="search" aria-label="Buscar livros e PDFs sobre confiança e colaboração">
      <div className="learning-book-search-head">
        <div><span>ESCOLHA SUA PRÓXIMA LEITURA</span><h3>Livros, guias e PDFs para explorar.</h3></div>
-       <p><strong>{livrosTrilha04.length}</strong> referências · <strong>{qtdPdf}</strong> PDFs oficiais</p>
+       <p><strong>{livrosTrilha04.length}</strong> referências · <strong>{qtdPdf}</strong> PDFs com acesso direto</p>
      </div>
      <div className="learning-book-controls">
        <label className="learning-book-search-input"><span>Palavra-chave</span><input type="search" value={busca} onChange={e=>setBusca(e.target.value)} placeholder="Ex.: escuta, equipes, conflito..."/></label>
@@ -64,7 +64,7 @@ export default function BibliografiaTrilha04(){
      <div className="learning-book-search-footer"><p aria-live="polite"><strong>{resultados.length}</strong> {resultados.length===1?"referência encontrada":"referências encontradas"}</p>{filtrado&&<button type="button" onClick={reset}>Limpar filtros ×</button>}</div>
    </div>
    {resultados.length>0?<div className="learning-book-group" id="livros-referencias">
-     <div className="learning-book-group-head"><div><span className="learning-book-group-number">04 / LEITURAS</span><h3>LIVROS, E-BOOKS E CAPÍTULOS</h3></div><p>Os botões de PDF abrem arquivos oficiais; os demais materiais abrem as páginas de leitura dos editores.</p></div>
+     <div className="learning-book-group-head"><div><span className="learning-book-group-number">04 / LEITURAS</span><h3>LIVROS, E-BOOKS E CAPÍTULOS</h3></div><p>Os botões de PDF abrem arquivos externos. Consulte as condições de uso na ficha de cada obra.</p></div>
      <div className="learning-book-grid">
        {resultados.map(l=><Ficha livro={l} numero={livrosTrilha04.indexOf(l)+1} key={l.id}/>)}
      </div>
