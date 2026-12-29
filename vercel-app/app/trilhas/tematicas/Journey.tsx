@@ -8,7 +8,7 @@ import Journal from "./Journal";
 import VideoCheck from "./VideoCheck";
 import s from "./ritmo.module.css";
 
-type Asset={title:string;credit:string;source:string;image:string};
+type Asset={title:string;credit:string;source:string;image:string;download?:string};
 type Props={
   reviewer:boolean;published:boolean;
   sample:{question:string;example:string;guide:string}; questions:string[];
@@ -81,7 +81,8 @@ export default function Journey({reviewer,published,sample,questions,theme:t,src
         <TrailBookShelf title="Leitura complementar" trail={t.number} introduction="Para aprofundar depois do encontro. Consulte as condições de uso na fonte."
           books={[{titulo:book.title,autor:book.credit,tom:"violet",capa:t.tags[0],tipo:"Acervo da Biblioteca",
             resumo:"Procure uma passagem que ajude a entender a decisão em “"+t.caseTitle+"”.",
-            direitos:reviewer?ed?.bookNote:undefined,pergunta:t.dilemma,urlFonte:book.source,acaoFonte:"Acessar na fonte"}]}/>
+            direitos:reviewer?ed?.bookNote:undefined,pergunta:t.dilemma,urlFonte:book.source,
+            urlDownload:book.download,acaoFonte:book.download?"Ver registro da publicação":"Acessar na fonte"}]}/>
       </section>
       <details className={s.details}><summary>{reviewer?"Conexões com o Atlas e a Biblioteca":"Continue na Biblioteca"}</summary>
         {reviewer && <><p>Princípios sugeridos para conferência no Atlas original</p>

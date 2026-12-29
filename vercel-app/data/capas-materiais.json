@@ -21,7 +21,7 @@
     {
       "kind": "pdf",
       "title": "Recomendação sobre a Ética da Inteligência Artificial",
-      "source": "https://unesdoc.unesco.org/ark:/48223/pf0000381137_por",
+      "source": "https://www.consorciosthem.com/wp-content/uploads/2025/02/sthem-ia-17-unesco-recomendacoes-sobre-a-etica-da-ia-2021.pdf",
       "credit": "UNESCO",
       "origin": "https://unesdoc.unesco.org/in/rest/annotationSVC/DownloadWatermarkedAttachment/attach_import_9946263c-f568-4674-8cd0-154ab58eba98?_=381137por.pdf&from=1&to=45",
       "image": "/capas-materiais/pdf-014318b87457.webp",
@@ -340,7 +340,8 @@
     {
       "kind": "pdf",
       "title": "Autoconhecimento e Motivação — apostila de minicurso",
-      "source": "https://repositorio.enap.gov.br/jspui/bitstream/1/7659/1/Apostila%20Autoconhecimento%20e%20Motiva%C3%A7%C3%A3o.pdf",
+      "source": "https://repositorio.enap.gov.br/handle/1/7659",
+      "download": "https://repositorio.enap.gov.br/bitstreams/635b766d-52f8-49bb-bd32-149bf9b802d4/download",
       "credit": "Escola Nacional de Administração Pública",
       "origin": "https://repositorio.enap.gov.br/server/api/core/bitstreams/635b766d-52f8-49bb-bd32-149bf9b802d4/content",
       "image": "/capas-materiais/pdf-34b2b0abf570.webp",
